@@ -17,6 +17,19 @@ export default function Contact() {
     setStatus("sending");
     const body = `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`;
 
+    const sendViaEmail = () =>
+      fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          subject: `ChallengeHub: ${form.subject}`,
+          message: body,
+          _replyto: form.email,
+        }),
+      });
+
     try {
       let response;
       if (CONTACT_API_URL) {
@@ -25,19 +38,12 @@ export default function Contact() {
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify(form),
         });
+        // If the backend is not configured yet, still deliver to the inbox.
+        if (!response.ok && response.status >= 500 && USE_EMAIL_FALLBACK) {
+          response = await sendViaEmail();
+        }
       } else if (USE_EMAIL_FALLBACK) {
-        // Temporary email-only delivery until the backend URL is configured.
-        response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            name: form.name,
-            email: form.email,
-            subject: `ChallengeHub: ${form.subject}`,
-            message: body,
-            _replyto: form.email,
-          }),
-        });
+        response = await sendViaEmail();
       } else {
         const error = new Error("Contact API is not configured.");
         error.statusCode = 503;
