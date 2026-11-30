@@ -1,17 +1,48 @@
 import { useState } from "react";
 import { Mail, MessageCircle, Send } from "lucide-react";
-import { CONTACT_EMAIL } from "../config.js";
+import { CONTACT_EMAIL, WEB3FORMS_ACCESS_KEY } from "../config.js";
 import LogoImage from "../components/LogoImage.jsx";
 import VideoBanner from "../components/VideoBanner.jsx";
 import { Button, Container, Eyebrow } from "../components/ui.jsx";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [status, setStatus] = useState("idle");
+  const [error, setError] = useState("");
   const update = (event) => setForm({ ...form, [event.target.name]: event.target.value });
-  const submit = (event) => {
+
+  const submit = async (event) => {
     event.preventDefault();
+    setError("");
     const body = `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`;
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`;
+
+    // Fallback: open the visitor's email app if direct delivery is not configured yet.
+    if (!WEB3FORMS_ACCESS_KEY) {
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: form.name,
+          email: form.email,
+          subject: form.subject,
+          message: body,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.message || "Message could not be sent.");
+      setStatus("sent");
+      setForm({ name: "", email: "", subject: "", message: "" });
+    } catch (sendError) {
+      setStatus("error");
+      setError(sendError.message || "Something went wrong. Please try again.");
+    }
   };
 
   const fieldClass =
@@ -68,7 +99,11 @@ export default function Contact() {
 
           <form onSubmit={submit} className="rounded-[15px] border border-line bg-[#f7fbf8] p-8 max-[680px]:p-[23px_18px]">
             <h3 className="m-0 mb-2 font-heading text-[22px] font-semibold text-ink">Send us a message</h3>
-            <p className="mb-6 text-xs leading-[1.7] text-muted">Complete the fields below. Your email app will open with your message ready to send.</p>
+            <p className="mb-6 text-xs leading-[1.7] text-muted">
+              {WEB3FORMS_ACCESS_KEY
+                ? "Complete the fields below and your message will be sent straight to our inbox."
+                : "Complete the fields below. Your email app will open with your message ready to send."}
+            </p>
 
             <label htmlFor="name" className="mb-2 mt-[17px] block text-xs font-semibold text-[#294b35]">Your name</label>
             <input id="name" name="name" value={form.name} onChange={update} required placeholder="Enter your name" className={fieldClass} />
@@ -82,7 +117,17 @@ export default function Contact() {
             <label htmlFor="message" className="mb-2 mt-[17px] block text-xs font-semibold text-[#294b35]">Message</label>
             <textarea id="message" name="message" value={form.message} onChange={update} required rows="5" placeholder="Write your message..." className={`${fieldClass} resize-y`} />
 
-            <Button as="button" type="submit" className="mt-5 cursor-pointer">Prepare message <Send size={17} /></Button>
+            <Button
+              as="button"
+              type="submit"
+              disabled={status === "sending"}
+              className="mt-5 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+            >
+              {status === "sending" ? "Sending..." : status === "sent" ? "Message sent" : WEB3FORMS_ACCESS_KEY ? "Send message" : "Prepare message"}
+              <Send size={17} />
+            </Button>
+            {status === "sent" && <p className="mt-3 text-xs font-semibold text-brand">Thanks — your message has been sent.</p>}
+            {status === "error" && <p className="mt-3 text-xs font-semibold text-red-600">{error}</p>}
           </form>
         </Container>
       </section>

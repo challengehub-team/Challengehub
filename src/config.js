@@ -22,6 +22,12 @@ export const GOOGLE_PLAY_URL = "";
 export const TESTFLIGHT_URL = "";
 export const CONTACT_EMAIL = "YOUR_EMAIL@example.com";
 
+// DIRECT EMAIL DELIVERY — no backend needed.
+// 1. Get a free access key at https://web3forms.com/ (verify your inbox there).
+// 2. Paste the key below. Messages sent from the Contact form will arrive instantly.
+// Leave empty to fall back to opening the visitor's email app.
+export const WEB3FORMS_ACCESS_KEY = "";
+
 export const SOCIAL_LINKS = {
   facebook: "",
   instagram: "",
