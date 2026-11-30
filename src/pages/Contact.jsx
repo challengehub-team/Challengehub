@@ -14,15 +14,9 @@ export default function Contact() {
   const submit = async (event) => {
     event.preventDefault();
     setError("");
+    setStatus("sending");
     const body = `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`;
 
-    // Fallback: open the visitor's email app if no direct delivery is configured yet.
-    if (!CONTACT_API_URL && !WEB3FORMS_ACCESS_KEY) {
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`;
-      return;
-    }
-
-    setStatus("sending");
     try {
       let response;
       if (CONTACT_API_URL) {
@@ -31,7 +25,7 @@ export default function Contact() {
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify(form),
         });
-      } else {
+      } else if (WEB3FORMS_ACCESS_KEY) {
         response = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -43,10 +37,23 @@ export default function Contact() {
             message: body,
           }),
         });
+      } else {
+        // Email-only delivery: FormSubmit.co sends straight to CONTACT_EMAIL.
+        response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name: form.name,
+            email: form.email,
+            subject: `ChallengeHub: ${form.subject}`,
+            message: body,
+            _replyto: form.email,
+          }),
+        });
       }
 
       const data = await response.json();
-      if (!response.ok || !data.success) throw new Error(data.message || "Message could not be sent.");
+      if (!response.ok || data.success === false) throw new Error(data.message || "Message could not be sent.");
       setStatus("sent");
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch (sendError) {
@@ -110,9 +117,7 @@ export default function Contact() {
           <form onSubmit={submit} className="rounded-[15px] border border-line bg-[#f7fbf8] p-8 max-[680px]:p-[23px_18px]">
             <h3 className="m-0 mb-2 font-heading text-[22px] font-semibold text-ink">Send us a message</h3>
             <p className="mb-6 text-xs leading-[1.7] text-muted">
-              {CONTACT_API_URL || WEB3FORMS_ACCESS_KEY
-                ? "Complete the fields below and your message will be sent straight to our inbox."
-                : "Complete the fields below. Your email app will open with your message ready to send."}
+              Complete the fields below and your message will be sent straight to our inbox.
             </p>
 
             <label htmlFor="name" className="mb-2 mt-[17px] block text-xs font-semibold text-[#294b35]">Your name</label>
@@ -133,7 +138,7 @@ export default function Contact() {
               disabled={status === "sending"}
               className="mt-5 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
             >
-              {status === "sending" ? "Sending..." : status === "sent" ? "Message sent" : CONTACT_API_URL || WEB3FORMS_ACCESS_KEY ? "Send message" : "Prepare message"}
+              {status === "sending" ? "Sending..." : status === "sent" ? "Message sent" : "Send message"}
               <Send size={17} />
             </Button>
             {status === "sent" && <p className="mt-3 text-xs font-semibold text-brand">Thanks — your message has been sent.</p>}

@@ -22,14 +22,15 @@ export const GOOGLE_PLAY_URL = "";
 export const TESTFLIGHT_URL = "";
 export const CONTACT_EMAIL = "challengehubcompany@gmail.com";
 
-// DIRECT EMAIL DELIVERY — option 1: use your challengehub-monolith backend.
+// DIRECT EMAIL DELIVERY — default: FormSubmit.co needs only CONTACT_EMAIL above.
+// No key or backend required. The very first submission sends a one-time
+// activation email to CONTACT_EMAIL; click that link and delivery is instant.
+
+// DIRECT EMAIL DELIVERY — optional: use your challengehub-monolith backend instead.
 // Paste the deployed endpoint, e.g. "https://your-api.onrender.com/api/v1/contact/contact".
 export const CONTACT_API_URL = "";
 
-// DIRECT EMAIL DELIVERY — option 2: no backend needed.
-// 1. Get a free access key at https://web3forms.com/ (verify your inbox there).
-// 2. Paste the key below. Messages sent from the Contact form will arrive instantly.
-// Leave both empty to fall back to opening the visitor's email app.
+// DIRECT EMAIL DELIVERY — optional: Web3Forms key (https://web3forms.com/).
 export const WEB3FORMS_ACCESS_KEY = "";
 
 export const SOCIAL_LINKS = {
