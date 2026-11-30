@@ -23,9 +23,11 @@ export const TESTFLIGHT_URL = "";
 export const CONTACT_EMAIL = "challengehubcompany@gmail.com";
 
 // DIRECT EMAIL DELIVERY — primary: your challengehub-monolith backend service.
-// Paste the deployed endpoint, e.g. "https://your-api.onrender.com/api/v1/contact/contact".
-// The backend uses the RESEND_API_KEY in its own .env and sends to CONTACT_EMAIL.
-export const CONTACT_API_URL = "";
+// Set VITE_CONTACT_API_URL in .env (see .env.example). The default below is the
+// deployed Render endpoint; the backend sends with its own RESEND_API_KEY.
+export const CONTACT_API_URL =
+  import.meta.env.VITE_CONTACT_API_URL ||
+  "https://monolith-ms79.onrender.com/api/v1/contact/contact";
 
 // Fallback while the backend URL is not set: FormSubmit.co needs only CONTACT_EMAIL.
 // The first submission sends a one-time activation email; click it to enable delivery.
