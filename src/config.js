@@ -22,10 +22,14 @@ export const GOOGLE_PLAY_URL = "";
 export const TESTFLIGHT_URL = "";
 export const CONTACT_EMAIL = "YOUR_EMAIL@example.com";
 
-// DIRECT EMAIL DELIVERY — no backend needed.
+// DIRECT EMAIL DELIVERY — option 1: use your challengehub-monolith backend.
+// Paste the deployed endpoint, e.g. "https://your-api.onrender.com/api/v1/contact/contact".
+export const CONTACT_API_URL = "";
+
+// DIRECT EMAIL DELIVERY — option 2: no backend needed.
 // 1. Get a free access key at https://web3forms.com/ (verify your inbox there).
 // 2. Paste the key below. Messages sent from the Contact form will arrive instantly.
-// Leave empty to fall back to opening the visitor's email app.
+// Leave both empty to fall back to opening the visitor's email app.
 export const WEB3FORMS_ACCESS_KEY = "";
 
 export const SOCIAL_LINKS = {

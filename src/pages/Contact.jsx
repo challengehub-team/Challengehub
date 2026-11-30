@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Mail, MessageCircle, Send } from "lucide-react";
-import { CONTACT_EMAIL, WEB3FORMS_ACCESS_KEY } from "../config.js";
+import { CONTACT_API_URL, CONTACT_EMAIL, WEB3FORMS_ACCESS_KEY } from "../config.js";
 import LogoImage from "../components/LogoImage.jsx";
 import VideoBanner from "../components/VideoBanner.jsx";
 import { Button, Container, Eyebrow } from "../components/ui.jsx";
@@ -16,25 +16,35 @@ export default function Contact() {
     setError("");
     const body = `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`;
 
-    // Fallback: open the visitor's email app if direct delivery is not configured yet.
-    if (!WEB3FORMS_ACCESS_KEY) {
+    // Fallback: open the visitor's email app if no direct delivery is configured yet.
+    if (!CONTACT_API_URL && !WEB3FORMS_ACCESS_KEY) {
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`;
       return;
     }
 
     setStatus("sending");
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
-          name: form.name,
-          email: form.email,
-          subject: form.subject,
-          message: body,
-        }),
-      });
+      let response;
+      if (CONTACT_API_URL) {
+        response = await fetch(CONTACT_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(form),
+        });
+      } else {
+        response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            name: form.name,
+            email: form.email,
+            subject: form.subject,
+            message: body,
+          }),
+        });
+      }
+
       const data = await response.json();
       if (!response.ok || !data.success) throw new Error(data.message || "Message could not be sent.");
       setStatus("sent");
@@ -100,7 +110,7 @@ export default function Contact() {
           <form onSubmit={submit} className="rounded-[15px] border border-line bg-[#f7fbf8] p-8 max-[680px]:p-[23px_18px]">
             <h3 className="m-0 mb-2 font-heading text-[22px] font-semibold text-ink">Send us a message</h3>
             <p className="mb-6 text-xs leading-[1.7] text-muted">
-              {WEB3FORMS_ACCESS_KEY
+              {CONTACT_API_URL || WEB3FORMS_ACCESS_KEY
                 ? "Complete the fields below and your message will be sent straight to our inbox."
                 : "Complete the fields below. Your email app will open with your message ready to send."}
             </p>
@@ -123,7 +133,7 @@ export default function Contact() {
               disabled={status === "sending"}
               className="mt-5 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
             >
-              {status === "sending" ? "Sending..." : status === "sent" ? "Message sent" : WEB3FORMS_ACCESS_KEY ? "Send message" : "Prepare message"}
+              {status === "sending" ? "Sending..." : status === "sent" ? "Message sent" : CONTACT_API_URL || WEB3FORMS_ACCESS_KEY ? "Send message" : "Prepare message"}
               <Send size={17} />
             </Button>
             {status === "sent" && <p className="mt-3 text-xs font-semibold text-brand">Thanks — your message has been sent.</p>}
