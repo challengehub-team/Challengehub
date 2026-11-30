@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Mail, MessageCircle, Send } from "lucide-react";
-import { CONTACT_API_URL, CONTACT_EMAIL, WEB3FORMS_ACCESS_KEY } from "../config.js";
+import { CONTACT_API_URL, CONTACT_EMAIL, USE_EMAIL_FALLBACK } from "../config.js";
 import LogoImage from "../components/LogoImage.jsx";
 import VideoBanner from "../components/VideoBanner.jsx";
 import { Button, Container, Eyebrow } from "../components/ui.jsx";
@@ -25,20 +25,8 @@ export default function Contact() {
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify(form),
         });
-      } else if (WEB3FORMS_ACCESS_KEY) {
-        response = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_ACCESS_KEY,
-            name: form.name,
-            email: form.email,
-            subject: form.subject,
-            message: body,
-          }),
-        });
-      } else {
-        // Email-only delivery: FormSubmit.co sends straight to CONTACT_EMAIL.
+      } else if (USE_EMAIL_FALLBACK) {
+        // Temporary email-only delivery until the backend URL is configured.
         response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -50,6 +38,10 @@ export default function Contact() {
             _replyto: form.email,
           }),
         });
+      } else {
+        const error = new Error("Contact API is not configured.");
+        error.statusCode = 503;
+        throw error;
       }
 
       const data = await response.json();
