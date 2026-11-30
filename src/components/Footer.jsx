@@ -1,6 +1,8 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Facebook, Instagram, Linkedin, Youtube, MessageCircle } from "lucide-react";
 import { SOCIAL_LINKS } from "../config.js";
+import LogoImage from "./LogoImage.jsx";
+import { Container } from "./ui.jsx";
 
 const socialItems = [
   ["facebook", Facebook], ["instagram", Instagram], ["linkedin", Linkedin],
@@ -8,31 +10,58 @@ const socialItems = [
 ];
 
 export default function Footer() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
   const goToDownload = (event) => {
     event.preventDefault();
-    if (window.location.hash !== "#/") window.location.hash = "/";
-    window.setTimeout(() => document.getElementById("download")?.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+    const scroll = () => document.getElementById("download")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (location.pathname !== "/") {
+      navigate("/");
+      window.setTimeout(scroll, 120);
+    } else {
+      scroll();
+    }
   };
 
   return (
-    <footer className="site-footer">
-      <div className="container footer-main">
-        <div className="footer-brand">
-          <Link className="brand" to="/">
-            <img className="brand-logo" src={`${import.meta.env.BASE_URL}challengehub-logo.jpg`} alt="ChallengeHub logo" />
-            <span>Challenge<span className="brand-accent">Hub</span></span>
+    <footer className="border-t border-line bg-[#f5faf6]">
+      <Container className="grid grid-cols-[2fr_1fr_1.2fr] gap-[60px] py-[62px] max-[900px]:gap-[35px] max-[680px]:grid-cols-2 max-[680px]:gap-x-5 max-[680px]:gap-y-[30px] max-[680px]:py-[45px]">
+        <div className="max-[680px]:col-span-2">
+          <Link className="inline-flex items-center gap-2.5 font-heading text-[21px] font-bold tracking-[-0.8px]" to="/">
+            <LogoImage className="h-[46px] w-[46px] shrink-0 rounded-full border border-line bg-white object-contain p-1" />
+            <span>Challenge<span className="text-brand">Hub</span></span>
           </Link>
-          <p>Learn with purpose. Challenge your limits. Grow beyond them.</p>
-          <div className="social-links">
-            {socialItems.filter(([key]) => SOCIAL_LINKS[key]).map(([key, Icon]) => (
-              <a key={key} href={SOCIAL_LINKS[key]} target="_blank" rel="noreferrer" aria-label={key}><Icon size={18} /></a>
-            ))}
-          </div>
+          <p className="mt-3 max-w-[290px] text-xs leading-[1.8] text-muted">Learn with purpose. Challenge your limits. Grow beyond them.</p>
+          {socialItems.some(([key]) => SOCIAL_LINKS[key]) && (
+            <div className="mt-5 flex gap-2.5">
+              {socialItems.filter(([key]) => SOCIAL_LINKS[key]).map(([key, Icon]) => (
+                <a key={key} href={SOCIAL_LINKS[key]} target="_blank" rel="noreferrer" aria-label={key} className="grid h-[34px] w-[34px] place-items-center rounded-lg border border-[#d7e8dc] text-[#41634d] transition hover:border-brand hover:text-brand">
+                  <Icon size={18} />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
-        <div className="footer-column"><h3>Explore</h3><Link to="/">Home</Link><Link to="/about">About Us</Link><Link to="/contact">Contact Us</Link></div>
-        <div className="footer-column"><h3>Get the app</h3><p>Take your learning journey with you.</p><a href="#download" onClick={goToDownload}>Download options <span>↗</span></a></div>
-      </div>
-      <div className="container footer-bottom"><span>© {new Date().getFullYear()} ChallengeHub. All rights reserved.</span><span>Learn. Compete. Grow.</span></div>
+
+        <div className="flex flex-col items-start gap-[13px] text-xs text-[#3e5b47]">
+          <h3 className="mb-[9px] mt-1 font-heading text-sm font-semibold text-ink">Explore</h3>
+          <Link to="/" className="transition hover:text-brand">Home</Link>
+          <Link to="/about" className="transition hover:text-brand">About Us</Link>
+          <Link to="/contact" className="transition hover:text-brand">Contact Us</Link>
+        </div>
+
+        <div className="flex flex-col items-start gap-[13px] text-xs text-[#3e5b47]">
+          <h3 className="mb-[9px] mt-1 font-heading text-sm font-semibold text-ink">Get the app</h3>
+          <p className="max-w-[290px] text-xs leading-[1.8] text-muted">Take your learning journey with you.</p>
+          <a href="/" onClick={goToDownload} className="transition hover:text-brand">Download options <span>↗</span></a>
+        </div>
+      </Container>
+
+      <Container className="flex justify-between border-t border-line py-5 text-[10px] text-[#6c8172] max-[680px]:flex-col max-[680px]:gap-3">
+        <span>© {new Date().getFullYear()} ChallengeHub. All rights reserved.</span>
+        <span>Learn. Compete. Grow.</span>
+      </Container>
     </footer>
   );
 }

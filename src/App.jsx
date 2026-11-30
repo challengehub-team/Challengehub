@@ -1,4 +1,4 @@
-import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import Home from "./pages/Home.jsx";
@@ -7,8 +7,8 @@ import Contact from "./pages/Contact.jsx";
 
 export default function App() {
   return (
-    <HashRouter>
-      <div className="app-shell">
+    <BrowserRouter>
+      <div className="overflow-hidden">
         <Navbar />
         <main>
           <Routes>
@@ -20,6 +20,6 @@ export default function App() {
         </main>
         <Footer />
       </div>
-    </HashRouter>
+    </BrowserRouter>
   );
 }

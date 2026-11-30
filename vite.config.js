@@ -1,8 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  plugins: [react()],
-  // Required because this project is hosted in a GitHub Pages subdirectory.
-  base: "/Frontend-/",
+  plugins: [react(), tailwindcss()],
+  // Relative assets work from any path without a hardcoded subdirectory.
+  base: "./",
 });
