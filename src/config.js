@@ -20,7 +20,7 @@ export const HERO_CTA_URL = "";
 export const GOOGLE_PLAY_URL = "";
 // iOS uses TestFlight, not the App Store. Paste your TestFlight invite link here.
 export const TESTFLIGHT_URL = "";
-export const CONTACT_EMAIL = "YOUR_EMAIL@example.com";
+export const CONTACT_EMAIL = "challengehubcompany@gmail.com";
 
 // DIRECT EMAIL DELIVERY — option 1: use your challengehub-monolith backend.
 // Paste the deployed endpoint, e.g. "https://your-api.onrender.com/api/v1/contact/contact".
