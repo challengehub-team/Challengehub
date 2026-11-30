@@ -29,10 +29,6 @@ export const CONTACT_API_URL =
   import.meta.env.VITE_CONTACT_API_URL ||
   "https://monolith-ms79.onrender.com/api/v1/contact/contact";
 
-// Fallback while the backend URL is not set: FormSubmit.co needs only CONTACT_EMAIL.
-// The first submission sends a one-time activation email; click it to enable delivery.
-export const USE_EMAIL_FALLBACK = true;
-
 export const SOCIAL_LINKS = {
   facebook: "",
   instagram: "",

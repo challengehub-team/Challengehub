@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Mail, MessageCircle, Send } from "lucide-react";
-import { CONTACT_API_URL, CONTACT_EMAIL, USE_EMAIL_FALLBACK } from "../config.js";
+import { CONTACT_API_URL, CONTACT_EMAIL } from "../config.js";
 import LogoImage from "../components/LogoImage.jsx";
 import VideoBanner from "../components/VideoBanner.jsx";
 import { Button, Container, Eyebrow } from "../components/ui.jsx";
@@ -15,40 +15,17 @@ export default function Contact() {
     event.preventDefault();
     setError("");
     setStatus("sending");
-    const body = `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`;
-
-    const sendViaEmail = () =>
-      fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          subject: `ChallengeHub: ${form.subject}`,
-          message: body,
-          _replyto: form.email,
-        }),
-      });
 
     try {
-      let response;
-      if (CONTACT_API_URL) {
-        response = await fetch(CONTACT_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(form),
-        });
-        // If the backend is not configured yet, still deliver to the inbox.
-        if (!response.ok && response.status >= 500 && USE_EMAIL_FALLBACK) {
-          response = await sendViaEmail();
-        }
-      } else if (USE_EMAIL_FALLBACK) {
-        response = await sendViaEmail();
-      } else {
-        const error = new Error("Contact API is not configured.");
-        error.statusCode = 503;
-        throw error;
+      if (!CONTACT_API_URL) {
+        throw new Error("Contact API is not configured.");
       }
+
+      const response = await fetch(CONTACT_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(form),
+      });
 
       const data = await response.json();
       if (!response.ok || data.success === false) throw new Error(data.message || "Message could not be sent.");
