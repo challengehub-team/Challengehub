@@ -81,6 +81,8 @@ jobs:
     environment: production
     env:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_TEAM_SLUG: challengehubcompany-8789
+      VERCEL_PROJECT_NAME: marketing-website-wwuq
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -101,7 +103,16 @@ jobs:
           exit 1
 
       - name: Resolve Vercel project
-        run: node .github/scripts/resolve-vercel-project.mjs
+        run: |
+          set -e
+          if ! node .github/scripts/resolve-vercel-project.mjs; then
+            echo "::warning::Auto-discovery failed. Linking the known Vercel project instead."
+            npx --yes vercel@latest link \
+              --yes \
+              --scope "$VERCEL_TEAM_SLUG" \
+              --project "$VERCEL_PROJECT_NAME" \
+              --token="$VERCEL_TOKEN"
+          fi
 
       - name: Remove Git metadata before Vercel deploy
         run: rm -rf .git
