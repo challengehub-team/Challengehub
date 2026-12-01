@@ -1,23 +1,36 @@
-import { GOOGLE_PLAY_URL } from "../config.js";
+import { Download } from "lucide-react";
 
-const storeClass =
-  "flex items-center rounded-[9px] border border-[#c8ddce] bg-white px-[10px] py-[7px] transition hover:border-brand max-[680px]:w-full";
+import { APK_DOWNLOAD_URL } from "../config.js";
 
 export default function DownloadButtons() {
+  if (!APK_DOWNLOAD_URL) {
+    return null;
+  }
+
   return (
-    <div className="flex flex-wrap gap-3 max-[680px]:w-full max-[680px]:flex-col">
+    <div className="flex w-[280px] flex-col items-start gap-2 max-[680px]:w-full">
       <a
-        className={storeClass}
-        href={GOOGLE_PLAY_URL || "/"}
-        onClick={!GOOGLE_PLAY_URL ? (event) => event.preventDefault() : undefined}
-        aria-label="Get ChallengeHub on Google Play"
+        className="group flex min-h-[58px] w-full items-center justify-center gap-3 rounded-[10px] bg-brand px-5 py-2.5 text-white transition hover:bg-[#0f6f3b] hover:shadow-[0_12px_28px_#16844733] max-[680px]:w-full"
+        href={APK_DOWNLOAD_URL}
+        download="ChallengeHub.apk"
+        aria-label="Download the ChallengeHub Android APK"
       >
-        <img
-          src="/google-play-badge.png"
-          alt="Get it on Google Play"
-          className="h-[42px] w-auto"
-        />
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/15">
+          <Download size={21} />
+        </span>
+        <span className="text-left">
+          <span className="block text-[10px] font-semibold uppercase tracking-[1.4px] text-white/75">
+            Android APK
+          </span>
+          <span className="block font-heading text-[15px] font-bold">
+            Download ChallengeHub
+          </span>
+        </span>
       </a>
+
+      <p className="text-[11px] leading-[1.6] text-muted">
+        Install directly for now. Google Play coming after verification.
+      </p>
     </div>
   );
 }

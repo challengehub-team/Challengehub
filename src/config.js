@@ -22,7 +22,10 @@ export const SUPPORTED_EXAMS = ["JAMB", "NECO", "WAEC", "Post-UTME"];
 
 // ---------------------------------------------------------------------------
 // Download + contact details (replace the placeholders when available).
-// Paste the Google Play listing URL here when the app is published.
+// ANDROID APK — hosted at public/challengehub.apk. Set to "" to hide the button.
+export const APK_DOWNLOAD_URL = "/challengehub.apk";
+
+// GOOGLE PLAY — leave empty until the Play Store listing is live.
 export const GOOGLE_PLAY_URL = "";
 export const CONTACT_EMAIL = "challengehubcompany@gmail.com";
 
