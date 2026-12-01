@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, BookOpen, ChartNoAxesCombined, Medal, Sparkles, Trophy } from "lucide-react";
 import { Link } from "react-router-dom";
-import { HERO_CTA_URL, HERO_LOGO } from "../config.js";
+import { HERO_CTA_URL, HERO_LOGO, QUESTION_BANK_TOTAL, SUPPORTED_EXAMS } from "../config.js";
 import LogoImage from "../components/LogoImage.jsx";
 import { Button, Container, DownloadPanel, Eyebrow, SectionHeading } from "../components/ui.jsx";
 
 const features = [
-  { icon: BookOpen, title: "Practice with purpose", text: "Build understanding and confidence through focused practice and learning activities." },
+  { icon: BookOpen, title: "Practice with purpose", text: `Practise with ${QUESTION_BANK_TOTAL} questions covering ${SUPPORTED_EXAMS.join(", ")}.` },
   { icon: Trophy, title: "Compete and challenge", text: "Put your knowledge to the test, take on challenges and celebrate your progress." },
   { icon: Medal, title: "Earn recognition", text: "Stay motivated as you reach milestones and work towards your learning goals." },
   { icon: ChartNoAxesCombined, title: "Track your growth", text: "See how far you have come and identify the areas where you can improve." },
@@ -68,6 +68,18 @@ export default function Home() {
           <p className="max-w-[680px] text-[clamp(14px,1.3vw,17px)] leading-[1.6] text-[#f0fff3]">
             Learn, compete and track your progress with ChallengeHub — the smarter way to grow.
           </p>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[11px] font-bold text-white">
+              <Sparkles size={13} /> {QUESTION_BANK_TOTAL} practice questions
+            </span>
+            {SUPPORTED_EXAMS.map((exam) => (
+              <span key={exam} className="rounded-full border border-white/20 px-3 py-1.5 text-[11px] font-semibold text-[#d8f5e1]">
+                {exam}
+              </span>
+            ))}
+          </div>
+
           <div className="mt-6 flex flex-wrap items-center gap-4 max-[680px]:mt-5 max-[680px]:flex-col max-[680px]:items-start max-[680px]:gap-3">
             {HERO_CTA_URL ? (
               <Button variant="white" className="min-h-[52px] max-[680px]:w-full" href={HERO_CTA_URL}>Get the ChallengeHub App <ArrowRight size={18} /></Button>

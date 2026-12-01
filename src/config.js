@@ -15,6 +15,10 @@ export const HERO_LOGO = SITE_LOGO;
 // Or paste a full link, e.g. "https://your-link-here.com".
 export const HERO_CTA_URL = "";
 
+// PRACTICE QUESTION CLAIM — shown in the hero and the first feature card.
+export const QUESTION_BANK_TOTAL = "100,000+";
+export const SUPPORTED_EXAMS = ["JAMB", "NECO", "WAEC", "Post-UTME"];
+
 // ---------------------------------------------------------------------------
 // Download + contact details (replace the placeholders when available).
 // Paste the Google Play listing URL here when the app is published.
