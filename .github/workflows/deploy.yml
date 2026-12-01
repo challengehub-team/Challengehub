@@ -17,7 +17,6 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
@@ -37,19 +36,15 @@ jobs:
       - name: Verify production build
         run: npm run build
 
-      - name: Trigger Vercel deploy hook
-        if: env.VERCEL_DEPLOY_HOOK_URL != ''
-        run: curl --fail --silent --show-error --request POST "$VERCEL_DEPLOY_HOOK_URL"
-
       - name: Deploy with Vercel CLI
-        if: env.VERCEL_DEPLOY_HOOK_URL == '' && env.VERCEL_TOKEN != ''
+        if: env.VERCEL_TOKEN != '' && env.VERCEL_ORG_ID != '' && env.VERCEL_PROJECT_ID != ''
         run: |
           npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
           npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
           npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN"
 
-      - name: Fail if no Vercel credentials are configured
-        if: env.VERCEL_DEPLOY_HOOK_URL == '' && env.VERCEL_TOKEN == ''
+      - name: Fail if Vercel credentials are missing
+        if: env.VERCEL_TOKEN == '' || env.VERCEL_ORG_ID == '' || env.VERCEL_PROJECT_ID == ''
         run: |
-          echo "::error::Add VERCEL_DEPLOY_HOOK_URL, or VERCEL_TOKEN + VERCEL_ORG_ID + VERCEL_PROJECT_ID, to GitHub Actions secrets."
+          echo "::error::Add VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID to this repository's Actions secrets."
           exit 1
