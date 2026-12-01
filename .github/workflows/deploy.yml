@@ -102,16 +102,31 @@ jobs:
           echo "::error::Add VERCEL_TOKEN to this repository's Actions secrets."
           exit 1
 
+      - name: Check Vercel token
+        run: |
+          set -e
+          status=$(curl -s -o "$RUNNER_TEMP/vercel-user.json" -w "%{http_code}" \
+            -H "Authorization: Bearer $VERCEL_TOKEN" \
+            https://api.vercel.com/v2/user)
+          echo "Vercel API status: $status"
+          if [ "$status" != "200" ]; then
+            echo "::error::VERCEL_TOKEN check failed with HTTP $status. The token is invalid or expired. Create a new token in Vercel and update the GitHub secret."
+            exit 1
+          fi
+
       - name: Resolve Vercel project
         run: |
           set -e
           if ! node .github/scripts/resolve-vercel-project.mjs; then
             echo "::warning::Auto-discovery failed. Linking the known Vercel project instead."
-            npx --yes vercel@latest link \
+            if ! npx --yes vercel@latest link \
               --yes \
               --scope "$VERCEL_TEAM_SLUG" \
               --project "$VERCEL_PROJECT_NAME" \
-              --token="$VERCEL_TOKEN"
+              --token="$VERCEL_TOKEN"; then
+              echo "::error::Could not link the Vercel project. Check that VERCEL_TOKEN belongs to the $VERCEL_TEAM_SLUG team."
+              exit 1
+            fi
           fi
 
       - name: Remove Git metadata before Vercel deploy
