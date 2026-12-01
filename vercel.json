@@ -16,6 +16,9 @@
       "source": "/api/v1/:path*",
       "destination": "https://monolith-ms79.onrender.com/api/v1/:path*"
     },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/((?!sitemap\\.xml|robots\\.txt).*)",
+      "destination": "/index.html"
+    }
   ]
 }
