@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, BookOpen, ChartNoAxesCombined, Medal, Sparkles, Trophy } from "lucide-react";
 import { Link } from "react-router-dom";
 import { HERO_CTA_URL, HERO_LOGO, QUESTION_BANK_TOTAL, SUPPORTED_EXAMS } from "../config.js";
+import CommunitySection from "../components/CommunitySection.jsx";
 import LogoImage from "../components/LogoImage.jsx";
 import QuestionCounter from "../components/QuestionCounter.jsx";
 import { Button, Container, DownloadPanel, Eyebrow, SectionHeading } from "../components/ui.jsx";
@@ -134,6 +135,8 @@ export default function Home() {
           </div>
         </Container>
       </section>
+
+      <CommunitySection />
 
       <DownloadPanel id="download" eyebrow="YOUR JOURNEY STARTS HERE" title="Ready to learn, compete and grow?" text="Get the ChallengeHub app and take your next step." />
     </>

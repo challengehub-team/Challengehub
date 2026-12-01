@@ -26,12 +26,14 @@ export const SUPPORTED_EXAMS = ["JAMB", "NECO", "WAEC", "Post-UTME"];
 export const GOOGLE_PLAY_URL = "";
 export const CONTACT_EMAIL = "challengehubcompany@gmail.com";
 
-// DIRECT EMAIL DELIVERY — primary: your challengehub-monolith backend service.
-// Set VITE_CONTACT_API_URL in .env (see .env.example). The default below is the
-// deployed Render endpoint; the backend sends with its own RESEND_API_KEY.
-export const CONTACT_API_URL =
-  import.meta.env.VITE_CONTACT_API_URL ||
-  "https://monolith-ms79.onrender.com/api/v1/contact/contact";
+// WHATSAPP COMMUNITY — paste your invite links here.
+// The community section appears automatically once either link is set.
+export const WHATSAPP_COMMUNITY_URL = "";
+export const WHATSAPP_CHANNEL_URL = "";
+
+// CONTACT FORM DELIVERY — proxied through the website so the backend
+// hostname is not exposed in the browser bundle.
+export const CONTACT_API_URL = "/api/v1/contact/contact";
 
 export const SOCIAL_LINKS = {
   facebook: "",
@@ -39,5 +41,5 @@ export const SOCIAL_LINKS = {
   x: "",
   linkedin: "",
   youtube: "",
-  whatsapp: "",
+  whatsapp: WHATSAPP_COMMUNITY_URL,
 };
