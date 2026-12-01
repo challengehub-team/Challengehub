@@ -18,8 +18,10 @@ export const HERO_CTA_URL = "";
 // ---------------------------------------------------------------------------
 // Download + contact details (replace the placeholders when available).
 export const GOOGLE_PLAY_URL = "";
-// iOS uses TestFlight, not the App Store. Paste your TestFlight invite link here.
-export const TESTFLIGHT_URL = "";
+
+// Direct Android APK hosted on this website (public/downloads/challengehub.apk).
+export const APK_DOWNLOAD_URL = "/downloads/challengehub.apk";
+
 export const CONTACT_EMAIL = "challengehubcompany@gmail.com";
 
 // DIRECT EMAIL DELIVERY — primary: your challengehub-monolith backend service.
