@@ -15,8 +15,9 @@ export const HERO_LOGO = SITE_LOGO;
 // Or paste a full link, e.g. "https://your-link-here.com".
 export const HERO_CTA_URL = "";
 
-// PRACTICE QUESTION CLAIM — shown in the hero and the first feature card.
-export const QUESTION_BANK_TOTAL = "100,000+";
+// PRACTICE QUESTION CLAIM — shown in the hero, counter section and feature card.
+export const QUESTION_BANK_COUNT = 100000;
+export const QUESTION_BANK_TOTAL = `${QUESTION_BANK_COUNT.toLocaleString("en-US")}+`;
 export const SUPPORTED_EXAMS = ["JAMB", "NECO", "WAEC", "Post-UTME"];
 
 // ---------------------------------------------------------------------------

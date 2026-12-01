@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, ChartNoAxesCombined, Medal, Sparkles, Trophy } fr
 import { Link } from "react-router-dom";
 import { HERO_CTA_URL, HERO_LOGO, QUESTION_BANK_TOTAL, SUPPORTED_EXAMS } from "../config.js";
 import LogoImage from "../components/LogoImage.jsx";
+import QuestionCounter from "../components/QuestionCounter.jsx";
 import { Button, Container, DownloadPanel, Eyebrow, SectionHeading } from "../components/ui.jsx";
 
 const features = [
@@ -90,6 +91,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <QuestionCounter />
 
       <section className="border-y border-[#e4eee6] bg-[#f6faf7] py-[105px] max-[680px]:py-[72px]">
         <Container>
