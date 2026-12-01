@@ -29,10 +29,12 @@ export const APK_DOWNLOAD_URL = "/challengehub.apk";
 export const GOOGLE_PLAY_URL = "";
 export const CONTACT_EMAIL = "challengehubcompany@gmail.com";
 
-// WHATSAPP COMMUNITY — paste your invite links here.
+// WHATSAPP COMMUNITY — invite links.
 // The community section appears automatically once either link is set.
-export const WHATSAPP_COMMUNITY_URL = "";
-export const WHATSAPP_CHANNEL_URL = "";
+export const WHATSAPP_COMMUNITY_URL =
+  "https://chat.whatsapp.com/Ez7NZKRz2LsCQmdUyuAUtLon";
+export const WHATSAPP_CHANNEL_URL =
+  "https://whatsapp.com/channel/0029VbCl0vT5fM5WHacrHD0P";
 
 // CONTACT FORM DELIVERY — proxied through the website so the backend
 // hostname is not exposed in the browser bundle.
