@@ -17,11 +17,8 @@ export const HERO_CTA_URL = "";
 
 // ---------------------------------------------------------------------------
 // Download + contact details (replace the placeholders when available).
+// Paste the Google Play listing URL here when the app is published.
 export const GOOGLE_PLAY_URL = "";
-
-// Direct Android APK hosted on this website (public/downloads/challengehub.apk).
-export const APK_DOWNLOAD_URL = "/downloads/challengehub.apk";
-
 export const CONTACT_EMAIL = "challengehubcompany@gmail.com";
 
 // DIRECT EMAIL DELIVERY — primary: your challengehub-monolith backend service.
