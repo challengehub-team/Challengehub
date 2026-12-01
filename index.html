@@ -4,8 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" type="image/jpeg" href="%BASE_URL%challengehub-logo.jpg" />
-    <link rel="apple-touch-icon" href="%BASE_URL%challengehub-logo.jpg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="color-scheme" content="light" />
     <meta name="description" content="ChallengeHub is a software educational company helping learners practise, compete, track progress and grow through technology-powered learning." />
     <meta name="robots" content="index, follow" />
@@ -16,21 +20,54 @@
     <meta property="og:title" content="ChallengeHub — Learn. Compete. Grow." />
     <meta property="og:description" content="Practise with over 100,000 JAMB, NECO, WAEC and Post-UTME questions, compete with other learners and track your progress." />
     <meta property="og:url" content="https://challengehub.com.ng/" />
-    <meta property="og:image" content="https://challengehub.com.ng/challengehub-logo.jpg" />
+    <meta property="og:image" content="https://challengehub.com.ng/logo.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="ChallengeHub logo" />
+    <meta property="og:locale" content="en_NG" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ChallengeHub — Learn. Compete. Grow." />
     <meta name="twitter:description" content="Practise with over 100,000 JAMB, NECO, WAEC and Post-UTME questions, compete with other learners and track your progress." />
-    <meta name="twitter:image" content="https://challengehub.com.ng/challengehub-logo.jpg" />
+    <meta name="twitter:image" content="https://challengehub.com.ng/logo.png" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "EducationalOrganization",
-        "name": "ChallengeHub",
-        "url": "https://challengehub.com.ng/",
-        "logo": "https://challengehub.com.ng/challengehub-logo.jpg",
-        "description": "ChallengeHub is a software educational company helping learners practise, compete, track progress and grow through technology-powered learning."
+        "@graph": [
+          {
+            "@type": "EducationalOrganization",
+            "@id": "https://challengehub.com.ng/#organization",
+            "name": "ChallengeHub",
+            "alternateName": "ChallengeHub Nigeria",
+            "url": "https://challengehub.com.ng/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://challengehub.com.ng/logo.png",
+              "width": 512,
+              "height": 512,
+              "caption": "ChallengeHub logo"
+            },
+            "image": "https://challengehub.com.ng/logo.png",
+            "description": "ChallengeHub is a software educational company helping learners practise, compete, track progress and grow through technology-powered learning.",
+            "slogan": "Learn. Compete. Grow.",
+            "areaServed": "NG",
+            "sameAs": [
+              "https://whatsapp.com/channel/0029VbCl0vT5fM5WHacrHD0P"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://challengehub.com.ng/#website",
+            "url": "https://challengehub.com.ng/",
+            "name": "ChallengeHub",
+            "description": "ChallengeHub is a software educational company helping learners practise, compete, track progress and grow through technology-powered learning.",
+            "publisher": {
+              "@id": "https://challengehub.com.ng/#organization"
+            },
+            "inLanguage": "en-NG"
+          }
+        ]
       }
     </script>
 
