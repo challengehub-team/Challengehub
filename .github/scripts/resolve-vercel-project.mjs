@@ -11,6 +11,7 @@ const targetDomains = new Set([
   "challengehub.com.ng",
   "www.challengehub.com.ng",
   "marketing-website-woef.vercel.app",
+  "marketing-website-wwuq.vercel.app",
 ]);
 
 async function getJson(path) {

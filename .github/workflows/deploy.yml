@@ -38,6 +38,10 @@ jobs:
         if: env.VERCEL_TOKEN != ''
         run: node .github/scripts/resolve-vercel-project.mjs
 
+      - name: Remove Git metadata before Vercel deploy
+        if: env.VERCEL_TOKEN != ''
+        run: rm -rf .git
+
       - name: Deploy with Vercel CLI
         if: env.VERCEL_TOKEN != ''
         run: |
