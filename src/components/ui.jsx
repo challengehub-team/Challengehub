@@ -23,6 +23,7 @@ export function Button({ as: Tag = "a", variant = "solid", className = "", child
     small: "min-h-[42px] border-brand bg-brand px-4 text-white hover:shadow-[0_10px_25px_#16844725]",
     white: "min-h-[50px] border-white bg-white px-[21px] text-brand hover:bg-white hover:shadow-[0_12px_30px_#03170b55]",
     ghost: "min-h-[50px] border-white/60 bg-white/10 px-[21px] text-white hover:bg-white/20 hover:shadow-none",
+    outline: "min-h-[42px] border-line bg-white px-4 text-ink hover:bg-panel hover:shadow-none",
   };
 
   return (
