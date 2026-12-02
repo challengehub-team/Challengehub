@@ -105,14 +105,40 @@ jobs:
       - name: Check Vercel token
         run: |
           set -e
-          status=$(curl -s -o "$RUNNER_TEMP/vercel-user.json" -w "%{http_code}" \
-            -H "Authorization: Bearer $VERCEL_TOKEN" \
-            https://api.vercel.com/v2/user)
-          echo "Vercel API status: $status"
-          if [ "$status" != "200" ]; then
-            echo "::error::VERCEL_TOKEN check failed with HTTP $status. The token is invalid or expired. Create a new token in Vercel and update the GitHub secret."
-            exit 1
+          check() {
+            status=$(curl -s -o "$RUNNER_TEMP/vercel-check.json" -w "%{http_code}" \
+              -H "Authorization: Bearer $VERCEL_TOKEN" \
+              "$1")
+            echo "Vercel API $2 -> HTTP $status"
+
+            if [ "$status" = "200" ]; then
+              return 0
+            fi
+
+            echo "Response: $(head -c 400 "$RUNNER_TEMP/vercel-check.json")"
+            return 1
+          }
+
+          # A valid token can be a personal token, a team token or a
+          # project-scoped token. Accept any endpoint that proves it works and
+          # only fail when every endpoint is denied.
+          if check "https://api.vercel.com/v2/user" "user"; then
+            echo "Token is valid."
+            exit 0
           fi
+
+          if check "https://api.vercel.com/v2/teams?limit=1" "teams"; then
+            echo "Token is valid (team scope)."
+            exit 0
+          fi
+
+          if check "https://api.vercel.com/v10/projects?limit=1" "projects"; then
+            echo "Token is valid (project scope)."
+            exit 0
+          fi
+
+          echo "::error::VERCEL_TOKEN check failed. Create a new token in Vercel (Account Settings → Tokens) and update the VERCEL_TOKEN secret in this repository."
+          exit 1
 
       - name: Resolve Vercel project
         run: |
