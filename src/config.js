@@ -32,7 +32,7 @@ export const CONTACT_EMAIL = "challengehubcompany@gmail.com";
 // WHATSAPP COMMUNITY — invite links.
 // The community section appears automatically once either link is set.
 export const WHATSAPP_COMMUNITY_URL =
-  "https://chat.whatsapp.com/Ez7NZKRz2LsCQmdUyuAUtLon";
+  "https://chat.whatsapp.com/Ez7NZKRz2LsCQmdUyuAUtL";
 export const WHATSAPP_CHANNEL_URL =
   "https://whatsapp.com/channel/0029VbCl0vT5fM5WHacrHD0P";
 
