@@ -9,6 +9,8 @@ import {
   Database,
   Download,
   ExternalLink,
+  Monitor,
+  ShieldAlert,
   ShieldCheck,
   Smartphone,
   WifiOff,
@@ -21,6 +23,7 @@ const androidSteps = [
   "Tap the Android download button and wait for ChallengeHub.apk to finish downloading.",
   "Open your Downloads or Files app and tap challengehub.apk.",
   "If Android asks, allow your browser or Files app to install unknown apps.",
+  "If Play Protect says the app may be harmful, tap More details, then Install anyway.",
   "Tap Install, then Open. Your existing account and progress stay signed in.",
 ];
 
@@ -31,6 +34,13 @@ const iphoneSteps = [
   "Tap Add. ChallengeHub now opens full-screen from your Home Screen like an app.",
 ];
 
+const windowsSteps = [
+  "Open challengehub.com.ng/app/ in Microsoft Edge or Google Chrome on your laptop.",
+  "Click the install icon in the address bar — the small screen with a down arrow.",
+  "Or open the browser menu (⋯) and choose Apps → Install this site as an app.",
+  "Click Install. ChallengeHub opens in its own window and appears in the Start menu.",
+];
+
 const troubleshooting = [
   {
     icon: ShieldCheck,
@@ -38,9 +48,9 @@ const troubleshooting = [
     body: "Open Settings → Apps → Special app access → Install unknown apps, then allow the app you downloaded with (Chrome, Files, or your browser). Go back and tap the APK again.",
   },
   {
-    icon: AlertTriangle,
-    title: "Google Play Protect warning",
-    body: "Tap More details, then Install anyway. The direct APK is currently debug-signed while the Play Store listing is being verified. Only install the file from challengehub.com.ng.",
+    icon: ShieldAlert,
+    title: "“Unsafe app blocked” or harmful app warning",
+    body: "This is Google Play Protect warning about a direct APK that was not installed from the Play Store. Tap More details, then Install anyway — but only if the file came from challengehub.com.ng. Never install an APK someone sent you on WhatsApp.",
   },
   {
     icon: Smartphone,
@@ -55,12 +65,51 @@ const troubleshooting = [
   {
     icon: Apple,
     title: "Add to Home Screen is missing on iPhone",
-    body: "The option only appears in Safari. If you opened the link in Chrome, Instagram or WhatsApp, tap the browser menu and choose Open in Safari first.",
+    body: "The option only appears in Safari. If you opened the link in Chrome, Instagram or WhatsApp, tap the browser menu and choose Open in Safari first. Then tap Share → Add to Home Screen.",
+  },
+  {
+    icon: Monitor,
+    title: "Windows install option is missing",
+    body: "Use Microsoft Edge or Google Chrome. In Edge, open the ⋯ menu → Apps → Install this site as an app. If your school or office blocks installs, the site still works normally in the browser.",
   },
   {
     icon: WifiOff,
     title: "Practice when there is no internet",
     body: "Open a subject once while online so its questions are cached on your device. ChallengeHub stores cached questions in IndexedDB and keeps quiz attempts queued until your connection returns.",
+  },
+];
+
+const gallery = [
+  {
+    src: "/install/android-unknown-sources.png",
+    label: "Android: allow unknown apps",
+    note: "Tap Allow so Chrome or Files can install the APK.",
+  },
+  {
+    src: "/install/android-play-protect.png",
+    label: "Android: Play Protect warning",
+    note: "Tap More details, then Install anyway for the official APK.",
+  },
+  {
+    src: "/install/ios-add-to-home.png",
+    label: "iPhone: Share sheet",
+    note: "Tap Add to Home Screen in Safari's share sheet.",
+  },
+  {
+    src: "/install/ios-confirm-add.png",
+    label: "iPhone: confirm install",
+    note: "Tap Add. The ChallengeHub icon appears on your Home Screen.",
+  },
+  {
+    src: "/install/ios-home-screen.png",
+    label: "iPhone: installed app",
+    note: "Open it like any app — no App Store required.",
+  },
+  {
+    src: "/install/windows-install.png",
+    label: "Windows: Edge install",
+    note: "Click the install icon in the address bar, then Install.",
+    wide: true,
   },
 ];
 
@@ -79,9 +128,9 @@ function StepList({ steps, tone }) {
   );
 }
 
-function GuideCard({ icon: Icon, label, title, steps, action, actionLabel, tone }) {
+function GuideCard({ icon: Icon, label, title, steps, action, actionLabel, tone, id }) {
   return (
-    <article className="rounded-[20px] border border-[#dcebe1] bg-white p-6 shadow-[0_14px_34px_#184b2810]">
+    <article id={id} className="rounded-[20px] border border-[#dcebe1] bg-white p-6 shadow-[0_14px_34px_#184b2810]">
       <div className={`grid h-12 w-12 place-items-center rounded-2xl ${tone}`}>
         <Icon size={24} />
       </div>
@@ -112,19 +161,20 @@ export default function Install() {
             <ArrowLeft size={15} /> Back to ChallengeHub
           </Link>
           <Eyebrow className="mt-8">INSTALL CHALLENGEHUB</Eyebrow>
-          <h1 className="mt-3 max-w-[780px] font-heading text-[clamp(34px,5vw,54px)] font-bold leading-[1.08] tracking-[-2px] text-ink">
-            Get the app on <span className="text-brand">Android and iPhone.</span>
+          <h1 className="mt-3 max-w-[820px] font-heading text-[clamp(34px,5vw,54px)] font-bold leading-[1.08] tracking-[-2px] text-ink">
+            Get the app on <span className="text-brand">Android, iPhone and Windows.</span>
           </h1>
-          <p className="mt-4 max-w-[650px] text-sm leading-[1.8] text-muted">
-            Android uses the direct APK. iPhone and iPad install the ChallengeHub web app
-            straight from Safari — no App Store, TestFlight or Apple developer account.
+          <p className="mt-4 max-w-[680px] text-sm leading-[1.8] text-muted">
+            Android uses the direct APK. iPhone, iPad and Windows install the same ChallengeHub
+            web app — no App Store, Play Store, TestFlight or Apple developer account needed.
           </p>
         </Container>
       </section>
 
       <Container className="py-[70px] max-[680px]:py-[50px]">
-        <div className="grid grid-cols-2 gap-6 max-[900px]:grid-cols-1">
+        <div className="grid grid-cols-3 gap-6 max-[1050px]:grid-cols-1">
           <GuideCard
+            id="android"
             icon={Download}
             label="Android APK"
             title="Install on Android"
@@ -134,6 +184,7 @@ export default function Install() {
             tone="bg-[#eaf6ed] text-brand"
           />
           <GuideCard
+            id="iphone"
             icon={Apple}
             label="iPhone / iPad web app"
             title="Install on iPhone"
@@ -141,6 +192,16 @@ export default function Install() {
             action={IOS_PWA_URL}
             actionLabel="Open iPhone web app"
             tone="bg-[#f1f4ff] text-[#3b5bdb]"
+          />
+          <GuideCard
+            id="windows"
+            icon={Monitor}
+            label="Windows web app"
+            title="Install on Windows"
+            steps={windowsSteps}
+            action={IOS_PWA_URL}
+            actionLabel="Open web app for Windows"
+            tone="bg-[#ecf5fd] text-[#0f6cbd]"
           />
         </div>
 
@@ -154,9 +215,47 @@ export default function Install() {
               <p className="mt-1 text-xs leading-[1.7] text-muted">
                 When you open a subject online, the app stores its questions in IndexedDB.
                 The questions stay readable without internet, and completed quiz attempts sync
-                back to ChallengeHub when you reconnect.
+                back to ChallengeHub when you reconnect. This works on Android, iPhone, iPad and
+                Windows because they all use the same app bundle.
               </p>
             </div>
+          </div>
+        </div>
+
+        <div className="mt-12">
+          <Eyebrow>WHAT YOU WILL SEE</Eyebrow>
+          <h2 className="mt-2 font-heading text-[clamp(26px,3vw,36px)] font-bold tracking-[-1px] text-ink">
+            Install screens, step by step
+          </h2>
+          <p className="mt-2 max-w-[640px] text-sm leading-[1.7] text-muted">
+            These match the screens Android, iPhone and Windows show during installation.
+            Tap any card to open the full guide for that device.
+          </p>
+
+          <div className="mt-6 grid grid-cols-3 gap-4 max-[980px]:grid-cols-2 max-[640px]:grid-cols-1">
+            {gallery.map((shot) => (
+              <figure
+                key={shot.src}
+                className={`overflow-hidden rounded-[18px] border border-[#dcebe1] bg-white p-3 shadow-[0_12px_30px_#184b280d] ${
+                  shot.wide ? "col-span-3 max-[980px]:col-span-2 max-[640px]:col-span-1" : ""
+                }`}
+              >
+                <div className="overflow-hidden rounded-[12px] border border-[#e9f2ec] bg-[#f4faf6]">
+                  <img
+                    src={shot.src}
+                    alt={shot.label}
+                    loading="lazy"
+                    className={`w-full object-cover object-top ${
+                      shot.wide ? "aspect-[3/2]" : "aspect-[390/844]"
+                    }`}
+                  />
+                </div>
+                <figcaption className="px-1.5 pb-1 pt-3">
+                  <p className="font-heading text-[13px] font-bold text-ink">{shot.label}</p>
+                  <p className="mt-0.5 text-[11px] leading-[1.55] text-muted">{shot.note}</p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
 
@@ -166,7 +265,7 @@ export default function Install() {
             If the install does not work
           </h2>
           <p className="mt-2 max-w-[640px] text-sm leading-[1.7] text-muted">
-            These are the common Android and iPhone messages students see, and what to do next.
+            These are the common Android, iPhone and Windows messages students see, and what to do next.
           </p>
 
           <div className="mt-6 space-y-3">

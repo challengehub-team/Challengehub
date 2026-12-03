@@ -1,5 +1,5 @@
 import { c as Y, r as J } from "./p-DZnVmCdW-BfjoghtZ.js";
-import { c, m as n$1, u as l } from "./index-BSVBe7KC.js";
+import { c, m as n$1, u as l } from "./index-Dz27Tf2M.js";
 // node_modules/@ionic/core/components/p-BjZLJLiN.js
 /*!
 * (C) Ionic http://ionicframework.com - MIT License

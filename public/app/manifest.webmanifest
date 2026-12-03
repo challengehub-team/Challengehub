@@ -7,10 +7,16 @@
   "scope": "/app/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
-  "orientation": "portrait",
+  "orientation": "portrait-primary",
   "background_color": "#f7faf8",
   "theme_color": "#128c3e",
+  "lang": "en-NG",
+  "dir": "ltr",
   "categories": ["education", "productivity"],
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
   "icons": [
     {
       "src": "/app/icon-192.png",
@@ -29,6 +35,59 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/app/screenshots/welcome.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Welcome to ChallengeHub"
+    },
+    {
+      "src": "/app/screenshots/login.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Sign in to your account"
+    },
+    {
+      "src": "/app/screenshots/signup.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Create a ChallengeHub account"
+    },
+    {
+      "src": "/app/screenshots/forgot-password.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Reset your password with an OTP"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Practice past questions",
+      "short_name": "Practice",
+      "description": "Open the subject list and start practising",
+      "url": "/app/past-questions",
+      "icons": [{ "src": "/app/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "See your streak, points and progress",
+      "url": "/app/dashboard",
+      "icons": [{ "src": "/app/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Notifications",
+      "short_name": "Alerts",
+      "description": "Read ChallengeHub updates and replies",
+      "url": "/app/notifications",
+      "icons": [{ "src": "/app/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }

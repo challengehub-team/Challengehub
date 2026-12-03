@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/p-BAId-lif-EnV3XIUw.js","assets/p-ZjP4CjeZ-B7n67IAv.js","assets/p-BjZLJLiN-Dqv3rbea.js","assets/p-DZnVmCdW-BfjoghtZ.js","assets/p-CGPlqk2U-JGu8i2Bq.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/p-BAId-lif-DkgRZDOV.js","assets/p-ZjP4CjeZ-B7n67IAv.js","assets/p-BjZLJLiN-DCRs3HgQ.js","assets/p-DZnVmCdW-BfjoghtZ.js","assets/p-CGPlqk2U-ZIG5XRCu.js"])))=>i.map(i=>d[i]);
 import { _ as v$15, a as Qn, c as Y$5, d as d$25, f as e$14, g as re$1, h as p$19, i as Kn, l as Yt, m as nn$2, n as G$6, o as Rt$1, p as h$23, r as J$5, s as Vn, t as A$5, u as _t } from "./p-DZnVmCdW-BfjoghtZ.js";
 import { n as o$16, t as d$26 } from "./p-ZjP4CjeZ-B7n67IAv.js";
 // \0rolldown/runtime.js
@@ -22271,7 +22271,7 @@ var y$6 = Kn(class extends A$5 {
 	}
 	async componentDidLoad() {
 		this.didLoad = !0, this.rootChanged(), this.gesture = (await __vitePreload(async () => {
-			const { createSwipeBackGesture } = await import("./p-CvJCRpUX-BSriQL55.js");
+			const { createSwipeBackGesture } = await import("./p-CvJCRpUX-BTLTl4JS.js");
 			return { createSwipeBackGesture };
 		}, [])).createSwipeBackGesture(this.el, this.canStart.bind(this), this.onStart.bind(this), this.onMove.bind(this), this.onEnd.bind(this)), this.swipeGestureChanged();
 	}
@@ -30009,9 +30009,9 @@ var d$3 = Kn(class extends A$5 {
 	componentDidLoad() {
 		this.rIC((async () => {
 			const e = d$22(window, "hybrid");
-			if (e$14.getBoolean("_testing") || __vitePreload(() => import("./p-BAId-lif-EnV3XIUw.js").then(((e) => e.startTapClick(e$14))), __vite__mapDeps([0,1])), e$14.getBoolean("statusTap", e) && __vitePreload(() => import("./p-BjZLJLiN-Dqv3rbea.js").then(((e) => e.startStatusTap())), __vite__mapDeps([2,3])), e$14.getBoolean("inputShims", l$1())) {
+			if (e$14.getBoolean("_testing") || __vitePreload(() => import("./p-BAId-lif-DkgRZDOV.js").then(((e) => e.startTapClick(e$14))), __vite__mapDeps([0,1])), e$14.getBoolean("statusTap", e) && __vitePreload(() => import("./p-BjZLJLiN-DCRs3HgQ.js").then(((e) => e.startStatusTap())), __vite__mapDeps([2,3])), e$14.getBoolean("inputShims", l$1())) {
 				const e = d$22(window, "ios") ? "ios" : "android";
-				__vitePreload(() => import("./p-CGPlqk2U-JGu8i2Bq.js").then(((t) => t.startInputShims(e$14, e))), __vite__mapDeps([4,1]));
+				__vitePreload(() => import("./p-CGPlqk2U-ZIG5XRCu.js").then(((t) => t.startInputShims(e$14, e))), __vite__mapDeps([4,1]));
 			}
 			const t = await __vitePreload(() => Promise.resolve().then(() => p_Cu22S_Bl_exports), void 0), i = e || n$17();
 			e$14.getBoolean("hardwareBackButton", i) ? t.startHardwareBackButton() : (n$17() && d$25("[ion-app] - experimentalCloseWatcher was set to `true`, but hardwareBackButton was set to `false`. Both config options must be `true` for the Close Watcher API to be used."), t.blockHardwareBackButton()), "undefined" != typeof window && __vitePreload(() => Promise.resolve().then(() => p_D7_vHX0A_exports).then(((e) => e.startKeyboardAssist(window))), void 0), __vitePreload(() => Promise.resolve().then(() => p_BmVRXR1y_exports).then(((e) => this.focusVisible = e.startFocusVisible())), void 0);
@@ -30175,7 +30175,7 @@ var g$3 = Kn(class extends A$5 {
 			this.gestureOrAnimationInProgress = !0, this.animated && e$14.getBoolean("animated", !0) ? this.swipeHandler && this.swipeHandler.onStart() : this.unblockSwipeClicks = x$11(this.el);
 		};
 		this.gesture = (await __vitePreload(async () => {
-			const { createSwipeBackGesture } = await import("./p-CvJCRpUX-BSriQL55.js");
+			const { createSwipeBackGesture } = await import("./p-CvJCRpUX-BTLTl4JS.js");
 			return { createSwipeBackGesture };
 		}, [])).createSwipeBackGesture(this.el, (() => !this.gestureOrAnimationInProgress && !!this.swipeHandler && this.swipeHandler.canStart()), (() => t()), ((t) => this.ani?.progressStep(t)), ((t, i, s) => {
 			if (this.ani) {
@@ -32819,7 +32819,7 @@ var Weekday;
 	Weekday[Weekday["Saturday"] = 7] = "Saturday";
 })(Weekday || (Weekday = {}));
 // node_modules/@capacitor/local-notifications/dist/esm/index.js
-var LocalNotifications = registerPlugin("LocalNotifications", { web: () => __vitePreload(() => import("./web-BCf6nuB9.js").then((m) => new m.LocalNotificationsWeb()), []) });
+var LocalNotifications = registerPlugin("LocalNotifications", { web: () => __vitePreload(() => import("./web-BlH79vce.js").then((m) => new m.LocalNotificationsWeb()), []) });
 // node_modules/@capacitor-community/sqlite/dist/esm/definitions.js
 /**
 * SQLiteConnection Class
@@ -33587,7 +33587,7 @@ var SQLiteDBConnection = class {
 };
 // node_modules/@capacitor-community/sqlite/dist/esm/index.js
 var CapacitorSQLite = registerPlugin("CapacitorSQLite", {
-	web: () => __vitePreload(() => import("./web-BLuf4mdS.js").then((m) => new m.CapacitorSQLiteWeb()), []),
+	web: () => __vitePreload(() => import("./web-CQHevBNn.js").then((m) => new m.CapacitorSQLiteWeb()), []),
 	electron: () => window.CapacitorCustomPlatform.plugins.CapacitorSQLite
 });
 // node_modules/jeep-sqlite/dist/esm/index-68ac790b.js
@@ -33716,7 +33716,7 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
 		switch (bundleId) {
 			case "jeep-sqlite": return __vitePreload(() => import(
 				/* webpackMode: "lazy" */
-				"./jeep-sqlite.entry-CVzHqkld.js"
+				"./jeep-sqlite.entry-CxxqRgez.js"
 ).then(processMod, consoleError), []);
 		}
 	}
@@ -34545,6 +34545,8 @@ var initializeWebSQLite = async () => {
 	let jeepSqliteElement = document.querySelector("jeep-sqlite");
 	if (!jeepSqliteElement) {
 		jeepSqliteElement = document.createElement("jeep-sqlite");
+		const wasmPath = "/app/".replace(/\/$/, "");
+		jeepSqliteElement.setAttribute("wasmpath", wasmPath);
 		document.body.appendChild(jeepSqliteElement);
 	}
 	await customElements.whenDefined("jeep-sqlite");
@@ -34552,6 +34554,14 @@ var initializeWebSQLite = async () => {
 	await sqliteConnection.initWebStore();
 	webStoreInitialized = true;
 	console.info("ChallengeHub web SQLite store initialized.");
+};
+var persistDatabase = async () => {
+	if (Capacitor.getPlatform() !== "web" || !database) return;
+	try {
+		await sqliteConnection.saveToStore(DATABASE_NAME);
+	} catch (error) {
+		console.warn("Could not persist the web SQLite database:", error);
+	}
 };
 var ensureColumn = async (db, tableName, columnName, definition) => {
 	if (((await db.query(`PRAGMA table_info(${tableName})`)).values || []).some((column) => column.name === columnName)) return;
@@ -34964,6 +34974,7 @@ var saveQuizAttempt = async (attempt) => {
 		values: [clientAttemptId, JSON.stringify(syncPayload)]
 	});
 	await db.executeSet(statements, true);
+	await persistDatabase();
 	return {
 		clientAttemptId,
 		completedAt,
@@ -35123,6 +35134,7 @@ var markQuizAttemptSynced = async (clientAttemptId, serverData = {}) => {
         `,
 		values: [clientAttemptId]
 	}], true);
+	await persistDatabase();
 };
 var markQuizAttemptSyncFailed = async (clientAttemptId, errorMessage = "Synchronization failed.") => {
 	if (!clientAttemptId) throw new Error("Client attempt ID is required.");
@@ -35144,6 +35156,7 @@ var markQuizAttemptSyncFailed = async (clientAttemptId, errorMessage = "Synchron
         `,
 		values: [clientAttemptId]
 	}], true);
+	await persistDatabase();
 };
 // src/Pages/ProgressStore.jsx
 var ProgressContext = (0, import_react.createContext)(null);
@@ -35365,9 +35378,9 @@ function useProgress() {
 	return context;
 }
 // node_modules/@capacitor/splash-screen/dist/esm/index.js
-var SplashScreen = registerPlugin("SplashScreen", { web: () => __vitePreload(() => import("./web-cmBINW0-.js").then((m) => new m.SplashScreenWeb()), []) });
+var SplashScreen = registerPlugin("SplashScreen", { web: () => __vitePreload(() => import("./web-oVLfJ12R.js").then((m) => new m.SplashScreenWeb()), []) });
 // node_modules/@capacitor/preferences/dist/esm/index.js
-var Preferences = registerPlugin("Preferences", { web: () => __vitePreload(() => import("./web-TksIicMS.js").then((m) => new m.PreferencesWeb()), []) });
+var Preferences = registerPlugin("Preferences", { web: () => __vitePreload(() => import("./web-C3Ckyuuh.js").then((m) => new m.PreferencesWeb()), []) });
 // src/services/apiService.js
 var API_URL$5 = "https://monolith-ms79.onrender.com/api/v1".replace(/\/+$/, "");
 var REQUEST_TIMEOUT = 2e4;
@@ -38495,7 +38508,7 @@ var ErrorCode;
 	ErrorCode["NoBrowserOpen"] = "NO_BROWSER_OPEN";
 })(ErrorCode || (ErrorCode = {}));
 // node_modules/@capawesome/capacitor-in-app-browser/dist/esm/index.js
-var InAppBrowser = registerPlugin("InAppBrowser", { web: () => __vitePreload(() => import("./web-z5iDEjT-.js").then((m) => new m.InAppBrowserWeb()), []) });
+var InAppBrowser = registerPlugin("InAppBrowser", { web: () => __vitePreload(() => import("./web-CiGhmYLt.js").then((m) => new m.InAppBrowserWeb()), []) });
 // src/services/checkoutService.js
 var getPaymentReference = (url) => {
 	try {
@@ -39063,6 +39076,7 @@ var saveCachedQuestions = async ({ examType, subject, questions, accessLevel = "
 		]
 	}], true);
 	console.log(`Saved ${savedQuestionCount} ${normalizedSubject} questions to SQLite (${normalizedExamType}, ${normalizedAccessLevel}).`);
+	await persistDatabase();
 	return true;
 };
 /**
@@ -40690,7 +40704,7 @@ function PastQuestions() {
 	}) });
 }
 // node_modules/@capacitor/network/dist/esm/index.js
-var Network = registerPlugin("Network", { web: () => __vitePreload(() => import("./web-Wh_tEXIn.js").then((m) => new m.NetworkWeb()), []) });
+var Network = registerPlugin("Network", { web: () => __vitePreload(() => import("./web-DRRQV13V.js").then((m) => new m.NetworkWeb()), []) });
 // src/services/gamificationService.js
 var getWeeklyLeaderboard = async (limit = 10) => {
 	return apiRequest(`/gamification/leaderboard?limit=${Math.max(1, Math.min(100, Number(limit) || 10))}`);
@@ -42522,7 +42536,7 @@ function Signup() {
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "mt-1.5 text-xs text-gray-400",
-										children: "Got a code from a friend? Enter it here and they earn one free day when you join."
+										children: "Got a code from a friend? Enter it here. They earn one free day after you make your first payment."
 									})
 								] }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
@@ -43053,6 +43067,10 @@ function ForgotPassword() {
 											}),
 											". It expires in 10 minutes."
 										]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "mt-2 text-xs leading-5 text-gray-400",
+										children: "Gmail, Yahoo and Outlook users: if you don't see it, check your spam or junk folder."
 									})
 								]
 							}),
@@ -43719,7 +43737,7 @@ function Profile() {
 	}
 	async function handleShareReferral() {
 		if (!referral?.code) return;
-		const text = `Join me on ChallengeHub! Use my referral code ${referral.code} when you sign up. Every friend who joins earns me one free day of practice. Download: https://challengehub.com.ng`;
+		const text = `Join me on ChallengeHub! Use my referral code ${referral.code} when you sign up. Every friend who makes their first payment earns me one free day of practice. Download: https://challengehub.com.ng`;
 		try {
 			if (navigator.share) await navigator.share({
 				title: "Join ChallengeHub",
@@ -44284,7 +44302,7 @@ function Profile() {
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SectionHeader, {
 								icon: Gift,
 								title: "Refer a friend",
-								subtitle: "Earn one free day for every friend who joins",
+								subtitle: "Earn one free day after each friend makes their first payment",
 								tone: "bg-amber-50 text-amber-700"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -44325,7 +44343,7 @@ function Profile() {
 										children: referral?.referralCount ?? 0
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "mt-0.5 text-[10px] font-bold uppercase tracking-wide text-gray-500",
-										children: "Friends joined"
+										children: "Friends rewarded"
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "rounded-xl bg-gray-50 px-3 py-3",

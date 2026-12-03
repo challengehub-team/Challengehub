@@ -19,8 +19,8 @@ export default function AppShowcase() {
           eyebrow="THE APP IN YOUR POCKET"
           title={<>Practice anywhere, <span className="text-brand">even offline.</span></>}
         >
-          The same ChallengeHub experience on Android and iPhone. Questions you open online are
-          cached on your device with IndexedDB, so you can keep practising without data.
+          The same ChallengeHub experience on Android, iPhone, iPad and Windows. Questions you open
+          online are cached on your device with IndexedDB, so you can keep practising without data.
         </SectionHeading>
 
         <div className="mt-10 grid grid-cols-2 gap-4 max-[680px]:grid-cols-1">
@@ -75,12 +75,20 @@ export default function AppShowcase() {
               </a>
             )}
             {IOS_PWA_URL && (
-              <Link
-                to="/install"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-[10px] border border-[#b9dfc3] bg-white px-4 text-xs font-bold text-brand transition hover:bg-[#f1f9f3]"
-              >
-                iPhone install guide <ArrowRight size={14} />
-              </Link>
+              <>
+                <Link
+                  to="/install"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-[10px] border border-[#b9dfc3] bg-white px-4 text-xs font-bold text-brand transition hover:bg-[#f1f9f3]"
+                >
+                  iPhone install guide <ArrowRight size={14} />
+                </Link>
+                <Link
+                  to="/install#windows"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-[10px] border border-[#b9dfc3] bg-white px-4 text-xs font-bold text-brand transition hover:bg-[#f1f9f3]"
+                >
+                  Windows install <ArrowRight size={14} />
+                </Link>
+              </>
             )}
           </div>
         </div>

@@ -1,4 +1,5 @@
-import { Apple, Download, ExternalLink } from "lucide-react";
+import { Apple, Download, ExternalLink, Monitor } from "lucide-react";
+import { Link } from "react-router-dom";
 
 import { APK_DOWNLOAD_URL, IOS_PWA_URL } from "../config.js";
 
@@ -52,9 +53,26 @@ export default function DownloadButtons() {
         )}
       </div>
 
+      {IOS_PWA_URL && (
+        <Link
+          to="/install#windows"
+          className="mt-2.5 flex min-h-[42px] w-full items-center gap-2.5 rounded-[10px] border border-[#d8e7dd] bg-[#f7fbf8] px-3.5 py-2.5 text-[11px] font-semibold text-[#3e5b47] transition hover:border-[#0f6cbd]/40 hover:bg-[#f0f7fd]"
+        >
+          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#e6f2fb] text-[#0f6cbd]">
+            <Monitor size={13} />
+          </span>
+          <span className="flex-1">
+            On a laptop? Install the Windows app in Edge or Chrome
+          </span>
+          <ExternalLink size={11} className="shrink-0 text-[#7b9485]" />
+        </Link>
+      )}
+
       <p className="mt-2 text-[11px] leading-[1.6] text-muted">
-        Android installs the APK directly. On iPhone or iPad, open the link in
-        Safari and tap <strong className="font-semibold text-ink">Share → Add to Home Screen</strong>. No App Store needed.
+        Android installs the APK directly. On iPhone, iPad or Windows, open the
+        link and install the web app —{" "}
+        <strong className="font-semibold text-ink">Share → Add to Home Screen</strong> on
+        Apple devices. No App Store or Play Store needed.
       </p>
     </div>
   );

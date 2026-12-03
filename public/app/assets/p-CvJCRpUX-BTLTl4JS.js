@@ -1,4 +1,4 @@
-import { _ as r, d as n, h as w } from "./index-BSVBe7KC.js";
+import { _ as r, d as n, h as w } from "./index-Dz27Tf2M.js";
 // node_modules/@ionic/core/components/p-CvJCRpUX.js
 /*!
 * (C) Ionic http://ionicframework.com - MIT License

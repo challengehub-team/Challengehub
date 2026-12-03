@@ -1,6 +1,6 @@
 /* ChallengeHub web app service worker (iOS PWA + installable web app). */
 
-const CACHE_NAME = "challengehub-app-v1";
+const CACHE_NAME = "challengehub-app-v2";
 
 const APP_SHELL = [
   "./",
@@ -10,6 +10,7 @@ const APP_SHELL = [
   "./icon-512.png",
   "./apple-touch-icon.png",
   "./favicon.svg",
+  "./sql-wasm.wasm",
 ];
 
 self.addEventListener("install", (event) => {

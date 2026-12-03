@@ -57,6 +57,7 @@ export default function Footer() {
           <p className="max-w-[290px] text-xs leading-[1.8] text-muted">Take your learning journey with you.</p>
           <a href="/" onClick={goToDownload} className="transition hover:text-brand">Download options <span>↗</span></a>
           <Link to="/install" className="transition hover:text-brand">iPhone install guide</Link>
+          <Link to="/install#windows" className="transition hover:text-brand">Windows install guide</Link>
         </div>
       </Container>
 
