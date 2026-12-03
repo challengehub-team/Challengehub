@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Cool anime avatar">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b0764"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1917"/><stop offset="1" stop-color="#57534e"/></linearGradient>
+    <linearGradient id="hairHi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#57534e"/><stop offset="1" stop-color="#1c1917"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c68642"/><stop offset="1" stop-color="#8d5524"/></linearGradient>
+    <radialGradient id="eye"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#f59e0b"/><stop offset="1" stop-color="#3b0764"/></radialGradient>
+    <linearGradient id="outfit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c2d12"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <rect width="200" height="200" fill="url(#bg)"/>
+  <path d="M-20 170 L220 20" stroke="#fff" stroke-width="26" opacity=".06"/>
+  <path d="M-10 210 L200 60 M40 220 L210 100" stroke="#fff" stroke-width="10" opacity=".05"/>
+  <circle cx="46" cy="44" r="70" fill="url(#glow)"/>
+  <circle cx="164" cy="164" r="64" fill="url(#glow)" opacity=".7"/>
+  <path d="M24 54 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 Z M170 38 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5 Z M174 120 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 Z" fill="#fff" opacity=".8"/>
+  <circle cx="36" cy="128" r="3" fill="#fff" opacity=".6"/><circle cx="154" cy="84" r="2.5" fill="#fff" opacity=".7"/>
+
+  <circle cx="100" cy="68" r="42" fill="url(#hair)"/><circle cx="60" cy="76" r="20" fill="url(#hair)"/><circle cx="140" cy="76" r="20" fill="url(#hair)"/><circle cx="72" cy="48" r="20" fill="url(#hair)"/><circle cx="128" cy="48" r="20" fill="url(#hair)"/><circle cx="100" cy="36" r="22" fill="url(#hair)"/>
+  <path d="M24 200 C28 158 58 142 100 142 C142 142 172 158 176 200 Z" fill="url(#outfit)"/><path d="M38 170 Q100 184 162 170 M34 184 Q100 198 166 184" stroke="#0b1020" stroke-width="4" fill="none" opacity=".35"/><path d="M100 142 V200" stroke="#0b1020" stroke-width="3" opacity=".4"/>
+  <path d="M88 114 H112 V148 H88 Z" fill="#8d5524"/>
+  <ellipse cx="62" cy="96" rx="8" ry="12" fill="#8d5524"/>
+  <ellipse cx="138" cy="96" rx="8" ry="12" fill="#8d5524"/>
+
+  <path d="M62 76 C62 48 80 36 100 36 C120 36 138 48 138 76 C138 102 120 126 100 132 C80 126 62 102 62 76 Z" fill="url(#skin)"/>
+  <path d="M124 56 C136 72 136 102 124 122 C134 108 134 72 124 56 Z" fill="#8d5524" opacity=".22"/>
+  <path d="M74 94 Q84 88 94 94 M106 94 Q116 88 126 94" stroke="#8d5524" stroke-width="2" fill="none" opacity=".6"/>
+  <path d="M100 104 L97 111 H103" stroke="#8d5524" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="70" cy="110" rx="6.5" ry="3" fill="#fb7185" opacity=".22"/>
+  <ellipse cx="130" cy="110" rx="6.5" ry="3" fill="#fb7185" opacity=".22"/>
+  <path d="M92 116 Q100 126 108 116 Q100 121 92 116 Z" fill="#7f1d1d"/><path d="M94 117 Q100 121 106 117" stroke="#fff" stroke-width="2" fill="none"/>
+
+  <path d="M60 82 C58 50 78 36 100 36 C122 36 142 52 140 82 C130 70 120 62 112 60 C102 74 84 80 60 82 Z" fill="url(#hair)"/><circle cx="64" cy="62" r="10" fill="url(#hair)"/><circle cx="84" cy="50" r="10" fill="url(#hair)"/><circle cx="106" cy="50" r="10" fill="url(#hair)"/><circle cx="126" cy="58" r="10" fill="url(#hair)"/>
+  <path d="M72 50 C86 40 110 40 128 52" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g><rect x="66" y="84" width="30" height="20" rx="7" fill="#0b1020"/><rect x="104" y="84" width="30" height="20" rx="7" fill="#0b1020"/><path d="M96 90 H104" stroke="#0b1020" stroke-width="4"/><path d="M70 88 L78 88 M108 88 L116 88" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M66 90 L58 86 M134 90 L142 86" stroke="#0b1020" stroke-width="3"/></g>
+</svg>

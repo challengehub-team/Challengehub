@@ -27,6 +27,11 @@ export const APK_DOWNLOAD_URL = "/challengehub.apk";
 
 // GOOGLE PLAY — leave empty until the Play Store listing is live.
 export const GOOGLE_PLAY_URL = "";
+
+// iPHONE / iPAD — ChallengeHub runs as an installable PWA. No App Store,
+// TestFlight or Apple developer account is needed. The bundle is built into
+// public/app and served from /app/.
+export const IOS_PWA_URL = "/app/";
 export const CONTACT_EMAIL = "challengehubcompany@gmail.com";
 
 // WHATSAPP COMMUNITY — invite links.

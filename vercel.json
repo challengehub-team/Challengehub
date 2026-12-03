@@ -9,6 +9,10 @@
       "destination": "https://monolith-ms79.onrender.com/api/v1/:path*"
     },
     {
+      "source": "/app/:path*",
+      "destination": "/app/index.html"
+    },
+    {
       "source": "/((?!sitemap\\.xml|robots\\.txt).*)",
       "destination": "/index.html"
     }

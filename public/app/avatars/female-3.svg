@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Cool anime avatar">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#78350f"/><stop offset="1" stop-color="#fde047"/></linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18181b"/><stop offset="1" stop-color="#3f3f46"/></linearGradient>
+    <linearGradient id="hairHi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f3f46"/><stop offset="1" stop-color="#18181b"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d5524"/><stop offset="1" stop-color="#5c3317"/></linearGradient>
+    <radialGradient id="eye"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#d97706"/><stop offset="1" stop-color="#78350f"/></radialGradient>
+    <linearGradient id="outfit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f3f46"/><stop offset="1" stop-color="#71717a"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <rect width="200" height="200" fill="url(#bg)"/>
+  <path d="M-20 170 L220 20" stroke="#fff" stroke-width="26" opacity=".06"/>
+  <path d="M-10 210 L200 60 M40 220 L210 100" stroke="#fff" stroke-width="10" opacity=".05"/>
+  <circle cx="46" cy="44" r="70" fill="url(#glow)"/>
+  <circle cx="164" cy="164" r="64" fill="url(#glow)" opacity=".7"/>
+  <path d="M24 54 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 Z M170 38 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5 Z M174 120 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 Z" fill="#fff" opacity=".8"/>
+  <circle cx="36" cy="128" r="3" fill="#fff" opacity=".6"/><circle cx="154" cy="84" r="2.5" fill="#fff" opacity=".7"/>
+
+  <path d="M132 50 C164 48 176 76 168 112 C162 140 146 152 132 144 C148 126 152 92 132 72 Z" fill="url(#hair)"/><path d="M56 88 C52 46 76 30 100 30 C124 30 148 46 144 88 L142 118 L58 118 Z" fill="url(#hair)"/>
+  <path d="M24 200 C28 158 58 142 100 142 C142 142 172 158 176 200 Z" fill="url(#outfit)"/><path d="M82 142 L100 158 L118 142 L124 150 L100 174 L76 150 Z" fill="#0b1020" opacity=".35"/><path d="M100 158 V200" stroke="#f8fafc" stroke-width="2.5" opacity=".8"/>
+  <path d="M88 114 H112 V148 H88 Z" fill="#5c3317"/>
+  <ellipse cx="62" cy="96" rx="8" ry="12" fill="#5c3317"/>
+  <ellipse cx="138" cy="96" rx="8" ry="12" fill="#5c3317"/>
+
+  <path d="M62 76 C62 48 80 36 100 36 C120 36 138 48 138 76 C138 102 120 126 100 132 C80 126 62 102 62 76 Z" fill="url(#skin)"/>
+  <path d="M124 56 C136 72 136 102 124 122 C134 108 134 72 124 56 Z" fill="#5c3317" opacity=".22"/>
+  <path d="M74 94 Q84 88 94 94 M106 94 Q116 88 126 94" stroke="#5c3317" stroke-width="2" fill="none" opacity=".6"/>
+  <path d="M100 104 L97 111 H103" stroke="#5c3317" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="70" cy="110" rx="6.5" ry="3" fill="#fb7185" opacity=".22"/>
+  <ellipse cx="130" cy="110" rx="6.5" ry="3" fill="#fb7185" opacity=".22"/>
+  <path d="M92 116 Q100 126 108 116 Q100 121 92 116 Z" fill="#7f1d1d"/><path d="M94 117 Q100 121 106 117" stroke="#fff" stroke-width="2" fill="none"/>
+
+  <path d="M58 80 C56 46 78 30 101 31 C128 32 146 50 142 82 C132 68 122 60 112 58 C102 74 84 80 58 80 Z" fill="url(#hair)"/><path d="M70 42 C90 30 118 32 134 50 L126 60 C112 48 88 48 74 60 Z" fill="url(#hairHi)" opacity=".55"/>
+  <path d="M70 44 C88 34 114 34 132 50" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g><rect x="66" y="84" width="30" height="20" rx="7" fill="#0b1020"/><rect x="104" y="84" width="30" height="20" rx="7" fill="#0b1020"/><path d="M96 90 H104" stroke="#0b1020" stroke-width="4"/><path d="M70 88 L78 88 M108 88 L116 88" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M66 90 L58 86 M134 90 L142 86" stroke="#0b1020" stroke-width="3"/></g>
+</svg>

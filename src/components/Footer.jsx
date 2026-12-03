@@ -49,12 +49,14 @@ export default function Footer() {
           <Link to="/" className="transition hover:text-brand">Home</Link>
           <Link to="/about" className="transition hover:text-brand">About Us</Link>
           <Link to="/contact" className="transition hover:text-brand">Contact Us</Link>
+          <Link to="/install" className="transition hover:text-brand">Install the app</Link>
         </div>
 
         <div className="flex flex-col items-start gap-[13px] text-xs text-[#3e5b47]">
           <h3 className="mb-[9px] mt-1 font-heading text-sm font-semibold text-ink">Get the app</h3>
           <p className="max-w-[290px] text-xs leading-[1.8] text-muted">Take your learning journey with you.</p>
           <a href="/" onClick={goToDownload} className="transition hover:text-brand">Download options <span>↗</span></a>
+          <Link to="/install" className="transition hover:text-brand">iPhone install guide</Link>
         </div>
       </Container>
 
