@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
+import ReleaseBanner from "./components/ReleaseBanner.jsx";
 import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
@@ -32,6 +33,7 @@ export default function App() {
       <ScrollManager />
       <div className="overflow-hidden">
         <Navbar />
+        <ReleaseBanner />
         <main>
           <Routes>
             <Route path="/" element={<Home />} />

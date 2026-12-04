@@ -1,4 +1,4 @@
-import { i as WebPlugin } from "./index-Dz27Tf2M.js";
+import { i as WebPlugin } from "./index-m8CPwARB.js";
 // node_modules/@capawesome/capacitor-in-app-browser/dist/esm/web.js
 var InAppBrowserWeb = class InAppBrowserWeb extends WebPlugin {
 	async clearCache() {

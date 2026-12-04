@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/p-BAId-lif-DkgRZDOV.js","assets/p-ZjP4CjeZ-B7n67IAv.js","assets/p-BjZLJLiN-DCRs3HgQ.js","assets/p-DZnVmCdW-BfjoghtZ.js","assets/p-CGPlqk2U-ZIG5XRCu.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/p-BAId-lif-BXgQhGoU.js","assets/p-ZjP4CjeZ-B7n67IAv.js","assets/p-BjZLJLiN-4E5y94fx.js","assets/p-DZnVmCdW-BfjoghtZ.js","assets/p-CGPlqk2U-C8_Etbdm.js"])))=>i.map(i=>d[i]);
 import { _ as v$15, a as Qn, c as Y$5, d as d$25, f as e$14, g as re$1, h as p$19, i as Kn, l as Yt, m as nn$2, n as G$6, o as Rt$1, p as h$23, r as J$5, s as Vn, t as A$5, u as _t } from "./p-DZnVmCdW-BfjoghtZ.js";
 import { n as o$16, t as d$26 } from "./p-ZjP4CjeZ-B7n67IAv.js";
 // \0rolldown/runtime.js
@@ -22271,7 +22271,7 @@ var y$6 = Kn(class extends A$5 {
 	}
 	async componentDidLoad() {
 		this.didLoad = !0, this.rootChanged(), this.gesture = (await __vitePreload(async () => {
-			const { createSwipeBackGesture } = await import("./p-CvJCRpUX-BTLTl4JS.js");
+			const { createSwipeBackGesture } = await import("./p-CvJCRpUX-CLrQ2wTH.js");
 			return { createSwipeBackGesture };
 		}, [])).createSwipeBackGesture(this.el, this.canStart.bind(this), this.onStart.bind(this), this.onMove.bind(this), this.onEnd.bind(this)), this.swipeGestureChanged();
 	}
@@ -30009,9 +30009,9 @@ var d$3 = Kn(class extends A$5 {
 	componentDidLoad() {
 		this.rIC((async () => {
 			const e = d$22(window, "hybrid");
-			if (e$14.getBoolean("_testing") || __vitePreload(() => import("./p-BAId-lif-DkgRZDOV.js").then(((e) => e.startTapClick(e$14))), __vite__mapDeps([0,1])), e$14.getBoolean("statusTap", e) && __vitePreload(() => import("./p-BjZLJLiN-DCRs3HgQ.js").then(((e) => e.startStatusTap())), __vite__mapDeps([2,3])), e$14.getBoolean("inputShims", l$1())) {
+			if (e$14.getBoolean("_testing") || __vitePreload(() => import("./p-BAId-lif-BXgQhGoU.js").then(((e) => e.startTapClick(e$14))), __vite__mapDeps([0,1])), e$14.getBoolean("statusTap", e) && __vitePreload(() => import("./p-BjZLJLiN-4E5y94fx.js").then(((e) => e.startStatusTap())), __vite__mapDeps([2,3])), e$14.getBoolean("inputShims", l$1())) {
 				const e = d$22(window, "ios") ? "ios" : "android";
-				__vitePreload(() => import("./p-CGPlqk2U-ZIG5XRCu.js").then(((t) => t.startInputShims(e$14, e))), __vite__mapDeps([4,1]));
+				__vitePreload(() => import("./p-CGPlqk2U-C8_Etbdm.js").then(((t) => t.startInputShims(e$14, e))), __vite__mapDeps([4,1]));
 			}
 			const t = await __vitePreload(() => Promise.resolve().then(() => p_Cu22S_Bl_exports), void 0), i = e || n$17();
 			e$14.getBoolean("hardwareBackButton", i) ? t.startHardwareBackButton() : (n$17() && d$25("[ion-app] - experimentalCloseWatcher was set to `true`, but hardwareBackButton was set to `false`. Both config options must be `true` for the Close Watcher API to be used."), t.blockHardwareBackButton()), "undefined" != typeof window && __vitePreload(() => Promise.resolve().then(() => p_D7_vHX0A_exports).then(((e) => e.startKeyboardAssist(window))), void 0), __vitePreload(() => Promise.resolve().then(() => p_BmVRXR1y_exports).then(((e) => this.focusVisible = e.startFocusVisible())), void 0);
@@ -30175,7 +30175,7 @@ var g$3 = Kn(class extends A$5 {
 			this.gestureOrAnimationInProgress = !0, this.animated && e$14.getBoolean("animated", !0) ? this.swipeHandler && this.swipeHandler.onStart() : this.unblockSwipeClicks = x$11(this.el);
 		};
 		this.gesture = (await __vitePreload(async () => {
-			const { createSwipeBackGesture } = await import("./p-CvJCRpUX-BTLTl4JS.js");
+			const { createSwipeBackGesture } = await import("./p-CvJCRpUX-CLrQ2wTH.js");
 			return { createSwipeBackGesture };
 		}, [])).createSwipeBackGesture(this.el, (() => !this.gestureOrAnimationInProgress && !!this.swipeHandler && this.swipeHandler.canStart()), (() => t()), ((t) => this.ani?.progressStep(t)), ((t, i, s) => {
 			if (this.ani) {
@@ -32819,7 +32819,7 @@ var Weekday;
 	Weekday[Weekday["Saturday"] = 7] = "Saturday";
 })(Weekday || (Weekday = {}));
 // node_modules/@capacitor/local-notifications/dist/esm/index.js
-var LocalNotifications = registerPlugin("LocalNotifications", { web: () => __vitePreload(() => import("./web-BlH79vce.js").then((m) => new m.LocalNotificationsWeb()), []) });
+var LocalNotifications = registerPlugin("LocalNotifications", { web: () => __vitePreload(() => import("./web-fUg3SWgj.js").then((m) => new m.LocalNotificationsWeb()), []) });
 // node_modules/@capacitor-community/sqlite/dist/esm/definitions.js
 /**
 * SQLiteConnection Class
@@ -33587,7 +33587,7 @@ var SQLiteDBConnection = class {
 };
 // node_modules/@capacitor-community/sqlite/dist/esm/index.js
 var CapacitorSQLite = registerPlugin("CapacitorSQLite", {
-	web: () => __vitePreload(() => import("./web-CQHevBNn.js").then((m) => new m.CapacitorSQLiteWeb()), []),
+	web: () => __vitePreload(() => import("./web-iY1VAtHa.js").then((m) => new m.CapacitorSQLiteWeb()), []),
 	electron: () => window.CapacitorCustomPlatform.plugins.CapacitorSQLite
 });
 // node_modules/jeep-sqlite/dist/esm/index-68ac790b.js
@@ -33716,7 +33716,7 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
 		switch (bundleId) {
 			case "jeep-sqlite": return __vitePreload(() => import(
 				/* webpackMode: "lazy" */
-				"./jeep-sqlite.entry-CxxqRgez.js"
+				"./jeep-sqlite.entry-BkA7ZVTG.js"
 ).then(processMod, consoleError), []);
 		}
 	}
@@ -35378,11 +35378,11 @@ function useProgress() {
 	return context;
 }
 // node_modules/@capacitor/splash-screen/dist/esm/index.js
-var SplashScreen = registerPlugin("SplashScreen", { web: () => __vitePreload(() => import("./web-oVLfJ12R.js").then((m) => new m.SplashScreenWeb()), []) });
+var SplashScreen = registerPlugin("SplashScreen", { web: () => __vitePreload(() => import("./web-BrRF8TfG.js").then((m) => new m.SplashScreenWeb()), []) });
 // node_modules/@capacitor/preferences/dist/esm/index.js
-var Preferences = registerPlugin("Preferences", { web: () => __vitePreload(() => import("./web-C3Ckyuuh.js").then((m) => new m.PreferencesWeb()), []) });
+var Preferences = registerPlugin("Preferences", { web: () => __vitePreload(() => import("./web-CilOaysM.js").then((m) => new m.PreferencesWeb()), []) });
 // src/services/apiService.js
-var API_URL$5 = "https://monolith-ms79.onrender.com/api/v1".replace(/\/+$/, "");
+var API_URL$5 = "/api/v1".replace(/\/+$/, "");
 var REQUEST_TIMEOUT = 2e4;
 var refreshPromise = null;
 var getAccessToken$1 = async () => {
@@ -35446,16 +35446,28 @@ var apiRequest = async (path, options = {}) => {
 		if (!newToken) throw new Error("Token refresh failed.");
 		headers.set("Authorization", `Bearer ${newToken}`);
 		response = await executeRequest(url, fetchOptions, headers, timeoutMs);
-	} catch {
-		throw new Error("Your session has expired. Please log in again.");
+	} catch (error) {
+		if (error?.authFailure) try {
+			const { endSession } = await __vitePreload(async () => {
+				const { endSession } = await Promise.resolve().then(() => authService_exports);
+				return { endSession };
+			}, void 0);
+			await endSession(error.message);
+		} catch (sessionError) {
+			console.warn("Could not clear the ended session:", sessionError);
+		}
+		throw error instanceof Error ? error : /* @__PURE__ */ new Error("Your session has expired. Please log in again.");
 	}
 	const result = await parseResponse(response);
 	if (!response.ok || result.success === false) throw new Error(result.message || `Request failed with status ${response.status}.`);
 	return result;
 };
 // src/services/authService.js
-var authService_exports = /* @__PURE__ */ __exportAll({ refreshAccessToken: () => refreshAccessToken });
-var API_URL$4 = `${"https://monolith-ms79.onrender.com/api/v1".replace(/\/+$/, "")}/auth`;
+var authService_exports = /* @__PURE__ */ __exportAll({
+	endSession: () => endSession,
+	refreshAccessToken: () => refreshAccessToken
+});
+var API_URL$4 = `${"/api/v1".replace(/\/+$/, "")}/auth`;
 var REFRESH_TIMEOUT_MS = 8e3;
 var DEVICE_ID_KEY = "challengehub_device_id";
 var DEVICE_ID_BACKUP_KEY = "challengehub_device_id_backup";
@@ -35643,6 +35655,10 @@ var clearAuthSession = async () => {
 	await Preferences.remove({ key: SESSION_USER_KEY });
 	await Preferences.remove({ key: SESSION_BACKUP_KEY });
 };
+var endSession = async (message) => {
+	await clearAuthSession();
+	if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("challengehub:session-ended", { detail: { message: message || "Your session has ended. Please log in again." } }));
+};
 var logoutUser = async () => {
 	try {
 		const deviceId = await getOrCreateDeviceId();
@@ -35694,7 +35710,6 @@ var resetPassword = async ({ token, password }) => {
 function Splash() {
 	const navigate = useNavigate();
 	(0, import_react.useEffect)(() => {
-		let timer;
 		let cancelled = false;
 		async function startSplash() {
 			await new Promise((resolve) => setTimeout(resolve, 700));
@@ -35722,7 +35737,6 @@ function Splash() {
 		startSplash();
 		return () => {
 			cancelled = true;
-			clearTimeout(timer);
 		};
 	}, [navigate]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
@@ -36008,7 +36022,7 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$59 = {
+var __iconData$60 = {
 	name: "arrow-left",
 	size: 24,
 	node: [["path", {
@@ -36019,8 +36033,8 @@ var __iconData$59 = {
 		key: "x3x0zl"
 	}]]
 };
-__iconData$59.node;
-var ArrowLeft = createLucideIcon(__iconData$59);
+__iconData$60.node;
+var ArrowLeft = createLucideIcon(__iconData$60);
 // node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36028,7 +36042,7 @@ var ArrowLeft = createLucideIcon(__iconData$59);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$58 = {
+var __iconData$59 = {
 	name: "arrow-right",
 	size: 24,
 	node: [["path", {
@@ -36039,8 +36053,8 @@ var __iconData$58 = {
 		key: "xquz4c"
 	}]]
 };
-__iconData$58.node;
-var ArrowRight = createLucideIcon(__iconData$58);
+__iconData$59.node;
+var ArrowRight = createLucideIcon(__iconData$59);
 // node_modules/lucide-react/dist/esm/icons/arrow-up-right.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36048,7 +36062,7 @@ var ArrowRight = createLucideIcon(__iconData$58);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$57 = {
+var __iconData$58 = {
 	name: "arrow-up-right",
 	size: 24,
 	node: [["path", {
@@ -36059,8 +36073,8 @@ var __iconData$57 = {
 		key: "1vkiza"
 	}]]
 };
-__iconData$57.node;
-var ArrowUpRight = createLucideIcon(__iconData$57);
+__iconData$58.node;
+var ArrowUpRight = createLucideIcon(__iconData$58);
 // node_modules/lucide-react/dist/esm/icons/at-sign.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36068,7 +36082,7 @@ var ArrowUpRight = createLucideIcon(__iconData$57);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$56 = {
+var __iconData$57 = {
 	name: "at-sign",
 	size: 24,
 	node: [["circle", {
@@ -36081,8 +36095,8 @@ var __iconData$56 = {
 		key: "7n84p3"
 	}]]
 };
-__iconData$56.node;
-var AtSign = createLucideIcon(__iconData$56);
+__iconData$57.node;
+var AtSign = createLucideIcon(__iconData$57);
 // node_modules/lucide-react/dist/esm/icons/atom.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36090,7 +36104,7 @@ var AtSign = createLucideIcon(__iconData$56);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$55 = {
+var __iconData$56 = {
 	name: "atom",
 	size: 24,
 	node: [
@@ -36110,8 +36124,8 @@ var __iconData$55 = {
 		}]
 	]
 };
-__iconData$55.node;
-var Atom = createLucideIcon(__iconData$55);
+__iconData$56.node;
+var Atom = createLucideIcon(__iconData$56);
 // node_modules/lucide-react/dist/esm/icons/award.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36119,7 +36133,7 @@ var Atom = createLucideIcon(__iconData$55);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$54 = {
+var __iconData$55 = {
 	name: "award",
 	size: 24,
 	node: [["path", {
@@ -36132,8 +36146,8 @@ var __iconData$54 = {
 		key: "1vp47v"
 	}]]
 };
-__iconData$54.node;
-var Award = createLucideIcon(__iconData$54);
+__iconData$55.node;
+var Award = createLucideIcon(__iconData$55);
 // node_modules/lucide-react/dist/esm/icons/bell.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36141,7 +36155,7 @@ var Award = createLucideIcon(__iconData$54);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$53 = {
+var __iconData$54 = {
 	name: "bell",
 	size: 24,
 	node: [["path", {
@@ -36152,8 +36166,8 @@ var __iconData$53 = {
 		key: "11g9vi"
 	}]]
 };
-__iconData$53.node;
-var Bell = createLucideIcon(__iconData$53);
+__iconData$54.node;
+var Bell = createLucideIcon(__iconData$54);
 // node_modules/lucide-react/dist/esm/icons/book-bookmark.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36161,7 +36175,7 @@ var Bell = createLucideIcon(__iconData$53);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$52 = {
+var __iconData$53 = {
 	name: "book-bookmark",
 	size: 24,
 	node: [["path", {
@@ -36173,8 +36187,8 @@ var __iconData$52 = {
 	}]],
 	aliases: ["book-marked"]
 };
-__iconData$52.node;
-var BookBookmark = createLucideIcon(__iconData$52);
+__iconData$53.node;
+var BookBookmark = createLucideIcon(__iconData$53);
 // node_modules/lucide-react/dist/esm/icons/book-open.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36182,7 +36196,7 @@ var BookBookmark = createLucideIcon(__iconData$52);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$51 = {
+var __iconData$52 = {
 	name: "book-open",
 	size: 24,
 	node: [["path", {
@@ -36193,8 +36207,8 @@ var __iconData$51 = {
 		key: "1fyvmf"
 	}]]
 };
-__iconData$51.node;
-var BookOpen = createLucideIcon(__iconData$51);
+__iconData$52.node;
+var BookOpen = createLucideIcon(__iconData$52);
 // node_modules/lucide-react/dist/esm/icons/calculator.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36202,7 +36216,7 @@ var BookOpen = createLucideIcon(__iconData$51);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$50 = {
+var __iconData$51 = {
 	name: "calculator",
 	size: 24,
 	node: [
@@ -36258,8 +36272,8 @@ var __iconData$50 = {
 		}]
 	]
 };
-__iconData$50.node;
-var Calculator = createLucideIcon(__iconData$50);
+__iconData$51.node;
+var Calculator = createLucideIcon(__iconData$51);
 // node_modules/lucide-react/dist/esm/icons/camera.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36267,7 +36281,7 @@ var Calculator = createLucideIcon(__iconData$50);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$49 = {
+var __iconData$50 = {
 	name: "camera",
 	size: 24,
 	node: [["path", {
@@ -36280,8 +36294,8 @@ var __iconData$49 = {
 		key: "1vg3eu"
 	}]]
 };
-__iconData$49.node;
-var Camera = createLucideIcon(__iconData$49);
+__iconData$50.node;
+var Camera = createLucideIcon(__iconData$50);
 // node_modules/lucide-react/dist/esm/icons/chart-no-axes-combined.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36289,7 +36303,7 @@ var Camera = createLucideIcon(__iconData$49);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$48 = {
+var __iconData$49 = {
 	name: "chart-no-axes-combined",
 	size: 24,
 	node: [
@@ -36319,8 +36333,8 @@ var __iconData$48 = {
 		}]
 	]
 };
-__iconData$48.node;
-var ChartNoAxesCombined = createLucideIcon(__iconData$48);
+__iconData$49.node;
+var ChartNoAxesCombined = createLucideIcon(__iconData$49);
 // node_modules/lucide-react/dist/esm/icons/check-check.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36328,7 +36342,7 @@ var ChartNoAxesCombined = createLucideIcon(__iconData$48);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$47 = {
+var __iconData$48 = {
 	name: "check-check",
 	size: 24,
 	node: [["path", {
@@ -36339,8 +36353,8 @@ var __iconData$47 = {
 		key: "ke71qq"
 	}]]
 };
-__iconData$47.node;
-var CheckCheck = createLucideIcon(__iconData$47);
+__iconData$48.node;
+var CheckCheck = createLucideIcon(__iconData$48);
 // node_modules/lucide-react/dist/esm/icons/check.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36348,7 +36362,7 @@ var CheckCheck = createLucideIcon(__iconData$47);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$46 = {
+var __iconData$47 = {
 	name: "check",
 	size: 24,
 	node: [["path", {
@@ -36356,8 +36370,8 @@ var __iconData$46 = {
 		key: "1gmf2c"
 	}]]
 };
-__iconData$46.node;
-var Check = createLucideIcon(__iconData$46);
+__iconData$47.node;
+var Check = createLucideIcon(__iconData$47);
 // node_modules/lucide-react/dist/esm/icons/chevron-down.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36365,7 +36379,7 @@ var Check = createLucideIcon(__iconData$46);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$45 = {
+var __iconData$46 = {
 	name: "chevron-down",
 	size: 24,
 	node: [["path", {
@@ -36373,8 +36387,8 @@ var __iconData$45 = {
 		key: "qrunsl"
 	}]]
 };
-__iconData$45.node;
-var ChevronDown = createLucideIcon(__iconData$45);
+__iconData$46.node;
+var ChevronDown = createLucideIcon(__iconData$46);
 // node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36382,7 +36396,7 @@ var ChevronDown = createLucideIcon(__iconData$45);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$44 = {
+var __iconData$45 = {
 	name: "chevron-left",
 	size: 24,
 	node: [["path", {
@@ -36390,8 +36404,8 @@ var __iconData$44 = {
 		key: "1wnfg3"
 	}]]
 };
-__iconData$44.node;
-var ChevronLeft = createLucideIcon(__iconData$44);
+__iconData$45.node;
+var ChevronLeft = createLucideIcon(__iconData$45);
 // node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36399,7 +36413,7 @@ var ChevronLeft = createLucideIcon(__iconData$44);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$43 = {
+var __iconData$44 = {
 	name: "chevron-right",
 	size: 24,
 	node: [["path", {
@@ -36407,8 +36421,8 @@ var __iconData$43 = {
 		key: "mthhwq"
 	}]]
 };
-__iconData$43.node;
-var ChevronRight = createLucideIcon(__iconData$43);
+__iconData$44.node;
+var ChevronRight = createLucideIcon(__iconData$44);
 // node_modules/lucide-react/dist/esm/icons/chevron-up.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36416,7 +36430,7 @@ var ChevronRight = createLucideIcon(__iconData$43);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$42 = {
+var __iconData$43 = {
 	name: "chevron-up",
 	size: 24,
 	node: [["path", {
@@ -36424,8 +36438,8 @@ var __iconData$42 = {
 		key: "153udz"
 	}]]
 };
-__iconData$42.node;
-var ChevronUp = createLucideIcon(__iconData$42);
+__iconData$43.node;
+var ChevronUp = createLucideIcon(__iconData$43);
 // node_modules/lucide-react/dist/esm/icons/circle-check.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36433,7 +36447,7 @@ var ChevronUp = createLucideIcon(__iconData$42);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$41 = {
+var __iconData$42 = {
 	name: "circle-check",
 	size: 24,
 	node: [["circle", {
@@ -36447,8 +36461,8 @@ var __iconData$41 = {
 	}]],
 	aliases: ["check-circle-2"]
 };
-__iconData$41.node;
-var CircleCheck = createLucideIcon(__iconData$41);
+__iconData$42.node;
+var CircleCheck = createLucideIcon(__iconData$42);
 // node_modules/lucide-react/dist/esm/icons/circle-exclamation-point.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36456,7 +36470,7 @@ var CircleCheck = createLucideIcon(__iconData$41);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$40 = {
+var __iconData$41 = {
 	name: "circle-exclamation-point",
 	size: 24,
 	node: [
@@ -36483,8 +36497,8 @@ var __iconData$40 = {
 	],
 	aliases: ["alert-circle", "circle-alert"]
 };
-__iconData$40.node;
-var CircleExclamationPoint = createLucideIcon(__iconData$40);
+__iconData$41.node;
+var CircleExclamationPoint = createLucideIcon(__iconData$41);
 // node_modules/lucide-react/dist/esm/icons/circle-x.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36492,7 +36506,7 @@ var CircleExclamationPoint = createLucideIcon(__iconData$40);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$39 = {
+var __iconData$40 = {
 	name: "circle-x",
 	size: 24,
 	node: [
@@ -36513,8 +36527,8 @@ var __iconData$39 = {
 	],
 	aliases: ["x-circle"]
 };
-__iconData$39.node;
-var CircleX = createLucideIcon(__iconData$39);
+__iconData$40.node;
+var CircleX = createLucideIcon(__iconData$40);
 // node_modules/lucide-react/dist/esm/icons/clock-3.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36522,7 +36536,7 @@ var CircleX = createLucideIcon(__iconData$39);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$38 = {
+var __iconData$39 = {
 	name: "clock-3",
 	size: 24,
 	node: [["circle", {
@@ -36535,8 +36549,8 @@ var __iconData$38 = {
 		key: "135r8i"
 	}]]
 };
-__iconData$38.node;
-var Clock3 = createLucideIcon(__iconData$38);
+__iconData$39.node;
+var Clock3 = createLucideIcon(__iconData$39);
 // node_modules/lucide-react/dist/esm/icons/copy.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36544,7 +36558,7 @@ var Clock3 = createLucideIcon(__iconData$38);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$37 = {
+var __iconData$38 = {
 	name: "copy",
 	size: 24,
 	node: [["rect", {
@@ -36560,8 +36574,8 @@ var __iconData$37 = {
 		key: "zix9uf"
 	}]]
 };
-__iconData$37.node;
-var Copy = createLucideIcon(__iconData$37);
+__iconData$38.node;
+var Copy = createLucideIcon(__iconData$38);
 // node_modules/lucide-react/dist/esm/icons/crown.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36569,7 +36583,7 @@ var Copy = createLucideIcon(__iconData$37);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$36 = {
+var __iconData$37 = {
 	name: "crown",
 	size: 24,
 	node: [["path", {
@@ -36580,8 +36594,8 @@ var __iconData$36 = {
 		key: "11awu3"
 	}]]
 };
-__iconData$36.node;
-var Crown = createLucideIcon(__iconData$36);
+__iconData$37.node;
+var Crown = createLucideIcon(__iconData$37);
 // node_modules/lucide-react/dist/esm/icons/dna.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36589,7 +36603,7 @@ var Crown = createLucideIcon(__iconData$36);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$35 = {
+var __iconData$36 = {
 	name: "dna",
 	size: 24,
 	node: [
@@ -36639,8 +36653,35 @@ var __iconData$35 = {
 		}]
 	]
 };
+__iconData$36.node;
+var Dna = createLucideIcon(__iconData$36);
+// node_modules/lucide-react/dist/esm/icons/download.mjs
+/**
+* @license lucide-react v1.74.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var __iconData$35 = {
+	name: "download",
+	size: 24,
+	node: [
+		["path", {
+			d: "M12 15V3",
+			key: "m9g1x1"
+		}],
+		["path", {
+			d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
+			key: "ih7n3h"
+		}],
+		["path", {
+			d: "m7 10 5 5 5-5",
+			key: "brsn70"
+		}]
+	]
+};
 __iconData$35.node;
-var Dna = createLucideIcon(__iconData$35);
+var Download = createLucideIcon(__iconData$35);
 // node_modules/lucide-react/dist/esm/icons/earth.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -37892,7 +37933,7 @@ var initializeLocalNotifications = async () => {
 	}
 };
 // src/services/notificationService.js
-var API_BASE_URL = "https://monolith-ms79.onrender.com/api/v1";
+var API_BASE_URL$1 = "/api/v1";
 var JWT_KEY = "challengehub_token";
 var FCM_TOKEN_KEY = "challengehub_fcm_token";
 var listenersRegistered = false;
@@ -37908,7 +37949,7 @@ async function registerTokenWithBackend(fcmToken) {
 			console.log("FCM token saved. Waiting for student login.");
 			return false;
 		}
-		const response = await fetch(`${API_BASE_URL.replace(/\/+$/, "")}/notifications/register-token`, {
+		const response = await fetch(`${API_BASE_URL$1.replace(/\/+$/, "")}/notifications/register-token`, {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
@@ -38421,7 +38462,7 @@ function Dashboard() {
 	}) });
 }
 // src/services/paymentService.js
-var API_URL$3 = `${"https://monolith-ms79.onrender.com/api/v1".replace(/\/+$/, "")}/payments`;
+var API_URL$3 = `${"/api/v1".replace(/\/+$/, "")}/payments`;
 var getAccessToken = async () => {
 	const storedToken = await Preferences.get({ key: "challengehub_token" });
 	if (!storedToken.value) throw new Error("Please log in to continue.");
@@ -38446,7 +38487,7 @@ var makeAuthenticatedRequest = async (url, options = {}) => {
 		response = await sendRequest(token);
 	}
 	const responseText = await response.text();
-	let result = null;
+	let result;
 	try {
 		result = responseText ? JSON.parse(responseText) : null;
 	} catch {
@@ -38508,7 +38549,8 @@ var ErrorCode;
 	ErrorCode["NoBrowserOpen"] = "NO_BROWSER_OPEN";
 })(ErrorCode || (ErrorCode = {}));
 // node_modules/@capawesome/capacitor-in-app-browser/dist/esm/index.js
-var InAppBrowser = registerPlugin("InAppBrowser", { web: () => __vitePreload(() => import("./web-CiGhmYLt.js").then((m) => new m.InAppBrowserWeb()), []) });
+var esm_exports = /* @__PURE__ */ __exportAll({ InAppBrowser: () => InAppBrowser });
+var InAppBrowser = registerPlugin("InAppBrowser", { web: () => __vitePreload(() => import("./web-zLw5YCZL.js").then((m) => new m.InAppBrowserWeb()), []) });
 // src/services/checkoutService.js
 var getPaymentReference = (url) => {
 	try {
@@ -40704,7 +40746,7 @@ function PastQuestions() {
 	}) });
 }
 // node_modules/@capacitor/network/dist/esm/index.js
-var Network = registerPlugin("Network", { web: () => __vitePreload(() => import("./web-DRRQV13V.js").then((m) => new m.NetworkWeb()), []) });
+var Network = registerPlugin("Network", { web: () => __vitePreload(() => import("./web-DSgB_OkX.js").then((m) => new m.NetworkWeb()), []) });
 // src/services/gamificationService.js
 var getWeeklyLeaderboard = async (limit = 10) => {
 	return apiRequest(`/gamification/leaderboard?limit=${Math.max(1, Math.min(100, Number(limit) || 10))}`);
@@ -40733,7 +40775,7 @@ var synchronizePendingAttempts = async () => {
 	syncInProgress = true;
 	let synced = 0;
 	let failed = 0;
-	let pending = 0;
+	let pending;
 	try {
 		const pendingAttempts = await getPendingQuizAttempts();
 		pending = pendingAttempts.length;
@@ -42325,7 +42367,7 @@ function TrackProgress() {
 	}) });
 }
 // src/Pages/Signup.jsx
-var API_URL$2 = `${"https://monolith-ms79.onrender.com/api/v1".replace(/\/+$/, "")}/auth/signup`;
+var API_URL$2 = `${"/api/v1".replace(/\/+$/, "")}/auth/signup`;
 function Signup() {
 	const navigate = useNavigate();
 	const [searchParams] = useSearchParams();
@@ -42631,12 +42673,13 @@ function Signup() {
 	}) });
 }
 // src/Pages/Login.jsx
-var API_URL$1 = `${"https://monolith-ms79.onrender.com/api/v1".replace(/\/+$/, "")}/auth/signin`;
+var API_URL$1 = `${"/api/v1".replace(/\/+$/, "")}/auth/signin`;
 function Login() {
 	const navigate = useNavigate();
+	const location = useLocation();
 	const [showPassword, setShowPassword] = (0, import_react.useState)(false);
 	const [loading, setLoading] = (0, import_react.useState)(false);
-	const [message, setMessage] = (0, import_react.useState)("");
+	const [message, setMessage] = (0, import_react.useState)(location.state?.message || "");
 	const [form, setForm] = (0, import_react.useState)({
 		email: "",
 		password: ""
@@ -43443,7 +43486,7 @@ var normalizeAvatarId = (value) => {
 };
 var getAvatar = (id) => AVATARS.find((avatar) => avatar.id === normalizeAvatarId(id)) || null;
 // src/Pages/Profile.jsx
-var API_URL = "https://monolith-ms79.onrender.com/api/v1";
+var API_URL = "/api/v1";
 var initialProfile = {
 	fullName: "",
 	email: "",
@@ -44724,6 +44767,10 @@ var iconForType = (type) => {
 	if (type === "weekly_winner" || type === "weekly_reset") return Trophy;
 	if (type === "new_round" || type === "quiz-completed") return BookOpen;
 	if (type === "daily_motivation") return Sparkles;
+	if (type === "performance_low") return Target;
+	if (type === "performance_high") return TrendingUp;
+	if (type === "performance_weekly") return Sparkles;
+	if (type === "app_update") return Download;
 	if (type === "support_reply") return Headset;
 	if (type === "referral_reward") return Gift;
 	if (type === "subscription_activated" || type === "subscription_expiring" || type === "subscription_expired") return Crown;
@@ -45328,36 +45375,225 @@ var ROOT_PATHS = /* @__PURE__ */ new Set([
 	"/login",
 	"/signup"
 ]);
+var EDGE_START_PX = 32;
+var MIN_HORIZONTAL_PX = 76;
+var MAX_VERTICAL_PX = 70;
+var MIN_VELOCITY = .22;
 function useSwipeBack() {
 	const navigate = useNavigate();
 	const location = useLocation();
+	const navigatingRef = (0, import_react.useRef)(false);
 	(0, import_react.useEffect)(() => {
-		const gesture = n$20({
-			el: document.body,
-			gestureName: "swipe-back",
-			threshold: 10,
-			direction: "x",
-			passive: true,
-			gesturePriority: 10,
-			canStart: (detail) => {
-				if (ROOT_PATHS.has(location.pathname)) return false;
-				return detail.startX <= 24;
-			},
-			onEnd: (detail) => {
-				const deltaX = detail.currentX - detail.startX;
-				const deltaY = Math.abs(detail.currentY - detail.startY);
-				const velocityX = detail.velocityX;
-				if (deltaX > 80 && deltaY < 80 && velocityX > .15) navigate(-1);
+		if (ROOT_PATHS.has(location.pathname)) return;
+		let tracking = false;
+		let startX = 0;
+		let startY = 0;
+		let startedAt = 0;
+		const reset = () => {
+			tracking = false;
+		};
+		const handleTouchStart = (event) => {
+			if (event.touches.length !== 1) {
+				reset();
+				return;
 			}
-		});
-		gesture.enable(true);
-		return () => gesture.destroy();
+			const touch = event.touches[0];
+			if (touch.clientX > EDGE_START_PX) {
+				reset();
+				return;
+			}
+			tracking = true;
+			startX = touch.clientX;
+			startY = touch.clientY;
+			startedAt = Date.now();
+		};
+		const handleTouchMove = (event) => {
+			if (!tracking || event.touches.length !== 1) return;
+			if (event.touches[0].clientX < startX - 12) reset();
+		};
+		const handleTouchEnd = (event) => {
+			if (!tracking) return;
+			tracking = false;
+			const touch = event.changedTouches?.[0];
+			if (!touch) return;
+			const distanceX = touch.clientX - startX;
+			const distanceY = Math.abs(touch.clientY - startY);
+			const velocityX = distanceX / Math.max(1, Date.now() - startedAt);
+			if (distanceX < MIN_HORIZONTAL_PX || distanceY > MAX_VERTICAL_PX || velocityX < MIN_VELOCITY) return;
+			if (navigatingRef.current) return;
+			navigatingRef.current = true;
+			navigate(-1);
+			window.setTimeout(() => {
+				navigatingRef.current = false;
+			}, 450);
+		};
+		window.addEventListener("touchstart", handleTouchStart, { passive: true });
+		window.addEventListener("touchmove", handleTouchMove, { passive: true });
+		window.addEventListener("touchend", handleTouchEnd, { passive: true });
+		window.addEventListener("touchcancel", reset, { passive: true });
+		return () => {
+			window.removeEventListener("touchstart", handleTouchStart);
+			window.removeEventListener("touchmove", handleTouchMove);
+			window.removeEventListener("touchend", handleTouchEnd);
+			window.removeEventListener("touchcancel", reset);
+		};
 	}, [location.pathname, navigate]);
 }
 // src/components/SwipeBack.jsx
 function SwipeBack() {
 	useSwipeBack();
 	return null;
+}
+// src/services/appUpdateService.js
+var API_BASE_URL = "/api/v1";
+var DISMISS_KEY_PREFIX = "challengehub_update_dismissed_";
+var isNativeApp = () => Capacitor.isNativePlatform();
+var fetchLatestRelease = async () => {
+	const response = await fetch(`${API_BASE_URL.replace(/\/+$/, "")}/app/version`, {
+		method: "GET",
+		headers: { Accept: "application/json" },
+		cache: "no-store"
+	});
+	if (!response.ok) return null;
+	const release = (await response.json().catch(() => null))?.data;
+	if (!release || !Number.isFinite(Number(release.versionCode))) return null;
+	return release;
+};
+var isNewerRelease = (release) => Boolean(release) && Number(release.versionCode) > 7;
+var isReleaseDismissed = async (versionCode) => {
+	const { value } = await Preferences.get({ key: `${DISMISS_KEY_PREFIX}${versionCode}` });
+	return value === "true";
+};
+var dismissRelease = async (versionCode) => {
+	await Preferences.set({
+		key: `${DISMISS_KEY_PREFIX}${versionCode}`,
+		value: "true"
+	});
+};
+// src/hooks/useAppUpdate.js
+var CHECK_EVERY_MS = 18e5;
+function useAppUpdate() {
+	const [release, setRelease] = (0, import_react.useState)(null);
+	const [pwaReady, setPwaReady] = (0, import_react.useState)(false);
+	const [hidden, setHidden] = (0, import_react.useState)(false);
+	const checkRelease = (0, import_react.useCallback)(async () => {
+		try {
+			const latest = await fetchLatestRelease();
+			if (!isNewerRelease(latest)) return;
+			if (await isReleaseDismissed(latest.versionCode)) return;
+			setRelease(latest);
+		} catch {}
+	}, []);
+	(0, import_react.useEffect)(() => {
+		const firstCheck = window.setTimeout(checkRelease, 0);
+		const handleVisible = () => {
+			if (document.visibilityState === "visible") checkRelease();
+		};
+		document.addEventListener("visibilitychange", handleVisible);
+		const timer = window.setInterval(checkRelease, CHECK_EVERY_MS);
+		return () => {
+			window.clearTimeout(firstCheck);
+			document.removeEventListener("visibilitychange", handleVisible);
+			window.clearInterval(timer);
+		};
+	}, [checkRelease]);
+	(0, import_react.useEffect)(() => {
+		if (!("serviceWorker" in navigator)) return;
+		const hadController = Boolean(navigator.serviceWorker.controller);
+		const handleControllerChange = () => {
+			if (hadController) setPwaReady(true);
+		};
+		navigator.serviceWorker.addEventListener("controllerchange", handleControllerChange);
+		navigator.serviceWorker.getRegistration().then((registration) => {
+			if (registration?.waiting) setPwaReady(true);
+			registration?.update?.().catch(() => {});
+		}).catch(() => {});
+		return () => {
+			navigator.serviceWorker.removeEventListener("controllerchange", handleControllerChange);
+		};
+	}, []);
+	const dismiss = (0, import_react.useCallback)(async () => {
+		setHidden(true);
+		if (release?.versionCode) await dismissRelease(release.versionCode).catch(() => {});
+	}, [release]);
+	const applyUpdate = (0, import_react.useCallback)(async () => {
+		if (isNativeApp() && release?.apkUrl) try {
+			const { InAppBrowser } = await __vitePreload(async () => {
+				const { InAppBrowser } = await Promise.resolve().then(() => esm_exports);
+				return { InAppBrowser };
+			}, void 0);
+			await InAppBrowser.openInSystemBrowser({ url: release.apkUrl });
+			return;
+		} catch {
+			window.open(release.apkUrl, "_blank");
+			return;
+		}
+		window.location.reload();
+	}, [release]);
+	return {
+		visible: !hidden && (Boolean(release) || pwaReady),
+		release,
+		pwaReady,
+		dismiss,
+		applyUpdate
+	};
+}
+// src/components/AppUpdateNotice.jsx
+function AppUpdateNotice() {
+	const { visible, release, pwaReady, dismiss, applyUpdate } = useAppUpdate();
+	if (!visible) return null;
+	const isDownload = isNativeApp() && Boolean(release?.apkUrl);
+	const title = release ? `ChallengeHub ${release.version} is online` : "A new ChallengeHub update is ready";
+	const detail = release?.notes?.length ? release.notes.join(" • ") : pwaReady ? "Refresh to load the newest version." : "A newer version is online.";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		role: "status",
+		"aria-live": "polite",
+		className: "fixed inset-x-3 z-[9999] rounded-2xl border border-green-200 bg-white p-4 text-[#183b27] shadow-[0_18px_50px_rgba(6,40,20,0.24)]",
+		style: { bottom: "calc(env(safe-area-inset-bottom) + 12px)" },
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "flex items-start gap-3",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green-50 text-green-700",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { size: 18 })
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "min-w-0 flex-1",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-sm font-bold leading-5",
+							children: title
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-1 line-clamp-3 text-[12px] leading-5 text-[#52705d]",
+							children: detail
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-3 flex items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: applyUpdate,
+								className: "inline-flex items-center gap-1.5 rounded-full bg-[#128c3e] px-3.5 py-2 text-[12px] font-bold text-white active:scale-[0.98]",
+								children: [isDownload ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { size: 14 }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { size: 14 }), isDownload ? "Update now" : "Refresh now"]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: dismiss,
+								className: "rounded-full px-3 py-2 text-[12px] font-semibold text-[#52705d]",
+								children: "Later"
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: dismiss,
+					"aria-label": "Dismiss update notice",
+					className: "-mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#6c8577]",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { size: 16 })
+				})
+			]
+		})
+	});
 }
 // src/App.jsx
 function NotificationNavigation() {
@@ -45374,6 +45610,22 @@ function NotificationNavigation() {
 	}, [navigate]);
 	return null;
 }
+function SessionGuard() {
+	const navigate = useNavigate();
+	(0, import_react.useEffect)(() => {
+		const handleSessionEnded = (event) => {
+			navigate("/login", {
+				replace: true,
+				state: { message: event.detail?.message || "Your session has ended. Please log in again." }
+			});
+		};
+		window.addEventListener("challengehub:session-ended", handleSessionEnded);
+		return () => {
+			window.removeEventListener("challengehub:session-ended", handleSessionEnded);
+		};
+	}, [navigate]);
+	return null;
+}
 function App() {
 	useNotifications();
 	useNetworkSync();
@@ -45382,8 +45634,9 @@ function App() {
 		basename: routerBase || void 0,
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(NotificationNavigation, {}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SessionGuard, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SwipeBack, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProgressProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Routes, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ProgressProvider, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Routes, { children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 					path: "/",
 					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Splash, {})
@@ -45447,7 +45700,7 @@ function App() {
 						replace: true
 					})
 				})
-			] }) })
+			] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppUpdateNotice, {})] })
 		]
 	}) });
 }
