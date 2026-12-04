@@ -1,14 +1,17 @@
 {
-  "version": "1.6",
-  "versionCode": 7,
+  "version": "1.61",
+  "versionCode": 8,
   "apkUrl": "/challengehub.apk",
   "installUrl": "/install",
-  "releasedAt": "2026-12-04",
+  "releasedAt": "2026-12-05",
   "notes": [
     "Stricter one-device account security",
     "Smoother swipe-back navigation",
-    "In-app update notifications",
-    "Personal performance alerts",
+    "Back button and status-bar fixes",
+    "Calmer notification reminders",
+    "Fair points for repeated free practice",
+    "Desktop CBT mode for Windows, Mac and large screens",
+    "Update alerts on Windows, Mac, Android and iOS",
     "iPhone, iPad and Windows install guide"
   ]
 }

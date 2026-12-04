@@ -1,5 +1,5 @@
 import { n as o$1 } from "./p-ZjP4CjeZ-B7n67IAv.js";
-import { g as y } from "./index-m8CPwARB.js";
+import { g as y } from "./index-7y-3B_uc.js";
 // node_modules/@ionic/core/components/p-BAId-lif.js
 /*!
 * (C) Ionic http://ionicframework.com - MIT License

@@ -1,6 +1,6 @@
 /* ChallengeHub web app service worker (iOS PWA + installable web app). */
 
-const CACHE_NAME = "challengehub-app-v3";
+const CACHE_NAME = "challengehub-app-v6";
 
 const APP_SHELL = [
   "./",
@@ -11,6 +11,18 @@ const APP_SHELL = [
   "./apple-touch-icon.png",
   "./favicon.svg",
   "./sql-wasm.wasm",
+  "./avatars/male-1.svg",
+  "./avatars/male-2.svg",
+  "./avatars/male-3.svg",
+  "./avatars/male-4.svg",
+  "./avatars/male-5.svg",
+  "./avatars/male-6.svg",
+  "./avatars/female-1.svg",
+  "./avatars/female-2.svg",
+  "./avatars/female-3.svg",
+  "./avatars/female-4.svg",
+  "./avatars/female-5.svg",
+  "./avatars/female-6.svg",
 ];
 
 self.addEventListener("install", (event) => {
@@ -20,6 +32,14 @@ self.addEventListener("install", (event) => {
       .then((cache) => cache.addAll(APP_SHELL))
       .then(() => self.skipWaiting())
   );
+});
+
+// The page can ask a waiting worker to take over immediately (used by the
+// cross-platform "Refresh now" update notice).
+self.addEventListener("message", (event) => {
+  if (event.data?.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("activate", (event) => {

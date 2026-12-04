@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/p-BAId-lif-BXgQhGoU.js","assets/p-ZjP4CjeZ-B7n67IAv.js","assets/p-BjZLJLiN-4E5y94fx.js","assets/p-DZnVmCdW-BfjoghtZ.js","assets/p-CGPlqk2U-C8_Etbdm.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/p-BAId-lif-ed4HPYXs.js","assets/p-ZjP4CjeZ-B7n67IAv.js","assets/p-BjZLJLiN-DWPWorOY.js","assets/p-DZnVmCdW-BfjoghtZ.js","assets/p-CGPlqk2U-DCT-bjtj.js"])))=>i.map(i=>d[i]);
 import { _ as v$15, a as Qn, c as Y$5, d as d$25, f as e$14, g as re$1, h as p$19, i as Kn, l as Yt, m as nn$2, n as G$6, o as Rt$1, p as h$23, r as J$5, s as Vn, t as A$5, u as _t } from "./p-DZnVmCdW-BfjoghtZ.js";
 import { n as o$16, t as d$26 } from "./p-ZjP4CjeZ-B7n67IAv.js";
 // \0rolldown/runtime.js
@@ -11476,14 +11476,14 @@ var import_client = /* @__PURE__ */ __toESM(require_client(), 1);
 *
 * @license MIT
 */
-function _extends$2() {
-	return _extends$2 = Object.assign ? Object.assign.bind() : function(n) {
+function _extends$3() {
+	return _extends$3 = Object.assign ? Object.assign.bind() : function(n) {
 		for (var e = 1; e < arguments.length; e++) {
 			var t = arguments[e];
 			for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
 		}
 		return n;
-	}, _extends$2.apply(null, arguments);
+	}, _extends$3.apply(null, arguments);
 }
 /**
 * Actions represent the type of change to a location value.
@@ -11562,7 +11562,7 @@ function getHistoryState(location, index) {
 */
 function createLocation(current, to, state, key) {
 	if (state === void 0) state = null;
-	return _extends$2({
+	return _extends$3({
 		pathname: typeof current === "string" ? current : current.pathname,
 		search: "",
 		hash: ""
@@ -11609,7 +11609,7 @@ function getUrlBasedHistory(getLocation, createHref, validateLocation, options) 
 	let index = getIndex();
 	if (index == null) {
 		index = 0;
-		globalHistory.replaceState(_extends$2({}, globalHistory.state, { idx: index }), "");
+		globalHistory.replaceState(_extends$3({}, globalHistory.state, { idx: index }), "");
 	}
 	function getIndex() {
 		return (globalHistory.state || { idx: null }).idx;
@@ -11986,7 +11986,7 @@ function resolveTo(toArg, routePathnames, locationPathname, isPathRelative) {
 	let to;
 	if (typeof toArg === "string") to = parsePath(toArg);
 	else {
-		to = _extends$2({}, toArg);
+		to = _extends$3({}, toArg);
 		invariant(!to.pathname || !to.pathname.includes("?"), getInvalidPathError("?", "pathname", "search", to));
 		invariant(!to.pathname || !to.pathname.includes("#"), getInvalidPathError("#", "pathname", "hash", to));
 		invariant(!to.search || !to.search.includes("#"), getInvalidPathError("#", "search", "hash", to));
@@ -12057,14 +12057,14 @@ new Set(validRequestMethodsArr);
 *
 * @license MIT
 */
-function _extends$1() {
-	return _extends$1 = Object.assign ? Object.assign.bind() : function(n) {
+function _extends$2() {
+	return _extends$2 = Object.assign ? Object.assign.bind() : function(n) {
 		for (var e = 1; e < arguments.length; e++) {
 			var t = arguments[e];
 			for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
 		}
 		return n;
-	}, _extends$1.apply(null, arguments);
+	}, _extends$2.apply(null, arguments);
 }
 var DataRouterContext = /*#__PURE__*/ import_react.createContext(null);
 var DataRouterStateContext = /*#__PURE__*/ import_react.createContext(null);
@@ -12085,6 +12085,25 @@ var RouteContext = /*#__PURE__*/ import_react.createContext({
 	isDataRoute: false
 });
 var RouteErrorContext = /*#__PURE__*/ import_react.createContext(null);
+/**
+* Returns the full href for the given "to" value. This is useful for building
+* custom links that are also accessible and preserve right-click behavior.
+*
+* @see https://reactrouter.com/v6/hooks/use-href
+*/
+function useHref(to, _temp) {
+	let { relative } = _temp === void 0 ? {} : _temp;
+	!useInRouterContext() && invariant(false);
+	let { basename, navigator } = import_react.useContext(NavigationContext);
+	let { hash, pathname, search } = useResolvedPath(to, { relative });
+	let joinedPathname = pathname;
+	if (basename !== "/") joinedPathname = pathname === "/" ? basename : joinPaths([basename, pathname]);
+	return navigator.createHref({
+		pathname: joinedPathname,
+		search,
+		hash
+	});
+}
 /**
 * Returns true if this component is a descendant of a `<Router>`.
 *
@@ -12150,6 +12169,24 @@ function useNavigateUnstable() {
 	]);
 }
 /**
+* Resolves the pathname of the given `to` value against the current location.
+*
+* @see https://reactrouter.com/v6/hooks/use-resolved-path
+*/
+function useResolvedPath(to, _temp2) {
+	let { relative } = _temp2 === void 0 ? {} : _temp2;
+	let { future } = import_react.useContext(NavigationContext);
+	let { matches } = import_react.useContext(RouteContext);
+	let { pathname: locationPathname } = useLocation();
+	let routePathnamesJson = JSON.stringify(getResolveToMatches(matches, future.v7_relativeSplatPath));
+	return import_react.useMemo(() => resolveTo(to, JSON.parse(routePathnamesJson), locationPathname, relative === "path"), [
+		to,
+		routePathnamesJson,
+		locationPathname,
+		relative
+	]);
+}
+/**
 * Returns the element of the route that matched the current location, prepared
 * with the correct context to render the remainder of the route tree. Route
 * elements in the tree must render an `<Outlet>` to render their child route's
@@ -12190,7 +12227,7 @@ function useRoutesImpl(routes, locationArg, dataRouterState, future) {
 		pathnameBase: match.pathnameBase === "/" ? parentPathnameBase : joinPaths([parentPathnameBase, navigator.encodeLocation ? navigator.encodeLocation(match.pathnameBase).pathname : match.pathnameBase])
 	})), parentMatches, dataRouterState, future);
 	if (locationArg && renderedMatches) return /*#__PURE__*/ import_react.createElement(LocationContext.Provider, { value: {
-		location: _extends$1({
+		location: _extends$2({
 			pathname: "/",
 			search: "",
 			hash: "",
@@ -12356,7 +12393,7 @@ var DataRouterStateHook$1 = /*#__PURE__*/ function(DataRouterStateHook) {
 	DataRouterStateHook["UseRouteId"] = "useRouteId";
 	return DataRouterStateHook;
 }(DataRouterStateHook$1 || {});
-function useDataRouterContext(hookName) {
+function useDataRouterContext$1(hookName) {
 	let ctx = import_react.useContext(DataRouterContext);
 	!ctx && invariant(false);
 	return ctx;
@@ -12395,7 +12432,7 @@ function useRouteError() {
 * a RouterProvider.
 */
 function useNavigateStable() {
-	let { router } = useDataRouterContext(DataRouterHook$1.UseNavigateStable);
+	let { router } = useDataRouterContext$1(DataRouterHook$1.UseNavigateStable);
 	let id = useCurrentRouteId(DataRouterStateHook$1.UseNavigateStable);
 	let activeRef = import_react.useRef(false);
 	useIsomorphicLayoutEffect(() => {
@@ -12405,7 +12442,7 @@ function useNavigateStable() {
 		if (options === void 0) options = {};
 		if (!activeRef.current) return;
 		if (typeof to === "number") router.navigate(to);
-		else router.navigate(to, _extends$1({ fromRouteId: id }, options));
+		else router.navigate(to, _extends$2({ fromRouteId: id }, options));
 	}, [router, id]);
 }
 var alreadyWarned$1 = {};
@@ -12479,7 +12516,7 @@ function Router(_ref5) {
 		basename,
 		navigator,
 		static: staticProp,
-		future: _extends$1({ v7_relativeSplatPath: false }, future)
+		future: _extends$2({ v7_relativeSplatPath: false }, future)
 	}), [
 		basename,
 		future,
@@ -12585,6 +12622,30 @@ function createRoutesFromChildren(children, parentPath) {
 *
 * @license MIT
 */
+function _extends$1() {
+	return _extends$1 = Object.assign ? Object.assign.bind() : function(n) {
+		for (var e = 1; e < arguments.length; e++) {
+			var t = arguments[e];
+			for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+		}
+		return n;
+	}, _extends$1.apply(null, arguments);
+}
+function _objectWithoutPropertiesLoose$1(r, e) {
+	if (null == r) return {};
+	var t = {};
+	for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
+		if (-1 !== e.indexOf(n)) continue;
+		t[n] = r[n];
+	}
+	return t;
+}
+function isModifiedEvent(event) {
+	return !!(event.metaKey || event.altKey || event.ctrlKey || event.shiftKey);
+}
+function shouldProcessLinkClick(event, target) {
+	return event.button === 0 && (!target || target === "_self") && !isModifiedEvent(event);
+}
 /**
 * Creates a URLSearchParams object using the given initializer.
 *
@@ -12622,10 +12683,32 @@ function getSearchParamsForLocation(locationSearch, defaultSearchParams) {
 	});
 	return searchParams;
 }
+var _excluded$1 = [
+	"onClick",
+	"relative",
+	"reloadDocument",
+	"replace",
+	"state",
+	"target",
+	"to",
+	"preventScrollReset",
+	"viewTransition"
+];
+var _excluded2 = [
+	"aria-current",
+	"caseSensitive",
+	"className",
+	"end",
+	"style",
+	"to",
+	"viewTransition",
+	"children"
+];
 var REACT_ROUTER_VERSION = "6";
 try {
 	window.__reactRouterVersion = REACT_ROUTER_VERSION;
 } catch (e) {}
+var ViewTransitionContext = /*#__PURE__*/ import_react.createContext({ isTransitioning: false });
 var startTransitionImpl = import_react.startTransition;
 /**
 * A `<Router>` for use in web browsers. Provides the cleanest URLs.
@@ -12657,7 +12740,92 @@ function BrowserRouter(_ref4) {
 		future
 	});
 }
-typeof window !== "undefined" && typeof window.document !== "undefined" && window.document.createElement;
+var isBrowser = typeof window !== "undefined" && typeof window.document !== "undefined" && typeof window.document.createElement !== "undefined";
+var ABSOLUTE_URL_REGEX = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
+/**
+* The public API for rendering a history-aware `<a>`.
+*/
+var Link = /*#__PURE__*/ import_react.forwardRef(function LinkWithRef(_ref7, ref) {
+	let { onClick, relative, reloadDocument, replace, state, target, to, preventScrollReset, viewTransition } = _ref7, rest = _objectWithoutPropertiesLoose$1(_ref7, _excluded$1);
+	let { basename } = import_react.useContext(NavigationContext);
+	let absoluteHref;
+	let isExternal = false;
+	if (typeof to === "string" && ABSOLUTE_URL_REGEX.test(to)) {
+		absoluteHref = to;
+		if (isBrowser) try {
+			let currentUrl = new URL(window.location.href);
+			let targetUrl = to.startsWith("//") ? new URL(currentUrl.protocol + to) : new URL(to);
+			let path = stripBasename(targetUrl.pathname, basename);
+			if (targetUrl.origin === currentUrl.origin && path != null) to = path + targetUrl.search + targetUrl.hash;
+			else isExternal = true;
+		} catch (e) {}
+	}
+	let href = useHref(to, { relative });
+	let internalOnClick = useLinkClickHandler(to, {
+		replace,
+		state,
+		target,
+		preventScrollReset,
+		relative,
+		viewTransition
+	});
+	function handleClick(event) {
+		if (onClick) onClick(event);
+		if (!event.defaultPrevented) internalOnClick(event);
+	}
+	return /*#__PURE__*/ import_react.createElement("a", _extends$1({}, rest, {
+		href: absoluteHref || href,
+		onClick: isExternal || reloadDocument ? onClick : handleClick,
+		ref,
+		target
+	}));
+});
+/**
+* A `<Link>` wrapper that knows if it's "active" or not.
+*/
+var NavLink = /*#__PURE__*/ import_react.forwardRef(function NavLinkWithRef(_ref8, ref) {
+	let { "aria-current": ariaCurrentProp = "page", caseSensitive = false, className: classNameProp = "", end = false, style: styleProp, to, viewTransition, children } = _ref8, rest = _objectWithoutPropertiesLoose$1(_ref8, _excluded2);
+	let path = useResolvedPath(to, { relative: rest.relative });
+	let location = useLocation();
+	let routerState = import_react.useContext(DataRouterStateContext);
+	let { navigator, basename } = import_react.useContext(NavigationContext);
+	let isTransitioning = routerState != null && useViewTransitionState(path) && viewTransition === true;
+	let toPathname = navigator.encodeLocation ? navigator.encodeLocation(path).pathname : path.pathname;
+	let locationPathname = location.pathname;
+	let nextLocationPathname = routerState && routerState.navigation && routerState.navigation.location ? routerState.navigation.location.pathname : null;
+	if (!caseSensitive) {
+		locationPathname = locationPathname.toLowerCase();
+		nextLocationPathname = nextLocationPathname ? nextLocationPathname.toLowerCase() : null;
+		toPathname = toPathname.toLowerCase();
+	}
+	if (nextLocationPathname && basename) nextLocationPathname = stripBasename(nextLocationPathname, basename) || nextLocationPathname;
+	const endSlashPosition = toPathname !== "/" && toPathname.endsWith("/") ? toPathname.length - 1 : toPathname.length;
+	let isActive = locationPathname === toPathname || !end && locationPathname.startsWith(toPathname) && locationPathname.charAt(endSlashPosition) === "/";
+	let isPending = nextLocationPathname != null && (nextLocationPathname === toPathname || !end && nextLocationPathname.startsWith(toPathname) && nextLocationPathname.charAt(toPathname.length) === "/");
+	let renderProps = {
+		isActive,
+		isPending,
+		isTransitioning
+	};
+	let ariaCurrent = isActive ? ariaCurrentProp : void 0;
+	let className;
+	if (typeof classNameProp === "function") className = classNameProp(renderProps);
+	else className = [
+		classNameProp,
+		isActive ? "active" : null,
+		isPending ? "pending" : null,
+		isTransitioning ? "transitioning" : null
+	].filter(Boolean).join(" ");
+	let style = typeof styleProp === "function" ? styleProp(renderProps) : styleProp;
+	return /*#__PURE__*/ import_react.createElement(Link, _extends$1({}, rest, {
+		"aria-current": ariaCurrent,
+		className,
+		ref,
+		style,
+		to,
+		viewTransition
+	}), typeof children === "function" ? children(renderProps) : children);
+});
 var DataRouterHook;
 (function(DataRouterHook) {
 	DataRouterHook["UseScrollRestoration"] = "useScrollRestoration";
@@ -12672,6 +12840,46 @@ var DataRouterStateHook;
 	DataRouterStateHook["UseFetchers"] = "useFetchers";
 	DataRouterStateHook["UseScrollRestoration"] = "useScrollRestoration";
 })(DataRouterStateHook || (DataRouterStateHook = {}));
+function useDataRouterContext(hookName) {
+	let ctx = import_react.useContext(DataRouterContext);
+	!ctx && invariant(false);
+	return ctx;
+}
+/**
+* Handles the click behavior for router `<Link>` components. This is useful if
+* you need to create custom `<Link>` components with the same click behavior we
+* use in our exported `<Link>`.
+*/
+function useLinkClickHandler(to, _temp) {
+	let { target, replace: replaceProp, state, preventScrollReset, relative, viewTransition } = _temp === void 0 ? {} : _temp;
+	let navigate = useNavigate();
+	let location = useLocation();
+	let path = useResolvedPath(to, { relative });
+	return import_react.useCallback((event) => {
+		if (shouldProcessLinkClick(event, target)) {
+			event.preventDefault();
+			let replace = replaceProp !== void 0 ? replaceProp : createPath(location) === createPath(path);
+			navigate(to, {
+				replace,
+				state,
+				preventScrollReset,
+				relative,
+				viewTransition
+			});
+		}
+	}, [
+		location,
+		navigate,
+		path,
+		replaceProp,
+		state,
+		target,
+		to,
+		preventScrollReset,
+		relative,
+		viewTransition
+	]);
+}
 /**
 * A convenient wrapper for reading and writing search parameters via the
 * URLSearchParams interface.
@@ -12687,6 +12895,25 @@ function useSearchParams(defaultInit) {
 		hasSetSearchParamsRef.current = true;
 		navigate("?" + newSearchParams, navigateOptions);
 	}, [navigate, searchParams])];
+}
+/**
+* Return a boolean indicating if there is an active view transition to the
+* given href.  You can use this value to render CSS classes or viewTransitionName
+* styles onto your elements
+*
+* @param href The destination href
+* @param [opts.relative] Relative routing type ("route" | "path")
+*/
+function useViewTransitionState(to, opts) {
+	if (opts === void 0) opts = {};
+	let vtContext = import_react.useContext(ViewTransitionContext);
+	vtContext ?? invariant(false);
+	let { basename } = useDataRouterContext(DataRouterHook.useViewTransitionState);
+	let path = useResolvedPath(to, { relative: opts.relative });
+	if (!vtContext.isTransitioning) return false;
+	let currentPath = stripBasename(vtContext.currentLocation.pathname, basename) || vtContext.currentLocation.pathname;
+	let nextPath = stripBasename(vtContext.nextLocation.pathname, basename) || vtContext.nextLocation.pathname;
+	return matchPath(path.pathname, nextPath) != null || matchPath(path.pathname, currentPath) != null;
 }
 // node_modules/react/cjs/react-jsx-runtime.production.js
 /**
@@ -22271,7 +22498,7 @@ var y$6 = Kn(class extends A$5 {
 	}
 	async componentDidLoad() {
 		this.didLoad = !0, this.rootChanged(), this.gesture = (await __vitePreload(async () => {
-			const { createSwipeBackGesture } = await import("./p-CvJCRpUX-CLrQ2wTH.js");
+			const { createSwipeBackGesture } = await import("./p-CvJCRpUX-DjsJDzfH.js");
 			return { createSwipeBackGesture };
 		}, [])).createSwipeBackGesture(this.el, this.canStart.bind(this), this.onStart.bind(this), this.onMove.bind(this), this.onEnd.bind(this)), this.swipeGestureChanged();
 	}
@@ -30009,9 +30236,9 @@ var d$3 = Kn(class extends A$5 {
 	componentDidLoad() {
 		this.rIC((async () => {
 			const e = d$22(window, "hybrid");
-			if (e$14.getBoolean("_testing") || __vitePreload(() => import("./p-BAId-lif-BXgQhGoU.js").then(((e) => e.startTapClick(e$14))), __vite__mapDeps([0,1])), e$14.getBoolean("statusTap", e) && __vitePreload(() => import("./p-BjZLJLiN-4E5y94fx.js").then(((e) => e.startStatusTap())), __vite__mapDeps([2,3])), e$14.getBoolean("inputShims", l$1())) {
+			if (e$14.getBoolean("_testing") || __vitePreload(() => import("./p-BAId-lif-ed4HPYXs.js").then(((e) => e.startTapClick(e$14))), __vite__mapDeps([0,1])), e$14.getBoolean("statusTap", e) && __vitePreload(() => import("./p-BjZLJLiN-DWPWorOY.js").then(((e) => e.startStatusTap())), __vite__mapDeps([2,3])), e$14.getBoolean("inputShims", l$1())) {
 				const e = d$22(window, "ios") ? "ios" : "android";
-				__vitePreload(() => import("./p-CGPlqk2U-C8_Etbdm.js").then(((t) => t.startInputShims(e$14, e))), __vite__mapDeps([4,1]));
+				__vitePreload(() => import("./p-CGPlqk2U-DCT-bjtj.js").then(((t) => t.startInputShims(e$14, e))), __vite__mapDeps([4,1]));
 			}
 			const t = await __vitePreload(() => Promise.resolve().then(() => p_Cu22S_Bl_exports), void 0), i = e || n$17();
 			e$14.getBoolean("hardwareBackButton", i) ? t.startHardwareBackButton() : (n$17() && d$25("[ion-app] - experimentalCloseWatcher was set to `true`, but hardwareBackButton was set to `false`. Both config options must be `true` for the Close Watcher API to be used."), t.blockHardwareBackButton()), "undefined" != typeof window && __vitePreload(() => Promise.resolve().then(() => p_D7_vHX0A_exports).then(((e) => e.startKeyboardAssist(window))), void 0), __vitePreload(() => Promise.resolve().then(() => p_BmVRXR1y_exports).then(((e) => this.focusVisible = e.startFocusVisible())), void 0);
@@ -30175,7 +30402,7 @@ var g$3 = Kn(class extends A$5 {
 			this.gestureOrAnimationInProgress = !0, this.animated && e$14.getBoolean("animated", !0) ? this.swipeHandler && this.swipeHandler.onStart() : this.unblockSwipeClicks = x$11(this.el);
 		};
 		this.gesture = (await __vitePreload(async () => {
-			const { createSwipeBackGesture } = await import("./p-CvJCRpUX-CLrQ2wTH.js");
+			const { createSwipeBackGesture } = await import("./p-CvJCRpUX-DjsJDzfH.js");
 			return { createSwipeBackGesture };
 		}, [])).createSwipeBackGesture(this.el, (() => !this.gestureOrAnimationInProgress && !!this.swipeHandler && this.swipeHandler.canStart()), (() => t()), ((t) => this.ani?.progressStep(t)), ((t, i, s) => {
 			if (this.ani) {
@@ -32804,22 +33031,58 @@ var SystemBarsPluginWeb = class extends WebPlugin {
 	}
 };
 registerPlugin("SystemBars", { web: () => new SystemBarsPluginWeb() });
-// node_modules/@capacitor/local-notifications/dist/esm/definitions.js
-/**
-* Day of the week. Used for scheduling notifications on a particular weekday.
-*/
-var Weekday;
-(function(Weekday) {
-	Weekday[Weekday["Sunday"] = 1] = "Sunday";
-	Weekday[Weekday["Monday"] = 2] = "Monday";
-	Weekday[Weekday["Tuesday"] = 3] = "Tuesday";
-	Weekday[Weekday["Wednesday"] = 4] = "Wednesday";
-	Weekday[Weekday["Thursday"] = 5] = "Thursday";
-	Weekday[Weekday["Friday"] = 6] = "Friday";
-	Weekday[Weekday["Saturday"] = 7] = "Saturday";
-})(Weekday || (Weekday = {}));
-// node_modules/@capacitor/local-notifications/dist/esm/index.js
-var LocalNotifications = registerPlugin("LocalNotifications", { web: () => __vitePreload(() => import("./web-fUg3SWgj.js").then((m) => new m.LocalNotificationsWeb()), []) });
+// node_modules/@capacitor/app/dist/esm/index.js
+var App$1 = registerPlugin("App", { web: () => __vitePreload(() => import("./web-C45YZIZo.js").then((m) => new m.AppWeb()), []) });
+// node_modules/@capacitor/status-bar/dist/esm/definitions.js
+var Style;
+(function(Style) {
+	/**
+	* Light text for dark backgrounds.
+	*
+	* @since 1.0.0
+	*/
+	Style["Dark"] = "DARK";
+	/**
+	* Dark text for light backgrounds.
+	*
+	* @since 1.0.0
+	*/
+	Style["Light"] = "LIGHT";
+	/**
+	* The style is based on the device appearance.
+	* If the device is using Dark mode, the statusbar text will be light.
+	* If the device is using Light mode, the statusbar text will be dark.
+	*
+	* @since 1.0.0
+	*/
+	Style["Default"] = "DEFAULT";
+})(Style || (Style = {}));
+var Animation;
+(function(Animation) {
+	/**
+	* No animation during show/hide.
+	*
+	* @since 1.0.0
+	*/
+	Animation["None"] = "NONE";
+	/**
+	* Slide animation during show/hide.
+	* It doesn't work on iOS 15+.
+	*
+	* @deprecated Use Animation.Fade or Animation.None instead.
+	*
+	* @since 1.0.0
+	*/
+	Animation["Slide"] = "SLIDE";
+	/**
+	* Fade animation during show/hide.
+	*
+	* @since 1.0.0
+	*/
+	Animation["Fade"] = "FADE";
+})(Animation || (Animation = {}));
+// node_modules/@capacitor/status-bar/dist/esm/index.js
+var StatusBar = registerPlugin("StatusBar");
 // node_modules/@capacitor-community/sqlite/dist/esm/definitions.js
 /**
 * SQLiteConnection Class
@@ -33587,7 +33850,7 @@ var SQLiteDBConnection = class {
 };
 // node_modules/@capacitor-community/sqlite/dist/esm/index.js
 var CapacitorSQLite = registerPlugin("CapacitorSQLite", {
-	web: () => __vitePreload(() => import("./web-iY1VAtHa.js").then((m) => new m.CapacitorSQLiteWeb()), []),
+	web: () => __vitePreload(() => import("./web-Blb3eHZV.js").then((m) => new m.CapacitorSQLiteWeb()), []),
 	electron: () => window.CapacitorCustomPlatform.plugins.CapacitorSQLite
 });
 // node_modules/jeep-sqlite/dist/esm/index-68ac790b.js
@@ -33716,7 +33979,7 @@ var loadModule = (cmpMeta, hostRef, hmrVersionId) => {
 		switch (bundleId) {
 			case "jeep-sqlite": return __vitePreload(() => import(
 				/* webpackMode: "lazy" */
-				"./jeep-sqlite.entry-BkA7ZVTG.js"
+				"./jeep-sqlite.entry-DxShDiWA.js"
 ).then(processMod, consoleError), []);
 		}
 	}
@@ -35158,6 +35421,191 @@ var markQuizAttemptSyncFailed = async (clientAttemptId, errorMessage = "Synchron
 	}], true);
 	await persistDatabase();
 };
+// node_modules/@capacitor/preferences/dist/esm/index.js
+var Preferences = registerPlugin("Preferences", { web: () => __vitePreload(() => import("./web-1quZiCIp.js").then((m) => new m.PreferencesWeb()), []) });
+// node_modules/@capacitor/local-notifications/dist/esm/definitions.js
+/**
+* Day of the week. Used for scheduling notifications on a particular weekday.
+*/
+var Weekday;
+(function(Weekday) {
+	Weekday[Weekday["Sunday"] = 1] = "Sunday";
+	Weekday[Weekday["Monday"] = 2] = "Monday";
+	Weekday[Weekday["Tuesday"] = 3] = "Tuesday";
+	Weekday[Weekday["Wednesday"] = 4] = "Wednesday";
+	Weekday[Weekday["Thursday"] = 5] = "Thursday";
+	Weekday[Weekday["Friday"] = 6] = "Friday";
+	Weekday[Weekday["Saturday"] = 7] = "Saturday";
+})(Weekday || (Weekday = {}));
+// node_modules/@capacitor/local-notifications/dist/esm/index.js
+var LocalNotifications = registerPlugin("LocalNotifications", { web: () => __vitePreload(() => import("./web-mMm3arVI.js").then((m) => new m.LocalNotificationsWeb()), []) });
+// src/services/localNotificationService.js
+var DAILY_NUDGE_ID = 9001;
+var PRACTICE_NUDGE_HOUR = 18;
+var NOTIFICATION_PERMISSION_ASKED_KEY = "challengehub_notification_permission_asked";
+var SUBSCRIPTION_REMINDER_ID = 9002;
+var SUBSCRIPTION_EXPIRED_ID = 9003;
+var SUBSCRIPTION_ACTIVATED_ID = 9004;
+var listenersRegistered$1 = false;
+var nextHourOccurrence = (hour) => {
+	const date = /* @__PURE__ */ new Date();
+	date.setHours(hour, 0, 0, 0);
+	if (date.getTime() <= Date.now()) date.setDate(date.getDate() + 1);
+	return date;
+};
+var ensureLocalNotificationPermission = async ({ request = true } = {}) => {
+	if (!Capacitor.isNativePlatform()) return false;
+	try {
+		if ((await LocalNotifications.checkPermissions()).display === "granted") return true;
+		if (!request) return false;
+		const { value: alreadyAsked } = await Preferences.get({ key: NOTIFICATION_PERMISSION_ASKED_KEY });
+		if (alreadyAsked === "true") return false;
+		await Preferences.set({
+			key: NOTIFICATION_PERMISSION_ASKED_KEY,
+			value: "true"
+		});
+		return (await LocalNotifications.requestPermissions()).display === "granted";
+	} catch (error) {
+		console.warn("Local notification permission error:", error);
+		return false;
+	}
+};
+var showLocalNotification = async ({ id, title, body, type = "general", screen = "", delayMs = 0, extra = {} }) => {
+	if (!await ensureLocalNotificationPermission()) return false;
+	try {
+		const numericId = Number.isFinite(Number(id)) ? Number(id) : Date.now() % 2147483647;
+		await LocalNotifications.schedule({ notifications: [{
+			id: numericId,
+			title,
+			body,
+			isExactNotification: false,
+			schedule: {
+				at: new Date(Date.now() + Math.max(delayMs, 0)),
+				allowWhileIdle: true
+			},
+			extra: {
+				type,
+				screen,
+				...extra
+			}
+		}] });
+		return true;
+	} catch (error) {
+		console.warn("Could not show local notification:", error);
+		return false;
+	}
+};
+var cancelLocalNotification = async (id) => {
+	if (!Capacitor.isNativePlatform()) return false;
+	try {
+		await LocalNotifications.cancel({ notifications: [{ id: Number(id) }] });
+		return true;
+	} catch (error) {
+		console.warn("Could not cancel local notification:", error);
+		return false;
+	}
+};
+var scheduleSubscriptionReminder = async ({ expiresAt, planName }) => {
+	if (!Capacitor.isNativePlatform()) return false;
+	const expiry = new Date(expiresAt).getTime();
+	if (!Number.isFinite(expiry) || expiry <= Date.now()) return false;
+	if (!await ensureLocalNotificationPermission()) return false;
+	const day = 864e5;
+	const hour = 36e5;
+	const remaining = expiry - Date.now();
+	const lead = remaining > day ? day : remaining > hour ? hour : 6e4;
+	const at = new Date(Math.max(Date.now() + 3e4, expiry - lead));
+	const remainingDays = Math.floor(remaining / day);
+	const remainingHours = Math.floor(remaining / hour);
+	const timeLeftLabel = remainingDays > 0 ? `${remainingDays} day${remainingDays === 1 ? "" : "s"} left` : `${Math.max(1, remainingHours)} hour${remainingHours === 1 ? "" : "s"} left`;
+	try {
+		await cancelLocalNotification(SUBSCRIPTION_REMINDER_ID);
+		await LocalNotifications.schedule({ notifications: [{
+			id: SUBSCRIPTION_REMINDER_ID,
+			title: "Your practice plan ends soon ⏳",
+			body: `${planName || "Your plan"} has ${timeLeftLabel}. Renew to keep full question sets unlocked.`,
+			isExactNotification: false,
+			schedule: {
+				at,
+				allowWhileIdle: true
+			},
+			extra: {
+				type: "subscription_reminder",
+				screen: "/past-questions"
+			}
+		}] });
+		return true;
+	} catch (error) {
+		console.warn("Could not schedule plan reminder:", error);
+		return false;
+	}
+};
+var notifySubscriptionActivated = async ({ planName }) => showLocalNotification({
+	id: SUBSCRIPTION_ACTIVATED_ID,
+	title: "Practice access unlocked 🎉",
+	body: `${planName || "Your plan"} is active. Full question sets are ready for you.`,
+	type: "subscription",
+	screen: "/past-questions",
+	delayMs: 1500
+});
+var notifySubscriptionExpired = async ({ planName }) => showLocalNotification({
+	id: SUBSCRIPTION_EXPIRED_ID,
+	title: "Your practice plan has expired",
+	body: `${planName || "Your plan"} has ended. You can still practise five free questions per subject, or renew anytime.`,
+	type: "subscription_expired",
+	screen: "/past-questions",
+	delayMs: 1e3
+});
+var scheduleDailyPracticeNudge = async () => {
+	if (!await ensureLocalNotificationPermission({ request: false })) return false;
+	try {
+		const existing = (await LocalNotifications.getPending()).notifications.filter((item) => item.id === DAILY_NUDGE_ID).map((item) => ({ id: item.id }));
+		if (existing.length) await LocalNotifications.cancel({ notifications: existing });
+		await LocalNotifications.schedule({ notifications: [{
+			id: DAILY_NUDGE_ID,
+			title: "Keep learning, Champion 📚",
+			body: "Practise a few questions today and get sharper with the ChallengeHub community.",
+			isExactNotification: false,
+			schedule: {
+				at: nextHourOccurrence(PRACTICE_NUDGE_HOUR),
+				repeats: true,
+				allowWhileIdle: true
+			},
+			extra: {
+				type: "daily_motivation",
+				screen: "/past-questions"
+			}
+		}] });
+		return true;
+	} catch (error) {
+		console.warn("Could not schedule practice nudges:", error);
+		return false;
+	}
+};
+var initializeLocalNotifications = async ({ requestPermission = false } = {}) => {
+	if (!Capacitor.isNativePlatform()) return false;
+	if (!await ensureLocalNotificationPermission({ request: requestPermission })) return false;
+	try {
+		if (!listenersRegistered$1) {
+			await LocalNotifications.addListener("localNotificationReceived", (notification) => {
+				console.log("Local notification received:", notification.title);
+			});
+			await LocalNotifications.addListener("localNotificationActionPerformed", (action) => {
+				const screen = action.notification?.extra?.screen || "";
+				if (screen) window.dispatchEvent(new CustomEvent("challengehub:notification-open", { detail: {
+					screen,
+					type: action.notification?.extra?.type
+				} }));
+			});
+			listenersRegistered$1 = true;
+		}
+		await scheduleDailyPracticeNudge();
+		return true;
+	} catch (error) {
+		console.warn("Local notification setup failed:", error);
+		return false;
+	}
+};
 // src/Pages/ProgressStore.jsx
 var ProgressContext = (0, import_react.createContext)(null);
 var EMPTY_PROGRESS = {
@@ -35378,9 +35826,7 @@ function useProgress() {
 	return context;
 }
 // node_modules/@capacitor/splash-screen/dist/esm/index.js
-var SplashScreen = registerPlugin("SplashScreen", { web: () => __vitePreload(() => import("./web-BrRF8TfG.js").then((m) => new m.SplashScreenWeb()), []) });
-// node_modules/@capacitor/preferences/dist/esm/index.js
-var Preferences = registerPlugin("Preferences", { web: () => __vitePreload(() => import("./web-CilOaysM.js").then((m) => new m.PreferencesWeb()), []) });
+var SplashScreen = registerPlugin("SplashScreen", { web: () => __vitePreload(() => import("./web-CsV8Khh9.js").then((m) => new m.SplashScreenWeb()), []) });
 // src/services/apiService.js
 var API_URL$5 = "/api/v1".replace(/\/+$/, "");
 var REQUEST_TIMEOUT = 2e4;
@@ -36022,7 +36468,7 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$60 = {
+var __iconData$63 = {
 	name: "arrow-left",
 	size: 24,
 	node: [["path", {
@@ -36033,8 +36479,8 @@ var __iconData$60 = {
 		key: "x3x0zl"
 	}]]
 };
-__iconData$60.node;
-var ArrowLeft = createLucideIcon(__iconData$60);
+__iconData$63.node;
+var ArrowLeft = createLucideIcon(__iconData$63);
 // node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36042,7 +36488,7 @@ var ArrowLeft = createLucideIcon(__iconData$60);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$59 = {
+var __iconData$62 = {
 	name: "arrow-right",
 	size: 24,
 	node: [["path", {
@@ -36053,8 +36499,8 @@ var __iconData$59 = {
 		key: "xquz4c"
 	}]]
 };
-__iconData$59.node;
-var ArrowRight = createLucideIcon(__iconData$59);
+__iconData$62.node;
+var ArrowRight = createLucideIcon(__iconData$62);
 // node_modules/lucide-react/dist/esm/icons/arrow-up-right.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36062,7 +36508,7 @@ var ArrowRight = createLucideIcon(__iconData$59);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$58 = {
+var __iconData$61 = {
 	name: "arrow-up-right",
 	size: 24,
 	node: [["path", {
@@ -36073,8 +36519,8 @@ var __iconData$58 = {
 		key: "1vkiza"
 	}]]
 };
-__iconData$58.node;
-var ArrowUpRight = createLucideIcon(__iconData$58);
+__iconData$61.node;
+var ArrowUpRight = createLucideIcon(__iconData$61);
 // node_modules/lucide-react/dist/esm/icons/at-sign.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36082,7 +36528,7 @@ var ArrowUpRight = createLucideIcon(__iconData$58);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$57 = {
+var __iconData$60 = {
 	name: "at-sign",
 	size: 24,
 	node: [["circle", {
@@ -36095,8 +36541,8 @@ var __iconData$57 = {
 		key: "7n84p3"
 	}]]
 };
-__iconData$57.node;
-var AtSign = createLucideIcon(__iconData$57);
+__iconData$60.node;
+var AtSign = createLucideIcon(__iconData$60);
 // node_modules/lucide-react/dist/esm/icons/atom.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36104,7 +36550,7 @@ var AtSign = createLucideIcon(__iconData$57);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$56 = {
+var __iconData$59 = {
 	name: "atom",
 	size: 24,
 	node: [
@@ -36124,8 +36570,8 @@ var __iconData$56 = {
 		}]
 	]
 };
-__iconData$56.node;
-var Atom = createLucideIcon(__iconData$56);
+__iconData$59.node;
+var Atom = createLucideIcon(__iconData$59);
 // node_modules/lucide-react/dist/esm/icons/award.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36133,7 +36579,7 @@ var Atom = createLucideIcon(__iconData$56);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$55 = {
+var __iconData$58 = {
 	name: "award",
 	size: 24,
 	node: [["path", {
@@ -36146,8 +36592,8 @@ var __iconData$55 = {
 		key: "1vp47v"
 	}]]
 };
-__iconData$55.node;
-var Award = createLucideIcon(__iconData$55);
+__iconData$58.node;
+var Award = createLucideIcon(__iconData$58);
 // node_modules/lucide-react/dist/esm/icons/bell.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36155,7 +36601,7 @@ var Award = createLucideIcon(__iconData$55);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$54 = {
+var __iconData$57 = {
 	name: "bell",
 	size: 24,
 	node: [["path", {
@@ -36166,8 +36612,8 @@ var __iconData$54 = {
 		key: "11g9vi"
 	}]]
 };
-__iconData$54.node;
-var Bell = createLucideIcon(__iconData$54);
+__iconData$57.node;
+var Bell = createLucideIcon(__iconData$57);
 // node_modules/lucide-react/dist/esm/icons/book-bookmark.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36175,7 +36621,7 @@ var Bell = createLucideIcon(__iconData$54);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$53 = {
+var __iconData$56 = {
 	name: "book-bookmark",
 	size: 24,
 	node: [["path", {
@@ -36187,8 +36633,8 @@ var __iconData$53 = {
 	}]],
 	aliases: ["book-marked"]
 };
-__iconData$53.node;
-var BookBookmark = createLucideIcon(__iconData$53);
+__iconData$56.node;
+var BookBookmark = createLucideIcon(__iconData$56);
 // node_modules/lucide-react/dist/esm/icons/book-open.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36196,7 +36642,7 @@ var BookBookmark = createLucideIcon(__iconData$53);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$52 = {
+var __iconData$55 = {
 	name: "book-open",
 	size: 24,
 	node: [["path", {
@@ -36207,8 +36653,8 @@ var __iconData$52 = {
 		key: "1fyvmf"
 	}]]
 };
-__iconData$52.node;
-var BookOpen = createLucideIcon(__iconData$52);
+__iconData$55.node;
+var BookOpen = createLucideIcon(__iconData$55);
 // node_modules/lucide-react/dist/esm/icons/calculator.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36216,7 +36662,7 @@ var BookOpen = createLucideIcon(__iconData$52);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$51 = {
+var __iconData$54 = {
 	name: "calculator",
 	size: 24,
 	node: [
@@ -36272,8 +36718,8 @@ var __iconData$51 = {
 		}]
 	]
 };
-__iconData$51.node;
-var Calculator = createLucideIcon(__iconData$51);
+__iconData$54.node;
+var Calculator = createLucideIcon(__iconData$54);
 // node_modules/lucide-react/dist/esm/icons/camera.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36281,7 +36727,7 @@ var Calculator = createLucideIcon(__iconData$51);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$50 = {
+var __iconData$53 = {
 	name: "camera",
 	size: 24,
 	node: [["path", {
@@ -36294,8 +36740,8 @@ var __iconData$50 = {
 		key: "1vg3eu"
 	}]]
 };
-__iconData$50.node;
-var Camera = createLucideIcon(__iconData$50);
+__iconData$53.node;
+var Camera = createLucideIcon(__iconData$53);
 // node_modules/lucide-react/dist/esm/icons/chart-no-axes-combined.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36303,7 +36749,7 @@ var Camera = createLucideIcon(__iconData$50);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$49 = {
+var __iconData$52 = {
 	name: "chart-no-axes-combined",
 	size: 24,
 	node: [
@@ -36333,8 +36779,8 @@ var __iconData$49 = {
 		}]
 	]
 };
-__iconData$49.node;
-var ChartNoAxesCombined = createLucideIcon(__iconData$49);
+__iconData$52.node;
+var ChartNoAxesCombined = createLucideIcon(__iconData$52);
 // node_modules/lucide-react/dist/esm/icons/check-check.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36342,7 +36788,7 @@ var ChartNoAxesCombined = createLucideIcon(__iconData$49);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$48 = {
+var __iconData$51 = {
 	name: "check-check",
 	size: 24,
 	node: [["path", {
@@ -36353,8 +36799,8 @@ var __iconData$48 = {
 		key: "ke71qq"
 	}]]
 };
-__iconData$48.node;
-var CheckCheck = createLucideIcon(__iconData$48);
+__iconData$51.node;
+var CheckCheck = createLucideIcon(__iconData$51);
 // node_modules/lucide-react/dist/esm/icons/check.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36362,7 +36808,7 @@ var CheckCheck = createLucideIcon(__iconData$48);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$47 = {
+var __iconData$50 = {
 	name: "check",
 	size: 24,
 	node: [["path", {
@@ -36370,8 +36816,8 @@ var __iconData$47 = {
 		key: "1gmf2c"
 	}]]
 };
-__iconData$47.node;
-var Check = createLucideIcon(__iconData$47);
+__iconData$50.node;
+var Check = createLucideIcon(__iconData$50);
 // node_modules/lucide-react/dist/esm/icons/chevron-down.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36379,7 +36825,7 @@ var Check = createLucideIcon(__iconData$47);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$46 = {
+var __iconData$49 = {
 	name: "chevron-down",
 	size: 24,
 	node: [["path", {
@@ -36387,8 +36833,8 @@ var __iconData$46 = {
 		key: "qrunsl"
 	}]]
 };
-__iconData$46.node;
-var ChevronDown = createLucideIcon(__iconData$46);
+__iconData$49.node;
+var ChevronDown = createLucideIcon(__iconData$49);
 // node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36396,7 +36842,7 @@ var ChevronDown = createLucideIcon(__iconData$46);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$45 = {
+var __iconData$48 = {
 	name: "chevron-left",
 	size: 24,
 	node: [["path", {
@@ -36404,8 +36850,8 @@ var __iconData$45 = {
 		key: "1wnfg3"
 	}]]
 };
-__iconData$45.node;
-var ChevronLeft = createLucideIcon(__iconData$45);
+__iconData$48.node;
+var ChevronLeft = createLucideIcon(__iconData$48);
 // node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36413,7 +36859,7 @@ var ChevronLeft = createLucideIcon(__iconData$45);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$44 = {
+var __iconData$47 = {
 	name: "chevron-right",
 	size: 24,
 	node: [["path", {
@@ -36421,8 +36867,8 @@ var __iconData$44 = {
 		key: "mthhwq"
 	}]]
 };
-__iconData$44.node;
-var ChevronRight = createLucideIcon(__iconData$44);
+__iconData$47.node;
+var ChevronRight = createLucideIcon(__iconData$47);
 // node_modules/lucide-react/dist/esm/icons/chevron-up.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36430,7 +36876,7 @@ var ChevronRight = createLucideIcon(__iconData$44);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$43 = {
+var __iconData$46 = {
 	name: "chevron-up",
 	size: 24,
 	node: [["path", {
@@ -36438,8 +36884,8 @@ var __iconData$43 = {
 		key: "153udz"
 	}]]
 };
-__iconData$43.node;
-var ChevronUp = createLucideIcon(__iconData$43);
+__iconData$46.node;
+var ChevronUp = createLucideIcon(__iconData$46);
 // node_modules/lucide-react/dist/esm/icons/circle-check.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36447,7 +36893,7 @@ var ChevronUp = createLucideIcon(__iconData$43);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$42 = {
+var __iconData$45 = {
 	name: "circle-check",
 	size: 24,
 	node: [["circle", {
@@ -36461,8 +36907,8 @@ var __iconData$42 = {
 	}]],
 	aliases: ["check-circle-2"]
 };
-__iconData$42.node;
-var CircleCheck = createLucideIcon(__iconData$42);
+__iconData$45.node;
+var CircleCheck = createLucideIcon(__iconData$45);
 // node_modules/lucide-react/dist/esm/icons/circle-exclamation-point.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36470,7 +36916,7 @@ var CircleCheck = createLucideIcon(__iconData$42);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$41 = {
+var __iconData$44 = {
 	name: "circle-exclamation-point",
 	size: 24,
 	node: [
@@ -36497,8 +36943,8 @@ var __iconData$41 = {
 	],
 	aliases: ["alert-circle", "circle-alert"]
 };
-__iconData$41.node;
-var CircleExclamationPoint = createLucideIcon(__iconData$41);
+__iconData$44.node;
+var CircleExclamationPoint = createLucideIcon(__iconData$44);
 // node_modules/lucide-react/dist/esm/icons/circle-x.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36506,7 +36952,7 @@ var CircleExclamationPoint = createLucideIcon(__iconData$41);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$40 = {
+var __iconData$43 = {
 	name: "circle-x",
 	size: 24,
 	node: [
@@ -36527,8 +36973,8 @@ var __iconData$40 = {
 	],
 	aliases: ["x-circle"]
 };
-__iconData$40.node;
-var CircleX = createLucideIcon(__iconData$40);
+__iconData$43.node;
+var CircleX = createLucideIcon(__iconData$43);
 // node_modules/lucide-react/dist/esm/icons/clock-3.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36536,7 +36982,7 @@ var CircleX = createLucideIcon(__iconData$40);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$39 = {
+var __iconData$42 = {
 	name: "clock-3",
 	size: 24,
 	node: [["circle", {
@@ -36549,8 +36995,8 @@ var __iconData$39 = {
 		key: "135r8i"
 	}]]
 };
-__iconData$39.node;
-var Clock3 = createLucideIcon(__iconData$39);
+__iconData$42.node;
+var Clock3 = createLucideIcon(__iconData$42);
 // node_modules/lucide-react/dist/esm/icons/copy.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36558,7 +37004,7 @@ var Clock3 = createLucideIcon(__iconData$39);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$38 = {
+var __iconData$41 = {
 	name: "copy",
 	size: 24,
 	node: [["rect", {
@@ -36574,8 +37020,8 @@ var __iconData$38 = {
 		key: "zix9uf"
 	}]]
 };
-__iconData$38.node;
-var Copy = createLucideIcon(__iconData$38);
+__iconData$41.node;
+var Copy = createLucideIcon(__iconData$41);
 // node_modules/lucide-react/dist/esm/icons/crown.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36583,7 +37029,7 @@ var Copy = createLucideIcon(__iconData$38);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$37 = {
+var __iconData$40 = {
 	name: "crown",
 	size: 24,
 	node: [["path", {
@@ -36594,8 +37040,8 @@ var __iconData$37 = {
 		key: "11awu3"
 	}]]
 };
-__iconData$37.node;
-var Crown = createLucideIcon(__iconData$37);
+__iconData$40.node;
+var Crown = createLucideIcon(__iconData$40);
 // node_modules/lucide-react/dist/esm/icons/dna.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36603,7 +37049,7 @@ var Crown = createLucideIcon(__iconData$37);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$36 = {
+var __iconData$39 = {
 	name: "dna",
 	size: 24,
 	node: [
@@ -36653,8 +37099,8 @@ var __iconData$36 = {
 		}]
 	]
 };
-__iconData$36.node;
-var Dna = createLucideIcon(__iconData$36);
+__iconData$39.node;
+var Dna = createLucideIcon(__iconData$39);
 // node_modules/lucide-react/dist/esm/icons/download.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36662,7 +37108,7 @@ var Dna = createLucideIcon(__iconData$36);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$35 = {
+var __iconData$38 = {
 	name: "download",
 	size: 24,
 	node: [
@@ -36680,8 +37126,8 @@ var __iconData$35 = {
 		}]
 	]
 };
-__iconData$35.node;
-var Download = createLucideIcon(__iconData$35);
+__iconData$38.node;
+var Download = createLucideIcon(__iconData$38);
 // node_modules/lucide-react/dist/esm/icons/earth.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36689,7 +37135,7 @@ var Download = createLucideIcon(__iconData$35);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$34 = {
+var __iconData$37 = {
 	name: "earth",
 	size: 24,
 	node: [
@@ -36714,8 +37160,8 @@ var __iconData$34 = {
 	],
 	aliases: ["globe-2"]
 };
-__iconData$34.node;
-var Earth = createLucideIcon(__iconData$34);
+__iconData$37.node;
+var Earth = createLucideIcon(__iconData$37);
 // node_modules/lucide-react/dist/esm/icons/eye-off.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36723,7 +37169,7 @@ var Earth = createLucideIcon(__iconData$34);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$33 = {
+var __iconData$36 = {
 	name: "eye-off",
 	size: 24,
 	node: [
@@ -36745,8 +37191,8 @@ var __iconData$33 = {
 		}]
 	]
 };
-__iconData$33.node;
-var EyeOff = createLucideIcon(__iconData$33);
+__iconData$36.node;
+var EyeOff = createLucideIcon(__iconData$36);
 // node_modules/lucide-react/dist/esm/icons/eye.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36754,7 +37200,7 @@ var EyeOff = createLucideIcon(__iconData$33);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$32 = {
+var __iconData$35 = {
 	name: "eye",
 	size: 24,
 	node: [["path", {
@@ -36767,8 +37213,8 @@ var __iconData$32 = {
 		key: "1v7zrd"
 	}]]
 };
-__iconData$32.node;
-var Eye = createLucideIcon(__iconData$32);
+__iconData$35.node;
+var Eye = createLucideIcon(__iconData$35);
 // node_modules/lucide-react/dist/esm/icons/flask-conical.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36776,7 +37222,7 @@ var Eye = createLucideIcon(__iconData$32);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$31 = {
+var __iconData$34 = {
 	name: "flask-conical",
 	size: 24,
 	node: [
@@ -36794,8 +37240,8 @@ var __iconData$31 = {
 		}]
 	]
 };
-__iconData$31.node;
-var FlaskConical = createLucideIcon(__iconData$31);
+__iconData$34.node;
+var FlaskConical = createLucideIcon(__iconData$34);
 // node_modules/lucide-react/dist/esm/icons/gift.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36803,7 +37249,7 @@ var FlaskConical = createLucideIcon(__iconData$31);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$30 = {
+var __iconData$33 = {
 	name: "gift",
 	size: 24,
 	node: [
@@ -36829,8 +37275,8 @@ var __iconData$30 = {
 		}]
 	]
 };
-__iconData$30.node;
-var Gift = createLucideIcon(__iconData$30);
+__iconData$33.node;
+var Gift = createLucideIcon(__iconData$33);
 // node_modules/lucide-react/dist/esm/icons/graduation-cap.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36838,7 +37284,7 @@ var Gift = createLucideIcon(__iconData$30);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$29 = {
+var __iconData$32 = {
 	name: "graduation-cap",
 	size: 24,
 	node: [
@@ -36856,8 +37302,8 @@ var __iconData$29 = {
 		}]
 	]
 };
-__iconData$29.node;
-var GraduationCap = createLucideIcon(__iconData$29);
+__iconData$32.node;
+var GraduationCap = createLucideIcon(__iconData$32);
 // node_modules/lucide-react/dist/esm/icons/headset.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36865,7 +37311,7 @@ var GraduationCap = createLucideIcon(__iconData$29);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$28 = {
+var __iconData$31 = {
 	name: "headset",
 	size: 24,
 	node: [["path", {
@@ -36876,8 +37322,63 @@ var __iconData$28 = {
 		key: "1x7m43"
 	}]]
 };
-__iconData$28.node;
-var Headset = createLucideIcon(__iconData$28);
+__iconData$31.node;
+var Headset = createLucideIcon(__iconData$31);
+// node_modules/lucide-react/dist/esm/icons/keyboard.mjs
+/**
+* @license lucide-react v1.74.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var __iconData$30 = {
+	name: "keyboard",
+	size: 24,
+	node: [
+		["path", {
+			d: "M10 8h.01",
+			key: "1r9ogq"
+		}],
+		["path", {
+			d: "M12 12h.01",
+			key: "1mp3jc"
+		}],
+		["path", {
+			d: "M14 8h.01",
+			key: "1primd"
+		}],
+		["path", {
+			d: "M16 12h.01",
+			key: "1l6xoz"
+		}],
+		["path", {
+			d: "M18 8h.01",
+			key: "emo2bl"
+		}],
+		["path", {
+			d: "M6 8h.01",
+			key: "x9i8wu"
+		}],
+		["path", {
+			d: "M7 16h10",
+			key: "wp8him"
+		}],
+		["path", {
+			d: "M8 12h.01",
+			key: "czm47f"
+		}],
+		["rect", {
+			width: "20",
+			height: "16",
+			x: "2",
+			y: "4",
+			rx: "2",
+			key: "18n3k1"
+		}]
+	]
+};
+__iconData$30.node;
+var Keyboard = createLucideIcon(__iconData$30);
 // node_modules/lucide-react/dist/esm/icons/landmark.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36885,7 +37386,7 @@ var Headset = createLucideIcon(__iconData$28);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$27 = {
+var __iconData$29 = {
 	name: "landmark",
 	size: 24,
 	node: [
@@ -36915,8 +37416,8 @@ var __iconData$27 = {
 		}]
 	]
 };
-__iconData$27.node;
-var Landmark = createLucideIcon(__iconData$27);
+__iconData$29.node;
+var Landmark = createLucideIcon(__iconData$29);
 // node_modules/lucide-react/dist/esm/icons/languages.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36924,7 +37425,7 @@ var Landmark = createLucideIcon(__iconData$27);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$26 = {
+var __iconData$28 = {
 	name: "languages",
 	size: 24,
 	node: [
@@ -36954,8 +37455,55 @@ var __iconData$26 = {
 		}]
 	]
 };
-__iconData$26.node;
-var Languages = createLucideIcon(__iconData$26);
+__iconData$28.node;
+var Languages = createLucideIcon(__iconData$28);
+// node_modules/lucide-react/dist/esm/icons/layout-dashboard.mjs
+/**
+* @license lucide-react v1.74.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var __iconData$27 = {
+	name: "layout-dashboard",
+	size: 24,
+	node: [
+		["rect", {
+			width: "7",
+			height: "9",
+			x: "3",
+			y: "3",
+			rx: "1",
+			key: "10lvy0"
+		}],
+		["rect", {
+			width: "7",
+			height: "5",
+			x: "14",
+			y: "3",
+			rx: "1",
+			key: "16une8"
+		}],
+		["rect", {
+			width: "7",
+			height: "9",
+			x: "14",
+			y: "12",
+			rx: "1",
+			key: "1hutg5"
+		}],
+		["rect", {
+			width: "7",
+			height: "5",
+			x: "3",
+			y: "16",
+			rx: "1",
+			key: "ldoo1y"
+		}]
+	]
+};
+__iconData$27.node;
+var LayoutDashboard = createLucideIcon(__iconData$27);
 // node_modules/lucide-react/dist/esm/icons/loader-circle.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36963,7 +37511,7 @@ var Languages = createLucideIcon(__iconData$26);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$25 = {
+var __iconData$26 = {
 	name: "loader-circle",
 	size: 24,
 	node: [["path", {
@@ -36972,8 +37520,8 @@ var __iconData$25 = {
 	}]],
 	aliases: ["loader-2"]
 };
-__iconData$25.node;
-var LoaderCircle = createLucideIcon(__iconData$25);
+__iconData$26.node;
+var LoaderCircle = createLucideIcon(__iconData$26);
 // node_modules/lucide-react/dist/esm/icons/lock-keyhole.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -36981,7 +37529,7 @@ var LoaderCircle = createLucideIcon(__iconData$25);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$24 = {
+var __iconData$25 = {
 	name: "lock-keyhole",
 	size: 24,
 	node: [
@@ -37005,8 +37553,8 @@ var __iconData$24 = {
 		}]
 	]
 };
-__iconData$24.node;
-var LockKeyhole = createLucideIcon(__iconData$24);
+__iconData$25.node;
+var LockKeyhole = createLucideIcon(__iconData$25);
 // node_modules/lucide-react/dist/esm/icons/lock.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -37014,7 +37562,7 @@ var LockKeyhole = createLucideIcon(__iconData$24);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$23 = {
+var __iconData$24 = {
 	name: "lock",
 	size: 24,
 	node: [["rect", {
@@ -37030,8 +37578,8 @@ var __iconData$23 = {
 		key: "fwvmzm"
 	}]]
 };
-__iconData$23.node;
-var Lock = createLucideIcon(__iconData$23);
+__iconData$24.node;
+var Lock = createLucideIcon(__iconData$24);
 // node_modules/lucide-react/dist/esm/icons/log-out.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -37039,7 +37587,7 @@ var Lock = createLucideIcon(__iconData$23);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$22 = {
+var __iconData$23 = {
 	name: "log-out",
 	size: 24,
 	node: [
@@ -37057,8 +37605,8 @@ var __iconData$22 = {
 		}]
 	]
 };
-__iconData$22.node;
-var LogOut = createLucideIcon(__iconData$22);
+__iconData$23.node;
+var LogOut = createLucideIcon(__iconData$23);
 // node_modules/lucide-react/dist/esm/icons/mail.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -37066,7 +37614,7 @@ var LogOut = createLucideIcon(__iconData$22);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$21 = {
+var __iconData$22 = {
 	name: "mail",
 	size: 24,
 	node: [["path", {
@@ -37081,8 +37629,8 @@ var __iconData$21 = {
 		key: "izxlao"
 	}]]
 };
-__iconData$21.node;
-var Mail = createLucideIcon(__iconData$21);
+__iconData$22.node;
+var Mail = createLucideIcon(__iconData$22);
 // node_modules/lucide-react/dist/esm/icons/map-pin.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -37090,7 +37638,7 @@ var Mail = createLucideIcon(__iconData$21);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$20 = {
+var __iconData$21 = {
 	name: "map-pin",
 	size: 24,
 	node: [["path", {
@@ -37103,8 +37651,8 @@ var __iconData$20 = {
 		key: "ilqhr7"
 	}]]
 };
-__iconData$20.node;
-var MapPin = createLucideIcon(__iconData$20);
+__iconData$21.node;
+var MapPin = createLucideIcon(__iconData$21);
 // node_modules/lucide-react/dist/esm/icons/medal.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -37112,7 +37660,7 @@ var MapPin = createLucideIcon(__iconData$20);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$19 = {
+var __iconData$20 = {
 	name: "medal",
 	size: 24,
 	node: [
@@ -37144,8 +37692,8 @@ var __iconData$19 = {
 		}]
 	]
 };
-__iconData$19.node;
-var Medal = createLucideIcon(__iconData$19);
+__iconData$20.node;
+var Medal = createLucideIcon(__iconData$20);
 // node_modules/lucide-react/dist/esm/icons/message-square-text.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -37153,7 +37701,7 @@ var Medal = createLucideIcon(__iconData$19);
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var __iconData$18 = {
+var __iconData$19 = {
 	name: "message-square-text",
 	size: 24,
 	node: [
@@ -37175,8 +37723,43 @@ var __iconData$18 = {
 		}]
 	]
 };
+__iconData$19.node;
+var MessageSquareText = createLucideIcon(__iconData$19);
+// node_modules/lucide-react/dist/esm/icons/monitor-check.mjs
+/**
+* @license lucide-react v1.74.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var __iconData$18 = {
+	name: "monitor-check",
+	size: 24,
+	node: [
+		["path", {
+			d: "m9 10 2 2 4-4",
+			key: "1gnqz4"
+		}],
+		["rect", {
+			width: "20",
+			height: "14",
+			x: "2",
+			y: "3",
+			rx: "2",
+			key: "48i651"
+		}],
+		["path", {
+			d: "M12 17v4",
+			key: "1riwvh"
+		}],
+		["path", {
+			d: "M8 21h8",
+			key: "1ev6f3"
+		}]
+	]
+};
 __iconData$18.node;
-var MessageSquareText = createLucideIcon(__iconData$18);
+var MonitorCheck = createLucideIcon(__iconData$18);
 // node_modules/lucide-react/dist/esm/icons/pencil.mjs
 /**
 * @license lucide-react v1.74.0 - ISC
@@ -37761,177 +38344,6 @@ function Welcome() {
 }
 // node_modules/@capacitor/push-notifications/dist/esm/index.js
 var PushNotifications = registerPlugin("PushNotifications", {});
-// src/services/localNotificationService.js
-var PRACTICE_NUDGE_IDS = [
-	9001,
-	9101,
-	9102,
-	9103,
-	9104,
-	9105
-];
-var PRACTICE_NUDGE_HOURS = [
-	0,
-	4,
-	8,
-	12,
-	16,
-	20
-];
-var SUBSCRIPTION_REMINDER_ID = 9002;
-var SUBSCRIPTION_EXPIRED_ID = 9003;
-var SUBSCRIPTION_ACTIVATED_ID = 9004;
-var listenersRegistered$1 = false;
-var nextHourOccurrence = (hour) => {
-	const date = /* @__PURE__ */ new Date();
-	date.setHours(hour, 0, 0, 0);
-	if (date.getTime() <= Date.now()) date.setDate(date.getDate() + 1);
-	return date;
-};
-var ensureLocalNotificationPermission = async () => {
-	if (!Capacitor.isNativePlatform()) return false;
-	try {
-		let permission = await LocalNotifications.checkPermissions();
-		if (permission.display !== "granted") permission = await LocalNotifications.requestPermissions();
-		return permission.display === "granted";
-	} catch (error) {
-		console.warn("Local notification permission error:", error);
-		return false;
-	}
-};
-var showLocalNotification = async ({ id, title, body, type = "general", screen = "", delayMs = 0, extra = {} }) => {
-	if (!await ensureLocalNotificationPermission()) return false;
-	try {
-		const numericId = Number.isFinite(Number(id)) ? Number(id) : Date.now() % 2147483647;
-		await LocalNotifications.schedule({ notifications: [{
-			id: numericId,
-			title,
-			body,
-			schedule: {
-				at: new Date(Date.now() + Math.max(delayMs, 0)),
-				allowWhileIdle: true
-			},
-			extra: {
-				type,
-				screen,
-				...extra
-			}
-		}] });
-		return true;
-	} catch (error) {
-		console.warn("Could not show local notification:", error);
-		return false;
-	}
-};
-var cancelLocalNotification = async (id) => {
-	if (!Capacitor.isNativePlatform()) return false;
-	try {
-		await LocalNotifications.cancel({ notifications: [{ id: Number(id) }] });
-		return true;
-	} catch (error) {
-		console.warn("Could not cancel local notification:", error);
-		return false;
-	}
-};
-var scheduleSubscriptionReminder = async ({ expiresAt, planName }) => {
-	if (!Capacitor.isNativePlatform()) return false;
-	const expiry = new Date(expiresAt).getTime();
-	if (!Number.isFinite(expiry) || expiry <= Date.now()) return false;
-	if (!await ensureLocalNotificationPermission()) return false;
-	const day = 864e5;
-	const hour = 36e5;
-	const remaining = expiry - Date.now();
-	const lead = remaining > day ? day : remaining > hour ? hour : 6e4;
-	const at = new Date(Math.max(Date.now() + 3e4, expiry - lead));
-	const remainingDays = Math.floor(remaining / day);
-	const remainingHours = Math.floor(remaining / hour);
-	const timeLeftLabel = remainingDays > 0 ? `${remainingDays} day${remainingDays === 1 ? "" : "s"} left` : `${Math.max(1, remainingHours)} hour${remainingHours === 1 ? "" : "s"} left`;
-	try {
-		await cancelLocalNotification(SUBSCRIPTION_REMINDER_ID);
-		await LocalNotifications.schedule({ notifications: [{
-			id: SUBSCRIPTION_REMINDER_ID,
-			title: "Your practice plan ends soon ⏳",
-			body: `${planName || "Your plan"} has ${timeLeftLabel}. Renew to keep full question sets unlocked.`,
-			schedule: {
-				at,
-				allowWhileIdle: true
-			},
-			extra: {
-				type: "subscription_reminder",
-				screen: "/past-questions"
-			}
-		}] });
-		return true;
-	} catch (error) {
-		console.warn("Could not schedule plan reminder:", error);
-		return false;
-	}
-};
-var notifySubscriptionActivated = async ({ planName }) => showLocalNotification({
-	id: SUBSCRIPTION_ACTIVATED_ID,
-	title: "Practice access unlocked 🎉",
-	body: `${planName || "Your plan"} is active. Full question sets are ready for you.`,
-	type: "subscription",
-	screen: "/past-questions",
-	delayMs: 1500
-});
-var notifySubscriptionExpired = async ({ planName }) => showLocalNotification({
-	id: SUBSCRIPTION_EXPIRED_ID,
-	title: "Your practice plan has expired",
-	body: `${planName || "Your plan"} has ended. You can still practise five free questions per subject, or renew anytime.`,
-	type: "subscription_expired",
-	screen: "/past-questions",
-	delayMs: 1e3
-});
-var scheduleDailyPracticeNudge = async () => {
-	if (!await ensureLocalNotificationPermission()) return false;
-	try {
-		const existing = (await LocalNotifications.getPending()).notifications.filter((item) => PRACTICE_NUDGE_IDS.includes(item.id)).map((item) => ({ id: item.id }));
-		if (existing.length) await LocalNotifications.cancel({ notifications: existing });
-		await LocalNotifications.schedule({ notifications: PRACTICE_NUDGE_IDS.map((id, index) => ({
-			id,
-			title: "Keep learning, Champion 📚",
-			body: "Practise a few questions today and get sharper with the ChallengeHub community.",
-			schedule: {
-				at: nextHourOccurrence(PRACTICE_NUDGE_HOURS[index]),
-				repeats: true,
-				allowWhileIdle: true
-			},
-			extra: {
-				type: "daily_motivation",
-				screen: "/past-questions"
-			}
-		})) });
-		return true;
-	} catch (error) {
-		console.warn("Could not schedule practice nudges:", error);
-		return false;
-	}
-};
-var initializeLocalNotifications = async () => {
-	if (!Capacitor.isNativePlatform()) return false;
-	if (!await ensureLocalNotificationPermission()) return false;
-	try {
-		if (!listenersRegistered$1) {
-			await LocalNotifications.addListener("localNotificationReceived", (notification) => {
-				console.log("Local notification received:", notification.title);
-			});
-			await LocalNotifications.addListener("localNotificationActionPerformed", (action) => {
-				const screen = action.notification?.extra?.screen || "";
-				if (screen) window.dispatchEvent(new CustomEvent("challengehub:notification-open", { detail: {
-					screen,
-					type: action.notification?.extra?.type
-				} }));
-			});
-			listenersRegistered$1 = true;
-		}
-		await scheduleDailyPracticeNudge();
-		return true;
-	} catch (error) {
-		console.warn("Local notification setup failed:", error);
-		return false;
-	}
-};
 // src/services/notificationService.js
 var API_BASE_URL$1 = "/api/v1";
 var JWT_KEY = "challengehub_token";
@@ -37990,16 +38402,14 @@ var openNotificationScreen = (screen, type) => {
 		type
 	} }));
 };
-async function initializeNotifications() {
+async function initializeNotifications({ requestPermission = false } = {}) {
 	if (initializationPromise) return initializationPromise;
 	initializationPromise = (async () => {
-		const localReady = await initializeLocalNotifications();
+		const localReady = await initializeLocalNotifications({ requestPermission });
 		if (!Capacitor.isNativePlatform()) return false;
 		let pushReady = false;
 		try {
-			let permission = await PushNotifications.checkPermissions();
-			if (permission.receive !== "granted") permission = await PushNotifications.requestPermissions();
-			if (permission.receive !== "granted") console.log("Push notification permission not granted.");
+			if ((await PushNotifications.checkPermissions()).receive !== "granted") console.log("Push notification permission not granted.");
 			else {
 				if (!listenersRegistered) {
 					await PushNotifications.addListener("registration", async (token) => {
@@ -38042,6 +38452,103 @@ async function initializeNotifications() {
 		initializationPromise = null;
 	}
 }
+// src/utils/avatars.js
+var baseUrl = "/app/";
+var assetBase = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+var avatarSrc = (file) => `${assetBase}avatars/${file}`;
+var AVATARS = [
+	{
+		id: "avatar_01",
+		gender: "male",
+		src: avatarSrc("male-1.svg"),
+		label: "Male avatar 1"
+	},
+	{
+		id: "avatar_02",
+		gender: "male",
+		src: avatarSrc("male-2.svg"),
+		label: "Male avatar 2"
+	},
+	{
+		id: "avatar_03",
+		gender: "male",
+		src: avatarSrc("male-3.svg"),
+		label: "Male avatar 3"
+	},
+	{
+		id: "avatar_04",
+		gender: "male",
+		src: avatarSrc("male-4.svg"),
+		label: "Male avatar 4"
+	},
+	{
+		id: "avatar_05",
+		gender: "male",
+		src: avatarSrc("male-5.svg"),
+		label: "Male avatar 5"
+	},
+	{
+		id: "avatar_06",
+		gender: "male",
+		src: avatarSrc("male-6.svg"),
+		label: "Male avatar 6"
+	},
+	{
+		id: "avatar_07",
+		gender: "female",
+		src: avatarSrc("female-1.svg"),
+		label: "Female avatar 1"
+	},
+	{
+		id: "avatar_08",
+		gender: "female",
+		src: avatarSrc("female-2.svg"),
+		label: "Female avatar 2"
+	},
+	{
+		id: "avatar_09",
+		gender: "female",
+		src: avatarSrc("female-3.svg"),
+		label: "Female avatar 3"
+	},
+	{
+		id: "avatar_10",
+		gender: "female",
+		src: avatarSrc("female-4.svg"),
+		label: "Female avatar 4"
+	},
+	{
+		id: "avatar_11",
+		gender: "female",
+		src: avatarSrc("female-5.svg"),
+		label: "Female avatar 5"
+	},
+	{
+		id: "avatar_12",
+		gender: "female",
+		src: avatarSrc("female-6.svg"),
+		label: "Female avatar 6"
+	}
+];
+var GENDERS = [
+	"male",
+	"female",
+	"other"
+];
+var normalizeGender = (value) => {
+	const gender = String(value || "").trim().toLowerCase();
+	return GENDERS.includes(gender) ? gender : "";
+};
+var normalizeAvatarId = (value) => {
+	const id = String(value || "").trim().toLowerCase();
+	if (/^avatar_(0[1-9]|1[0-2])$/.test(id)) return id;
+	const legacyMale = id.match(/^male-([1-6])$/);
+	if (legacyMale) return `avatar_0${legacyMale[1]}`;
+	const legacyFemale = id.match(/^female-([1-6])$/);
+	if (legacyFemale) return `avatar_0${6 + Number(legacyFemale[1])}`;
+	return "avatar_01";
+};
+var getAvatar = (id) => AVATARS.find((avatar) => avatar.id === normalizeAvatarId(id)) || null;
 // node_modules/react-icons/lib/iconContext.mjs
 var DefaultContext = {
 	color: void 0,
@@ -38221,6 +38728,18 @@ function DefaultAvatar({ size = "h-12 w-12" }) {
 		})
 	});
 }
+function StudentAvatar({ avatarId, size = "h-12 w-12" }) {
+	const avatar = avatarId ? getAvatar(avatarId) : null;
+	if (!avatar) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DefaultAvatar, { size });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: `${size} shrink-0 overflow-hidden rounded-full border border-green-100 bg-green-50`,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+			src: avatar.src,
+			alt: avatar.label,
+			className: "h-full w-full object-cover"
+		})
+	});
+}
 function Dashboard() {
 	const navigate = useNavigate();
 	const [user, setUser] = (0, import_react.useState)({
@@ -38229,6 +38748,7 @@ function Dashboard() {
 		username: ""
 	});
 	const [unreadCount, setUnreadCount] = (0, import_react.useState)(0);
+	const [avatar, setAvatar] = (0, import_react.useState)("");
 	(0, import_react.useEffect)(() => {
 		let active = true;
 		getNotifications(1).then((result) => {
@@ -38241,8 +38761,10 @@ function Dashboard() {
 	(0, import_react.useEffect)(() => {
 		let active = true;
 		async function loadUser() {
-			const cached = await getCachedSession();
-			if (!active || !cached?.user) return;
+			const [cached, savedAvatar] = await Promise.all([getCachedSession(), Preferences.get({ key: "challengehub_avatar" })]);
+			if (!active) return;
+			if (savedAvatar?.value) setAvatar(normalizeAvatarId(savedAvatar.value));
+			if (!cached?.user) return;
 			setUser({
 				fullName: cached.user.fullName || "",
 				email: cached.user.email || "",
@@ -38250,7 +38772,10 @@ function Dashboard() {
 			});
 			try {
 				const result = await apiRequest("/profile/me");
-				if (active && result?.data?.profile) setUser(result.data.profile);
+				if (active && result?.data?.profile) {
+					setUser(result.data.profile);
+					if (result.data.profile.avatar) setAvatar(normalizeAvatarId(result.data.profile.avatar));
+				}
 			} catch (error) {
 				console.warn("Could not refresh dashboard profile:", error.message);
 			}
@@ -38267,47 +38792,60 @@ function Dashboard() {
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
 				className: "sticky top-0 z-30 border-b border-[#e5eee8] bg-white/95 backdrop-blur-md",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "mx-auto flex h-[68px] max-w-5xl items-center justify-between px-4 sm:px-7",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: () => navigate("/dashboard"),
-						className: "flex items-center gap-2.5",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-								src: `/app/icon.png`,
-								alt: "ChallengeHub",
-								className: "h-full w-full object-contain"
-							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "text-left",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-								className: "text-[17px] font-black tracking-tight text-green-800",
-								children: "ChallengeHub"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-[9px] font-bold tracking-[2px] text-green-600",
-								children: "LEARN. PRACTICE. EXCEL."
+					className: "mx-auto flex h-[68px] max-w-5xl items-center justify-between px-4 sm:px-7 lg:max-w-6xl",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => navigate("/dashboard"),
+							className: "flex items-center gap-2.5 lg:hidden",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+									src: `/app/icon.png`,
+									alt: "ChallengeHub",
+									className: "h-full w-full object-contain"
+								})
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-left",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+									className: "text-[17px] font-black tracking-tight text-green-800",
+									children: "ChallengeHub"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-[9px] font-bold tracking-[2px] text-green-600",
+									children: "LEARN. PRACTICE. EXCEL."
+								})]
 							})]
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: () => navigate("/notifications"),
-						"aria-label": "Notifications",
-						className: "relative flex h-10 w-10 items-center justify-center rounded-full text-gray-600 transition hover:bg-green-50 hover:text-green-700",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, {
-							size: 20,
-							strokeWidth: 1.9
-						}), unreadCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "absolute right-0.5 top-0.5 flex min-w-[17px] items-center justify-center rounded-full bg-green-600 px-1 text-[9px] font-bold leading-[17px] text-white",
-							children: unreadCount > 9 ? "9+" : unreadCount
-						})]
-					})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "hidden lg:block",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-[9px] font-black uppercase tracking-[2px] text-emerald-700",
+								children: "Workspace"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+								className: "text-xl font-black tracking-tight text-[#183b27]",
+								children: "Dashboard"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => navigate("/notifications"),
+							"aria-label": "Notifications",
+							className: "relative flex h-10 w-10 items-center justify-center rounded-full text-gray-600 transition hover:bg-green-50 hover:text-green-700",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, {
+								size: 20,
+								strokeWidth: 1.9
+							}), unreadCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "absolute right-0.5 top-0.5 flex min-w-[17px] items-center justify-center rounded-full bg-green-600 px-1 text-[9px] font-bold leading-[17px] text-white",
+								children: unreadCount > 9 ? "9+" : unreadCount
+							})]
+						})
+					]
 				})
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "mx-auto w-full max-w-5xl px-4 pt-6 sm:px-7 sm:pt-8",
+				className: "mx-auto w-full max-w-5xl px-4 pt-6 sm:px-7 sm:pt-8 lg:max-w-6xl",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-						className: "relative h-[175px] overflow-hidden rounded-3xl shadow-lg shadow-green-900/10",
+						className: "relative h-[175px] overflow-hidden rounded-3xl shadow-lg shadow-green-900/10 lg:h-[210px]",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 								src: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=85",
@@ -38350,7 +38888,7 @@ function Dashboard() {
 								children: "Everything you need for your learning journey."
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "flex flex-col gap-3",
+							className: "grid gap-3 sm:grid-cols-2 xl:grid-cols-4",
 							children: features.map((feature) => {
 								const Icon = feature.icon;
 								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -38391,7 +38929,10 @@ function Dashboard() {
 							onClick: () => navigate("/profile"),
 							className: "group flex w-full items-center gap-4 rounded-2xl border border-[#e5eee8] bg-white p-4 text-left shadow-sm transition hover:border-green-200 hover:shadow-md active:scale-[0.99]",
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DefaultAvatar, { size: "h-12 w-12" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(StudentAvatar, {
+									avatarId: avatar,
+									size: "h-12 w-12"
+								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "min-w-0 flex-1",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
@@ -38550,7 +39091,7 @@ var ErrorCode;
 })(ErrorCode || (ErrorCode = {}));
 // node_modules/@capawesome/capacitor-in-app-browser/dist/esm/index.js
 var esm_exports = /* @__PURE__ */ __exportAll({ InAppBrowser: () => InAppBrowser });
-var InAppBrowser = registerPlugin("InAppBrowser", { web: () => __vitePreload(() => import("./web-zLw5YCZL.js").then((m) => new m.InAppBrowserWeb()), []) });
+var InAppBrowser = registerPlugin("InAppBrowser", { web: () => __vitePreload(() => import("./web-Dwy73DcI.js").then((m) => new m.InAppBrowserWeb()), []) });
 // src/services/checkoutService.js
 var getPaymentReference = (url) => {
 	try {
@@ -40746,7 +41287,7 @@ function PastQuestions() {
 	}) });
 }
 // node_modules/@capacitor/network/dist/esm/index.js
-var Network = registerPlugin("Network", { web: () => __vitePreload(() => import("./web-DSgB_OkX.js").then((m) => new m.NetworkWeb()), []) });
+var Network = registerPlugin("Network", { web: () => __vitePreload(() => import("./web-CvVf1Kn-.js").then((m) => new m.NetworkWeb()), []) });
 // src/services/gamificationService.js
 var getWeeklyLeaderboard = async (limit = 10) => {
 	return apiRequest(`/gamification/leaderboard?limit=${Math.max(1, Math.min(100, Number(limit) || 10))}`);
@@ -41205,6 +41746,54 @@ function Quiz() {
 	const isLastQuestionInSubject = currentSubjectPosition === currentSubjectTotal - 1;
 	const primaryButton = "flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm shadow-emerald-700/10 transition hover:bg-emerald-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50";
 	const secondaryButton = "flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#e5eee8] bg-white px-5 py-2.5 text-sm font-bold text-gray-600 transition hover:border-emerald-200 hover:bg-emerald-50/40 hover:text-emerald-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40";
+	(0, import_react.useEffect)(() => {
+		if (isPreparing || finished || isSaving || showSubmitModal) return;
+		const handleKeyDown = (event) => {
+			if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+			const target = event.target;
+			if (target instanceof HTMLElement) {
+				const tag = target.tagName;
+				if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable) return;
+			}
+			const key = event.key.toLowerCase();
+			const letterIndex = "abcd".indexOf(key);
+			const numberIndex = /^[1-4]$/.test(key) ? Number(key) - 1 : -1;
+			const optionIndex = letterIndex >= 0 ? letterIndex : numberIndex;
+			if (optionIndex >= 0) {
+				const option = currentQuestion?.options?.[optionIndex];
+				if (option) {
+					event.preventDefault();
+					setAnswers((previous) => ({
+						...previous,
+						[currentIndex]: getOptionValue(option)
+					}));
+				}
+				return;
+			}
+			if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+				const direction = event.key === "ArrowRight" ? 1 : -1;
+				const nextIndex = currentSubjectIndexes[currentSubjectPosition + direction];
+				if (nextIndex !== void 0) {
+					event.preventDefault();
+					moveToQuestion(nextIndex);
+				}
+			}
+		};
+		window.addEventListener("keydown", handleKeyDown);
+		return () => {
+			window.removeEventListener("keydown", handleKeyDown);
+		};
+	}, [
+		currentIndex,
+		currentQuestion,
+		currentSubjectIndexes,
+		currentSubjectPosition,
+		finished,
+		isPreparing,
+		isSaving,
+		showSubmitModal,
+		moveToQuestion
+	]);
 	if (isPreparing) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IonPage, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IonContent, {
 		fullscreen: true,
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -41293,12 +41882,12 @@ function Quiz() {
 		fullscreen: true,
 		ref: contentRef,
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
-			className: "min-h-full bg-[#f7faf8] px-4 pb-8 pt-4",
+			className: "cbt-desktop-shell min-h-full bg-[#f7faf8] px-4 pb-8 pt-4 lg:px-6 lg:py-6",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "mx-auto max-w-xl",
+				className: `mx-auto ${finished ? "max-w-xl lg:max-w-3xl" : "max-w-xl lg:max-w-6xl"}`,
 				children: !finished ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-						className: "mb-4 flex items-center gap-3",
+						className: "mb-4 flex items-center gap-3 lg:hidden",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								onClick: returnToDashboard,
@@ -41340,6 +41929,59 @@ function Quiz() {
 							})
 						]
 					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "mb-5 hidden items-center justify-between gap-4 rounded-2xl border border-[#e5eee8] bg-white px-4 py-3 shadow-sm lg:flex",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex min-w-0 items-center gap-3",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: returnToDashboard,
+									className: "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#e5eee8] bg-white text-[#183b27] transition hover:bg-emerald-50",
+									"aria-label": "Return to Dashboard",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { size: 19 })
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MonitorCheck, { size: 20 })
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "text-[9px] font-black uppercase tracking-[2px] text-emerald-700",
+										children: [examType, " · Computer-based practice"]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+										className: "truncate text-base font-black tracking-tight text-[#183b27]",
+										children: displaySubject
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "ml-2 hidden rounded-full bg-emerald-50 px-3 py-1.5 text-[10px] font-black text-emerald-700 xl:inline-flex",
+									children: [
+										answeredCount,
+										"/",
+										totalQuestions,
+										" answered"
+									]
+								})
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex shrink-0 items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: `flex items-center gap-1.5 rounded-xl border px-3 py-2 ${secondsLeft <= 60 ? "border-red-100 bg-red-50 text-red-600" : secondsLeft <= 300 ? "border-amber-100 bg-amber-50 text-amber-700" : "border-[#e5eee8] bg-[#f7faf8] text-[#183b27]"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock3, { size: 15 }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-sm font-black tabular-nums",
+									children: formatTime(secondsLeft)
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => setShowSubmitModal(true),
+								disabled: isSaving,
+								className: primaryButton,
+								children: ["Submit", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { size: 16 })]
+							})]
+						})]
+					}),
 					multipleSubjects && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 						className: "mb-4",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -41366,174 +42008,201 @@ function Quiz() {
 							})
 						})]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-						className: "mb-4 rounded-2xl border border-[#e5eee8] bg-white p-4",
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-6",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mb-2.5 flex items-center justify-between",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-[10px] font-black uppercase tracking-[1.5px] text-gray-400",
-									children: "Progress"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "text-xs font-black text-emerald-700",
-									children: [
-										currentIndex + 1,
-										" of ",
-										totalQuestions
-									]
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "h-1.5 overflow-hidden rounded-full bg-emerald-50",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "h-full rounded-full bg-gradient-to-r from-emerald-700 to-emerald-500 transition-all duration-300",
-									style: { width: `${(currentIndex + 1) / totalQuestions * 100}%` }
-								})
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mt-2.5 flex items-center justify-between text-[11px] font-semibold text-gray-500",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [answeredCount, " answered"] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [unansweredCount, " remaining"] })]
-							})
-						]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-						className: "rounded-2xl border border-[#e5eee8] bg-white p-5",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mb-4 flex items-center justify-between gap-3",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "rounded-lg bg-emerald-50 px-3 py-1.5 text-[11px] font-black text-emerald-700",
-									children: [
-										"QUESTION ",
-										currentSubjectQuestionNumber,
-										" OF",
-										" ",
-										currentSubjectTotal
-									]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-[11px] font-medium text-gray-400",
-									children: "Choose one answer"
-								})]
-							}),
-							multipleSubjects && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "mb-2 text-[11px] font-bold text-emerald-700",
-								children: currentSubject
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-								className: "text-[17px] font-bold leading-8 text-[#183b27]",
-								children: currentQuestion.question
-							}),
-							currentQuestion.image && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-								src: currentQuestion.image,
-								alt: "Question illustration",
-								className: "mt-4 max-h-64 w-full rounded-xl object-contain"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "mt-6 flex flex-col gap-3",
-								children: currentQuestion.options?.map((option, index) => {
-									const selected = answers[currentIndex] === getOptionValue(option);
-									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										onClick: () => selectAnswer(option),
-										disabled: isSaving,
-										className: `flex min-h-[56px] w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition ${selected ? "border-emerald-600 bg-emerald-50/70 shadow-sm shadow-emerald-700/5" : "border-[#e8eeea] bg-white hover:border-emerald-200 hover:bg-emerald-50/30"}`,
-										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: `flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-black ${selected ? "bg-emerald-600 text-white" : "bg-emerald-50 text-emerald-700"}`,
-												children: String.fromCharCode(65 + index)
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "flex-1 text-sm font-semibold leading-5 text-[#183b27]",
-												children: getOptionLabel(option)
-											}),
-											selected && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, {
-												size: 18,
-												className: "shrink-0 text-emerald-600"
-											})
-										]
-									}, index);
-								})
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mt-7 flex gap-3",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									disabled: isFirstQuestionInSubject || isSaving,
-									onClick: () => moveToQuestion(currentSubjectIndexes[currentSubjectPosition - 1]),
-									className: `${secondaryButton} flex-1`,
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronLeft, { size: 17 }), "Previous"]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									disabled: isLastQuestionInSubject || isSaving,
-									onClick: () => moveToQuestion(currentSubjectIndexes[currentSubjectPosition + 1]),
-									className: `${primaryButton} flex-1`,
-									children: [isLastQuestionInSubject ? "Subject completed" : "Next", !isLastQuestionInSubject && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { size: 17 })]
-								})]
-							}),
-							isLastQuestionInSubject && multipleSubjects && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "mt-3 text-center text-xs text-gray-400",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+								className: "mb-4 rounded-2xl border border-[#e5eee8] bg-white p-4 lg:col-start-2 lg:row-start-1 lg:mb-0",
 								children: [
-									"You've reached the end of ",
-									currentSubject,
-									". Select another subject above to continue."
-								]
-							})
-						]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-						className: "mt-4 rounded-2xl border border-[#e5eee8] bg-white p-4",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mb-3 flex items-center justify-between gap-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-									className: "text-sm font-black text-[#183b27]",
-									children: "Question navigator"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-									className: "mt-0.5 text-[10px] text-gray-400",
-									children: [multipleSubjects ? `${currentSubject} · ` : "", "Tap a number to jump"]
-								})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "text-[11px] font-bold text-gray-400",
-									children: [currentSubjectIndexes.length, " questions"]
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "grid grid-cols-5 gap-2",
-								children: currentSubjectIndexes.map((globalIndex, localIndex) => {
-									const answered = answers[globalIndex] !== void 0 && answers[globalIndex] !== null;
-									return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										onClick: () => moveToQuestion(globalIndex),
-										disabled: isSaving,
-										className: `flex h-10 items-center justify-center rounded-xl text-xs font-black transition ${currentIndex === globalIndex ? "bg-emerald-600 text-white" : answered ? "bg-emerald-50 text-emerald-700" : "border border-[#e8eeea] bg-white text-gray-400 hover:border-emerald-200 hover:text-emerald-700"}`,
-										children: localIndex + 1
-									}, globalIndex);
-								})
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[10px] text-gray-500",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "flex items-center gap-1.5",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-2.5 w-2.5 rounded-sm bg-emerald-600" }), "Current"]
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "mb-2.5 flex items-center justify-between",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[10px] font-black uppercase tracking-[1.5px] text-gray-400",
+											children: "Progress"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "text-xs font-black text-emerald-700",
+											children: [
+												currentIndex + 1,
+												" of ",
+												totalQuestions
+											]
+										})]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "flex items-center gap-1.5",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-2.5 w-2.5 rounded-sm bg-emerald-50" }), "Answered"]
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "h-1.5 overflow-hidden rounded-full bg-emerald-50",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "h-full rounded-full bg-gradient-to-r from-emerald-700 to-emerald-500 transition-all duration-300",
+											style: { width: `${(currentIndex + 1) / totalQuestions * 100}%` }
+										})
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "flex items-center gap-1.5",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-2.5 w-2.5 rounded-sm border border-[#dce7e0] bg-white" }), "Unanswered"]
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "mt-2.5 flex items-center justify-between text-[11px] font-semibold text-gray-500",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [answeredCount, " answered"] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [unansweredCount, " remaining"] })]
 									})
 								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+								className: "rounded-2xl border border-[#e5eee8] bg-white p-5 lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:p-6",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "mb-4 flex items-center justify-between gap-3",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "rounded-lg bg-emerald-50 px-3 py-1.5 text-[11px] font-black text-emerald-700",
+											children: [
+												"QUESTION ",
+												currentSubjectQuestionNumber,
+												" OF",
+												" ",
+												currentSubjectTotal
+											]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[11px] font-medium text-gray-400",
+											children: "Choose one answer"
+										})]
+									}),
+									multipleSubjects && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "mb-2 text-[11px] font-bold text-emerald-700",
+										children: currentSubject
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+										className: "text-[17px] font-bold leading-8 text-[#183b27] lg:text-lg lg:leading-9",
+										children: currentQuestion.question
+									}),
+									currentQuestion.image && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+										src: currentQuestion.image,
+										alt: "Question illustration",
+										className: "mt-4 max-h-64 w-full rounded-xl object-contain"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "mt-6 flex flex-col gap-3",
+										children: currentQuestion.options?.map((option, index) => {
+											const selected = answers[currentIndex] === getOptionValue(option);
+											return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												onClick: () => selectAnswer(option),
+												disabled: isSaving,
+												className: `flex min-h-[56px] w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition ${selected ? "border-emerald-600 bg-emerald-50/70 shadow-sm shadow-emerald-700/5" : "border-[#e8eeea] bg-white hover:border-emerald-200 hover:bg-emerald-50/30"}`,
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: `flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-black ${selected ? "bg-emerald-600 text-white" : "bg-emerald-50 text-emerald-700"}`,
+														children: String.fromCharCode(65 + index)
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "flex-1 text-sm font-semibold leading-5 text-[#183b27]",
+														children: getOptionLabel(option)
+													}),
+													selected && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, {
+														size: 18,
+														className: "shrink-0 text-emerald-600"
+													})
+												]
+											}, index);
+										})
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "mt-7 flex gap-3",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											disabled: isFirstQuestionInSubject || isSaving,
+											onClick: () => moveToQuestion(currentSubjectIndexes[currentSubjectPosition - 1]),
+											className: `${secondaryButton} flex-1`,
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronLeft, { size: 17 }), "Previous"]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											disabled: isLastQuestionInSubject || isSaving,
+											onClick: () => moveToQuestion(currentSubjectIndexes[currentSubjectPosition + 1]),
+											className: `${primaryButton} flex-1`,
+											children: [isLastQuestionInSubject ? "Subject completed" : "Next", !isLastQuestionInSubject && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { size: 17 })]
+										})]
+									}),
+									isLastQuestionInSubject && multipleSubjects && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "mt-3 text-center text-xs text-gray-400",
+										children: [
+											"You've reached the end of ",
+											currentSubject,
+											". Select another subject above to continue."
+										]
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+								className: "mt-4 rounded-2xl border border-[#e5eee8] bg-white p-4 lg:col-start-2 lg:row-start-2 lg:mt-0",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "mb-3 flex items-center justify-between gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+											className: "text-sm font-black text-[#183b27]",
+											children: "Question navigator"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "mt-0.5 text-[10px] text-gray-400",
+											children: [multipleSubjects ? `${currentSubject} · ` : "", "Tap a number to jump"]
+										})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "text-[11px] font-bold text-gray-400",
+											children: [currentSubjectIndexes.length, " questions"]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "grid grid-cols-5 gap-2",
+										children: currentSubjectIndexes.map((globalIndex, localIndex) => {
+											const answered = answers[globalIndex] !== void 0 && answers[globalIndex] !== null;
+											return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												onClick: () => moveToQuestion(globalIndex),
+												disabled: isSaving,
+												className: `flex h-10 items-center justify-center rounded-xl text-xs font-black transition ${currentIndex === globalIndex ? "bg-emerald-600 text-white" : answered ? "bg-emerald-50 text-emerald-700" : "border border-[#e8eeea] bg-white text-gray-400 hover:border-emerald-200 hover:text-emerald-700"}`,
+												children: localIndex + 1
+											}, globalIndex);
+										})
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[10px] text-gray-500",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "flex items-center gap-1.5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-2.5 w-2.5 rounded-sm bg-emerald-600" }), "Current"]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "flex items-center gap-1.5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-2.5 w-2.5 rounded-sm bg-emerald-50" }), "Answered"]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "flex items-center gap-1.5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-2.5 w-2.5 rounded-sm border border-[#dce7e0] bg-white" }), "Unanswered"]
+											})
+										]
+									})
+								]
+							}),
+							saveError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								role: "alert",
+								className: "mt-4 rounded-xl border border-red-100 bg-red-50 p-3 text-sm text-red-700 lg:col-start-2 lg:row-start-3 lg:mt-0",
+								children: saveError
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								disabled: isSaving,
+								onClick: () => setShowSubmitModal(true),
+								className: `${primaryButton} mt-5 w-full lg:col-start-2 lg:row-start-4 lg:mt-0`,
+								children: ["Submit Entire Examination", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { size: 17 })]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "hidden rounded-2xl border border-[#e5eee8] bg-white p-4 lg:col-start-2 lg:row-start-5 lg:block",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-2 text-[10px] font-black uppercase tracking-[1.5px] text-gray-400",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Keyboard, { size: 14 }), "Keyboard shortcuts"]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "mt-3 space-y-2 text-[11px] text-gray-500",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "flex items-center justify-between gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Choose option A–D" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("kbd", {
+											className: "rounded-md border border-[#e5eee8] bg-[#f7faf8] px-2 py-0.5 font-mono text-[10px] font-bold text-[#183b27]",
+											children: "A B C D"
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "flex items-center justify-between gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Previous / next" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("kbd", {
+											className: "rounded-md border border-[#e5eee8] bg-[#f7faf8] px-2 py-0.5 font-mono text-[10px] font-bold text-[#183b27]",
+											children: "←  →"
+										})]
+									})]
+								})]
 							})
 						]
-					}),
-					saveError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						role: "alert",
-						className: "mt-4 rounded-xl border border-red-100 bg-red-50 p-3 text-sm text-red-700",
-						children: saveError
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						disabled: isSaving,
-						onClick: () => setShowSubmitModal(true),
-						className: `${primaryButton} mt-5 w-full`,
-						children: ["Submit Entire Examination", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { size: 17 })]
 					}),
 					showSubmitModal && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "fixed inset-0 z-[100] flex items-end justify-center bg-black/45 px-4 pb-5 sm:items-center sm:pb-4",
@@ -42022,7 +42691,7 @@ function TrackProgress() {
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
 			className: "min-h-full bg-[#f6f9f7] px-4 pb-10 pt-5 sm:px-6",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "mx-auto max-w-2xl",
+				className: "mx-auto max-w-2xl lg:max-w-3xl",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
 						className: "mb-6 flex items-center gap-3",
@@ -42532,24 +43201,31 @@ function Signup() {
 										className: inputClass
 									})]
 								})] }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-									className: "mb-2 block text-sm font-semibold text-gray-700",
-									children: "Email address"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "relative",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, {
-										className: "absolute left-4 top-1/2 -translate-y-1/2 text-gray-400",
-										size: 18
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										required: true,
-										type: "email",
-										name: "email",
-										value: form.email,
-										onChange: updateField,
-										placeholder: "you@example.com",
-										className: inputClass
-									})]
-								})] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										className: "mb-2 block text-sm font-semibold text-gray-700",
+										children: "Email address"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "relative",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, {
+											className: "absolute left-4 top-1/2 -translate-y-1/2 text-gray-400",
+											size: 18
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											required: true,
+											type: "email",
+											name: "email",
+											value: form.email,
+											onChange: updateField,
+											placeholder: "you@example.com",
+											className: inputClass
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "mt-1.5 text-xs text-gray-400",
+										children: "Use a real email you can open. Your password reset code and security alerts are sent there."
+									})
+								] }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
 										className: "mb-2 block text-sm font-semibold text-gray-700",
@@ -42716,7 +43392,7 @@ function Login() {
 				refreshToken,
 				user
 			});
-			initializeNotifications().catch((error) => {
+			initializeNotifications({ requestPermission: true }).catch((error) => {
 				console.error("Notification initialization failed:", error);
 			});
 			navigate("/dashboard", { replace: true });
@@ -42909,14 +43585,12 @@ function ForgotPassword() {
 	const [otp, setOtp] = (0, import_react.useState)("");
 	const [loading, setLoading] = (0, import_react.useState)(false);
 	const [error, setError] = (0, import_react.useState)("");
-	const [devOtp, setDevOtp] = (0, import_react.useState)("");
 	const sendOtp = async () => {
 		if (loading) return;
 		setLoading(true);
 		setError("");
 		try {
-			const result = await requestPasswordReset(email);
-			setDevOtp(result?.data?.devOtp || result?.devOtp || "");
+			await requestPasswordReset(email);
 			setStep("otp");
 		} catch (err) {
 			setError(err.message || "Could not send the OTP. Please try again.");
@@ -43113,19 +43787,9 @@ function ForgotPassword() {
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "mt-2 text-xs leading-5 text-gray-400",
-										children: "Gmail, Yahoo and Outlook users: if you don't see it, check your spam or junk folder."
+										children: "Gmail, Yahoo and Outlook users: if you don't see it, check your spam or junk folder. Use a real email address you control — the code is never shown inside this screen."
 									})
 								]
-							}),
-							devOtp && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mb-5 rounded-2xl border border-green-100 bg-[#f7fcf9] px-4 py-3",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-[11px] font-bold uppercase tracking-wider text-[#15945b]",
-									children: "Local testing OTP"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "mt-1 text-lg font-extrabold tracking-[6px] text-gray-900",
-									children: devOtp
-								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 								onSubmit: handleOtpSubmit,
@@ -43391,100 +44055,6 @@ function ResetPassword() {
 		})
 	}) });
 }
-// src/utils/avatars.js
-var AVATARS = [
-	{
-		id: "avatar_01",
-		gender: "male",
-		src: "/avatars/male-1.svg",
-		label: "Male avatar 1"
-	},
-	{
-		id: "avatar_02",
-		gender: "male",
-		src: "/avatars/male-2.svg",
-		label: "Male avatar 2"
-	},
-	{
-		id: "avatar_03",
-		gender: "male",
-		src: "/avatars/male-3.svg",
-		label: "Male avatar 3"
-	},
-	{
-		id: "avatar_04",
-		gender: "male",
-		src: "/avatars/male-4.svg",
-		label: "Male avatar 4"
-	},
-	{
-		id: "avatar_05",
-		gender: "male",
-		src: "/avatars/male-5.svg",
-		label: "Male avatar 5"
-	},
-	{
-		id: "avatar_06",
-		gender: "male",
-		src: "/avatars/male-6.svg",
-		label: "Male avatar 6"
-	},
-	{
-		id: "avatar_07",
-		gender: "female",
-		src: "/avatars/female-1.svg",
-		label: "Female avatar 1"
-	},
-	{
-		id: "avatar_08",
-		gender: "female",
-		src: "/avatars/female-2.svg",
-		label: "Female avatar 2"
-	},
-	{
-		id: "avatar_09",
-		gender: "female",
-		src: "/avatars/female-3.svg",
-		label: "Female avatar 3"
-	},
-	{
-		id: "avatar_10",
-		gender: "female",
-		src: "/avatars/female-4.svg",
-		label: "Female avatar 4"
-	},
-	{
-		id: "avatar_11",
-		gender: "female",
-		src: "/avatars/female-5.svg",
-		label: "Female avatar 5"
-	},
-	{
-		id: "avatar_12",
-		gender: "female",
-		src: "/avatars/female-6.svg",
-		label: "Female avatar 6"
-	}
-];
-var GENDERS = [
-	"male",
-	"female",
-	"other"
-];
-var normalizeGender = (value) => {
-	const gender = String(value || "").trim().toLowerCase();
-	return GENDERS.includes(gender) ? gender : "";
-};
-var normalizeAvatarId = (value) => {
-	const id = String(value || "").trim().toLowerCase();
-	if (/^avatar_(0[1-9]|1[0-2])$/.test(id)) return id;
-	const legacyMale = id.match(/^male-([1-6])$/);
-	if (legacyMale) return `avatar_0${legacyMale[1]}`;
-	const legacyFemale = id.match(/^female-([1-6])$/);
-	if (legacyFemale) return `avatar_0${6 + Number(legacyFemale[1])}`;
-	return "avatar_01";
-};
-var getAvatar = (id) => AVATARS.find((avatar) => avatar.id === normalizeAvatarId(id)) || null;
 // src/Pages/Profile.jsx
 var API_URL = "/api/v1";
 var initialProfile = {
@@ -44188,8 +44758,8 @@ function Profile() {
 													disabled: true
 												}),
 												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-													className: "mt-2 text-[11px] text-gray-400",
-													children: "Your email address cannot be changed here."
+													className: "mt-2 text-[11px] leading-5 text-gray-400",
+													children: "Your email address cannot be changed here. Make sure it is a real address you control, because your password reset code and security alerts are sent there."
 												})
 											]
 										})
@@ -44532,7 +45102,7 @@ var Leaderboard = () => {
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
 			className: "sticky top-0 z-20 border-b border-green-100 bg-white",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "mx-auto flex h-16 max-w-2xl items-center gap-3 px-4",
+				className: "mx-auto flex h-16 max-w-2xl items-center gap-3 px-4 lg:max-w-3xl",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
@@ -44559,7 +45129,7 @@ var Leaderboard = () => {
 				]
 			})
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
-			className: "mx-auto max-w-2xl px-4 pb-10 pt-6 sm:px-6",
+			className: "mx-auto max-w-2xl px-4 pb-10 pt-6 sm:px-6 lg:max-w-3xl",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 					className: "mb-6",
@@ -44860,7 +45430,7 @@ function Notifications() {
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
 			className: "min-h-full bg-[#f5f8f6] px-4 pb-12 pt-5 sm:px-6",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "mx-auto max-w-2xl",
+				className: "mx-auto max-w-2xl lg:max-w-3xl",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
 						className: "mb-6 flex items-center gap-3",
@@ -45071,7 +45641,7 @@ function Feedback() {
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
 			className: "min-h-full bg-[#f5f8f6] px-4 pb-12 pt-5 sm:px-6",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "mx-auto max-w-2xl",
+				className: "mx-auto max-w-2xl lg:max-w-3xl",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
 						className: "mb-6 flex items-center gap-3",
@@ -45459,7 +46029,7 @@ var fetchLatestRelease = async () => {
 	if (!release || !Number.isFinite(Number(release.versionCode))) return null;
 	return release;
 };
-var isNewerRelease = (release) => Boolean(release) && Number(release.versionCode) > 7;
+var isNewerRelease = (release) => Boolean(release) && Number(release.versionCode) > 8;
 var isReleaseDismissed = async (versionCode) => {
 	const { value } = await Preferences.get({ key: `${DISMISS_KEY_PREFIX}${versionCode}` });
 	return value === "true";
@@ -45500,16 +46070,39 @@ function useAppUpdate() {
 	(0, import_react.useEffect)(() => {
 		if (!("serviceWorker" in navigator)) return;
 		const hadController = Boolean(navigator.serviceWorker.controller);
+		let registration = null;
+		let updateTimer = null;
 		const handleControllerChange = () => {
-			if (hadController) setPwaReady(true);
+			if (hadController || registration?.waiting) setPwaReady(true);
+		};
+		const checkForServiceWorkerUpdate = () => {
+			registration?.update?.().catch(() => {});
+		};
+		const handleVisible = () => {
+			if (document.visibilityState === "visible") checkForServiceWorkerUpdate();
 		};
 		navigator.serviceWorker.addEventListener("controllerchange", handleControllerChange);
-		navigator.serviceWorker.getRegistration().then((registration) => {
-			if (registration?.waiting) setPwaReady(true);
-			registration?.update?.().catch(() => {});
+		navigator.serviceWorker.getRegistration().then((current) => {
+			registration = current;
+			if (!registration) return;
+			if (registration.waiting) setPwaReady(true);
+			registration.addEventListener?.("updatefound", () => {
+				const worker = registration.installing;
+				if (!worker) return;
+				worker.addEventListener("statechange", () => {
+					if (worker.state === "installed" && navigator.serviceWorker.controller) setPwaReady(true);
+				});
+			});
+			checkForServiceWorkerUpdate();
+			updateTimer = window.setInterval(checkForServiceWorkerUpdate, CHECK_EVERY_MS);
 		}).catch(() => {});
+		window.addEventListener("focus", checkForServiceWorkerUpdate);
+		document.addEventListener("visibilitychange", handleVisible);
 		return () => {
 			navigator.serviceWorker.removeEventListener("controllerchange", handleControllerChange);
+			window.removeEventListener("focus", checkForServiceWorkerUpdate);
+			document.removeEventListener("visibilitychange", handleVisible);
+			if (updateTimer) window.clearInterval(updateTimer);
 		};
 	}, []);
 	const dismiss = (0, import_react.useCallback)(async () => {
@@ -45528,6 +46121,24 @@ function useAppUpdate() {
 			window.open(release.apkUrl, "_blank");
 			return;
 		}
+		try {
+			if ("serviceWorker" in navigator) {
+				const registration = await navigator.serviceWorker.getRegistration();
+				await registration?.update?.().catch(() => {});
+				if (registration?.waiting) registration.waiting.postMessage({ type: "SKIP_WAITING" });
+			}
+		} catch {}
+		if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
+			let reloaded = false;
+			const reload = () => {
+				if (reloaded) return;
+				reloaded = true;
+				window.location.reload();
+			};
+			navigator.serviceWorker.addEventListener("controllerchange", reload, { once: true });
+			window.setTimeout(reload, 1200);
+			return;
+		}
 		window.location.reload();
 	}, [release]);
 	return {
@@ -45542,13 +46153,14 @@ function useAppUpdate() {
 function AppUpdateNotice() {
 	const { visible, release, pwaReady, dismiss, applyUpdate } = useAppUpdate();
 	if (!visible) return null;
-	const isDownload = isNativeApp() && Boolean(release?.apkUrl);
-	const title = release ? `ChallengeHub ${release.version} is online` : "A new ChallengeHub update is ready";
-	const detail = release?.notes?.length ? release.notes.join(" • ") : pwaReady ? "Refresh to load the newest version." : "A newer version is online.";
+	const native = isNativeApp();
+	const isDownload = native && Boolean(release?.apkUrl);
+	const title = release ? `ChallengeHub ${release.version} is ready on this device` : "A new ChallengeHub update is ready";
+	const detail = release?.notes?.length ? `${release.notes.join(" • ")} ${native ? "Download the new APK to finish updating." : "Refresh this window to load the newest version."}` : pwaReady ? "Refresh this window to load the newest version." : "A newer version is online for this device.";
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		role: "status",
 		"aria-live": "polite",
-		className: "fixed inset-x-3 z-[9999] rounded-2xl border border-green-200 bg-white p-4 text-[#183b27] shadow-[0_18px_50px_rgba(6,40,20,0.24)]",
+		className: "fixed inset-x-3 z-[9999] rounded-2xl border border-green-200 bg-white p-4 text-[#183b27] shadow-[0_18px_50px_rgba(6,40,20,0.24)] lg:left-auto lg:right-5 lg:w-[380px]",
 		style: { bottom: "calc(env(safe-area-inset-bottom) + 12px)" },
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "flex items-start gap-3",
@@ -45595,6 +46207,137 @@ function AppUpdateNotice() {
 		})
 	});
 }
+// src/components/DesktopSidebar.jsx
+var NAV_ITEMS = [
+	{
+		label: "Dashboard",
+		to: "/dashboard",
+		icon: LayoutDashboard
+	},
+	{
+		label: "Practice Questions",
+		to: "/past-questions",
+		icon: BookOpen
+	},
+	{
+		label: "Leaderboard",
+		to: "/leaderboard",
+		icon: Trophy
+	},
+	{
+		label: "Track Progress",
+		to: "/track-progress",
+		icon: ChartNoAxesCombined
+	},
+	{
+		label: "Notifications",
+		to: "/notifications",
+		icon: Bell
+	},
+	{
+		label: "Feedback",
+		to: "/feedback",
+		icon: MessageSquareText
+	},
+	{
+		label: "My Profile",
+		to: "/profile",
+		icon: UserRound
+	}
+];
+function DesktopSidebar() {
+	const navigate = useNavigate();
+	const [loggingOut, setLoggingOut] = (0, import_react.useState)(false);
+	async function handleLogout() {
+		if (loggingOut) return;
+		setLoggingOut(true);
+		try {
+			await logoutUser();
+		} finally {
+			navigate("/login", { replace: true });
+		}
+	}
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
+		className: "fixed inset-y-0 left-0 z-50 hidden w-64 flex-col border-r border-[#e5eee8] bg-white lg:flex",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				type: "button",
+				onClick: () => navigate("/dashboard"),
+				className: "flex h-[68px] shrink-0 items-center gap-2.5 border-b border-[#eef4f0] px-5 text-left",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+						src: `/app/icon.png`,
+						alt: "ChallengeHub",
+						className: "h-full w-full object-contain"
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-[15px] font-black tracking-tight text-green-800",
+					children: "ChallengeHub"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-[9px] font-bold tracking-[2px] text-green-600",
+					children: "LEARN. PRACTICE. EXCEL."
+				})] })]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex-1 overflow-y-auto px-3 py-4",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "px-3 pb-2 text-[10px] font-black uppercase tracking-[2px] text-gray-400",
+						children: "Workspace"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
+						className: "flex flex-col gap-1",
+						children: NAV_ITEMS.map((item) => {
+							const Icon = item.icon;
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(NavLink, {
+								to: item.to,
+								className: ({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold transition ${isActive ? "bg-emerald-50 text-emerald-800" : "text-gray-500 hover:bg-[#f5faf7] hover:text-emerald-700"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+									size: 18,
+									strokeWidth: 2
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label })]
+							}, item.to);
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "mt-6 rounded-2xl border border-[#cfe8d8] bg-gradient-to-br from-[#f1f9f3] to-white p-4",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MonitorCheck, { size: 18 })
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-3 text-sm font-black text-[#183b27]",
+								children: "CBT exam mode"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1 text-[11px] leading-5 text-[#52705d]",
+								children: "Wide-screen practice with a timer, question palette and keyboard answers (A–D)."
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => navigate("/past-questions"),
+								className: "mt-3 w-full rounded-lg bg-emerald-600 px-3 py-2 text-[11px] font-black text-white transition hover:bg-emerald-700 active:scale-[0.98]",
+								children: "Start practising"
+							})
+						]
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "shrink-0 border-t border-[#eef4f0] p-3",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: handleLogout,
+					disabled: loggingOut,
+					className: "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold text-gray-500 transition hover:bg-red-50 hover:text-red-600 disabled:opacity-60",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { size: 18 }), loggingOut ? "Logging out..." : "Log out"]
+				})
+			})
+		]
+	});
+}
 // src/App.jsx
 function NotificationNavigation() {
 	const navigate = useNavigate();
@@ -45626,6 +46369,129 @@ function SessionGuard() {
 	}, [navigate]);
 	return null;
 }
+var BACK_EXIT_PATHS = /* @__PURE__ */ new Set([
+	"/",
+	"/welcome",
+	"/dashboard",
+	"/login",
+	"/signup"
+]);
+function HardwareBackButton() {
+	const navigate = useNavigate();
+	const location = useLocation();
+	(0, import_react.useEffect)(() => {
+		if (!Capacitor.isNativePlatform()) return;
+		let removed = false;
+		let listener = null;
+		App$1.addListener("backButton", ({ canGoBack }) => {
+			if (!BACK_EXIT_PATHS.has(location.pathname)) {
+				if (canGoBack || window.history.length > 1) navigate(-1);
+				else navigate("/dashboard", { replace: true });
+				return;
+			}
+			App$1.minimizeApp().catch(() => {
+				App$1.exitApp().catch(() => {});
+			});
+		}).then((handle) => {
+			if (removed) handle.remove();
+			else listener = handle;
+		});
+		return () => {
+			removed = true;
+			listener?.remove();
+		};
+	}, [navigate, location.pathname]);
+	return null;
+}
+function NativeStatusBar() {
+	(0, import_react.useEffect)(() => {
+		if (!Capacitor.isNativePlatform()) return;
+		StatusBar.setOverlaysWebView({ overlay: false }).catch(() => {});
+		StatusBar.setStyle({ style: Style.Light }).catch(() => {});
+	}, []);
+	return null;
+}
+var DESKTOP_SIDEBAR_PATHS = /* @__PURE__ */ new Set([
+	"/dashboard",
+	"/past-questions",
+	"/leaderboard",
+	"/track-progress",
+	"/notifications",
+	"/feedback",
+	"/profile"
+]);
+function AppShell() {
+	const location = useLocation();
+	const showSidebar = DESKTOP_SIDEBAR_PATHS.has(location.pathname);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [showSidebar && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DesktopSidebar, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: showSidebar ? "app-with-sidebar" : void 0,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ProgressProvider, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Routes, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "/",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Splash, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "/welcome",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Welcome, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "/dashboard",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dashboard, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "/quiz",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Quiz, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "/leaderboard",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Leaderboard, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "/track-progress",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrackProgress, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "/profile",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Profile, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "/notifications",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Notifications, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "/feedback",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Feedback, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "/forgot-password",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForgotPassword, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "/reset-password",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ResetPassword, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "/signup",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Signup, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "/login",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Login, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "/past-questions",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PastQuestions, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+				path: "*",
+				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigate, {
+					to: "/",
+					replace: true
+				})
+			})
+		] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppUpdateNotice, {})] })
+	})] });
+}
 function App() {
 	useNotifications();
 	useNetworkSync();
@@ -45635,72 +46501,10 @@ function App() {
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(NotificationNavigation, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SessionGuard, {}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HardwareBackButton, {}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(NativeStatusBar, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SwipeBack, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ProgressProvider, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Routes, { children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Splash, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/welcome",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Welcome, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/dashboard",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dashboard, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/quiz",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Quiz, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/leaderboard",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Leaderboard, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/track-progress",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrackProgress, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/profile",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Profile, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/notifications",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Notifications, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/feedback",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Feedback, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/forgot-password",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForgotPassword, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/reset-password",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ResetPassword, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/signup",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Signup, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/login",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Login, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "/past-questions",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PastQuestions, {})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-					path: "*",
-					element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigate, {
-						to: "/",
-						replace: true
-					})
-				})
-			] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppUpdateNotice, {})] })
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppShell, {})
 		]
 	}) });
 }

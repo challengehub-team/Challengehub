@@ -1,4 +1,4 @@
-import { i as WebPlugin } from "./index-m8CPwARB.js";
+import { i as WebPlugin } from "./index-7y-3B_uc.js";
 // node_modules/@capacitor-community/sqlite/dist/esm/web.js
 var CapacitorSQLiteWeb = class extends WebPlugin {
 	constructor() {

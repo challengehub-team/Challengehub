@@ -2812,7 +2812,9 @@
     --container-lg: 32rem;
     --container-xl: 36rem;
     --container-2xl: 42rem;
+    --container-3xl: 48rem;
     --container-5xl: 64rem;
+    --container-6xl: 72rem;
     --text-xs: .75rem;
     --text-xs--line-height: calc(1 / .75);
     --text-sm: .875rem;
@@ -3150,6 +3152,10 @@
     inset-inline: calc(var(--spacing) * 3);
   }
 
+  .inset-y-0 {
+    inset-block: 0;
+  }
+
   .-top-2\.5 {
     top: calc(var(--spacing) * -2.5);
   }
@@ -3378,6 +3384,10 @@
     margin-bottom: calc(var(--spacing) * 7);
   }
 
+  .ml-2 {
+    margin-left: calc(var(--spacing) * 2);
+  }
+
   .ml-auto {
     margin-left: auto;
   }
@@ -3403,6 +3413,10 @@
 
   .grid {
     display: grid;
+  }
+
+  .hidden {
+    display: none;
   }
 
   .inline-flex {
@@ -3633,6 +3647,10 @@
     width: calc(var(--spacing) * 52);
   }
 
+  .w-64 {
+    width: calc(var(--spacing) * 64);
+  }
+
   .w-\[75\%\] {
     width: 75%;
   }
@@ -3824,6 +3842,12 @@
     gap: calc(var(--spacing) * 5);
   }
 
+  :where(.space-y-2 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
   :where(.space-y-3 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
@@ -3963,6 +3987,11 @@
     border-top-width: 1px;
   }
 
+  .border-r {
+    border-right-style: var(--tw-border-style);
+    border-right-width: 1px;
+  }
+
   .border-b {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
@@ -3979,6 +4008,10 @@
 
   .border-\[\#c8ddce\] {
     border-color: #c8ddce;
+  }
+
+  .border-\[\#cfe8d8\] {
+    border-color: #cfe8d8;
   }
 
   .border-\[\#dce7e0\] {
@@ -3999,6 +4032,10 @@
 
   .border-\[\#e8eeea\] {
     border-color: #e8eeea;
+  }
+
+  .border-\[\#eef4f0\] {
+    border-color: #eef4f0;
   }
 
   .border-amber-100 {
@@ -4477,6 +4514,11 @@
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
+  .from-\[\#f1f9f3\] {
+    --tw-gradient-from: #f1f9f3;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
   .from-blue-50 {
     --tw-gradient-from: var(--color-blue-50);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
@@ -4744,6 +4786,10 @@
     padding-bottom: var(--spacing);
   }
 
+  .pb-2 {
+    padding-bottom: calc(var(--spacing) * 2);
+  }
+
   .pb-3 {
     padding-bottom: calc(var(--spacing) * 3);
   }
@@ -4782,6 +4828,10 @@
 
   .text-right {
     text-align: right;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
   }
 
   .text-2xl {
@@ -4980,11 +5030,6 @@
   .tracking-\[3px\] {
     --tw-tracking: 3px;
     letter-spacing: 3px;
-  }
-
-  .tracking-\[6px\] {
-    --tw-tracking: 6px;
-    letter-spacing: 6px;
   }
 
   .tracking-\[10px\] {
@@ -5511,6 +5556,10 @@
       background-color: #0f7534;
     }
 
+    .hover\:bg-\[\#f5faf7\]:hover {
+      background-color: #f5faf7;
+    }
+
     .hover\:bg-emerald-50:hover {
       background-color: var(--color-emerald-50);
     }
@@ -5579,6 +5628,10 @@
 
     .hover\:text-green-700:hover {
       color: var(--color-green-700);
+    }
+
+    .hover\:text-red-600:hover {
+      color: var(--color-red-600);
     }
 
     .hover\:shadow-md:hover {
@@ -5801,8 +5854,132 @@
   }
 
   @media (min-width: 64rem) {
+    .lg\:right-5 {
+      right: calc(var(--spacing) * 5);
+    }
+
+    .lg\:left-auto {
+      left: auto;
+    }
+
+    .lg\:col-start-1 {
+      grid-column-start: 1;
+    }
+
+    .lg\:col-start-2 {
+      grid-column-start: 2;
+    }
+
+    .lg\:row-span-4 {
+      grid-row: span 4 / span 4;
+    }
+
+    .lg\:row-start-1 {
+      grid-row-start: 1;
+    }
+
+    .lg\:row-start-2 {
+      grid-row-start: 2;
+    }
+
+    .lg\:row-start-3 {
+      grid-row-start: 3;
+    }
+
+    .lg\:row-start-4 {
+      grid-row-start: 4;
+    }
+
+    .lg\:row-start-5 {
+      grid-row-start: 5;
+    }
+
+    .lg\:mt-0 {
+      margin-top: 0;
+    }
+
+    .lg\:mb-0 {
+      margin-bottom: 0;
+    }
+
+    .lg\:block {
+      display: block;
+    }
+
+    .lg\:flex {
+      display: flex;
+    }
+
+    .lg\:grid {
+      display: grid;
+    }
+
+    .lg\:hidden {
+      display: none;
+    }
+
+    .lg\:h-\[210px\] {
+      height: 210px;
+    }
+
+    .lg\:w-\[380px\] {
+      width: 380px;
+    }
+
+    .lg\:max-w-3xl {
+      max-width: var(--container-3xl);
+    }
+
+    .lg\:max-w-6xl {
+      max-width: var(--container-6xl);
+    }
+
     .lg\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lg\:grid-cols-\[minmax\(0\,1fr\)_320px\] {
+      grid-template-columns: minmax(0, 1fr) 320px;
+    }
+
+    .lg\:items-start {
+      align-items: flex-start;
+    }
+
+    .lg\:gap-6 {
+      gap: calc(var(--spacing) * 6);
+    }
+
+    .lg\:p-6 {
+      padding: calc(var(--spacing) * 6);
+    }
+
+    .lg\:px-6 {
+      padding-inline: calc(var(--spacing) * 6);
+    }
+
+    .lg\:py-6 {
+      padding-block: calc(var(--spacing) * 6);
+    }
+
+    .lg\:text-lg {
+      font-size: var(--text-lg);
+      line-height: var(--tw-leading, var(--text-lg--line-height));
+    }
+
+    .lg\:leading-9 {
+      --tw-leading: calc(var(--spacing) * 9);
+      line-height: calc(var(--spacing) * 9);
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .xl\:inline-flex {
+      display: inline-flex;
+    }
+
+    .xl\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 }
@@ -5814,6 +5991,29 @@ html, body {
 body {
   background: #f7faf8;
   margin: 0;
+}
+
+ion-content {
+  --padding-top: env(safe-area-inset-top, 0px);
+}
+
+header.sticky {
+  top: env(safe-area-inset-top, 0px);
+}
+
+@media (min-width: 1024px) {
+  .app-with-sidebar {
+    min-height: 100dvh;
+  }
+
+  .app-with-sidebar .ion-page {
+    left: 16rem;
+  }
+
+  .cbt-desktop-shell {
+    background-image: radial-gradient(circle at 15% 0, #10b98114, #0000 32%), radial-gradient(circle at 85% 20%, #14b8a60f, #0000 30%);
+    background-repeat: no-repeat;
+  }
 }
 
 @property --tw-translate-x {
