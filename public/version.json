@@ -5,13 +5,14 @@
   "installUrl": "/install",
   "releasedAt": "2026-12-05",
   "notes": [
-    "Stricter one-device account security",
-    "Smoother swipe-back navigation",
-    "Back button and status-bar fixes",
-    "Calmer notification reminders",
+    "Safer accounts, smoother swiping and a calmer app",
+    "Your account now stays safe on one device at a time",
+    "Swipe-back navigation feels smoother",
+    "Back button and status bar fixes",
+    "Fewer, calmer reminders",
     "Fair points for repeated free practice",
-    "Desktop CBT mode for Windows, Mac and large screens",
-    "Update alerts on Windows, Mac, Android and iOS",
-    "iPhone, iPad and Windows install guide"
+    "CBT practice mode on Windows, Mac and large screens",
+    "Update alerts on Windows, Mac, Android and iPhone",
+    "Easy install guide for iPhone, iPad and Windows"
   ]
 }
