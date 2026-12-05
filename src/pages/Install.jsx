@@ -18,6 +18,7 @@ import {
 
 import { APK_DOWNLOAD_URL, IOS_PWA_URL } from "../config.js";
 import { Container, Eyebrow } from "../components/ui.jsx";
+import usePageMeta from "../hooks/usePageMeta.js";
 
 const androidSteps = [
   "Tap the Android download button and wait for ChallengeHub.apk to finish downloading.",
@@ -151,6 +152,13 @@ function GuideCard({ icon: Icon, label, title, steps, action, actionLabel, tone,
 }
 
 export default function Install() {
+  usePageMeta({
+    title: "Install ChallengeHub — Android, iPhone, iPad, Windows & Mac",
+    description:
+      "Install ChallengeHub on Android, iPhone, iPad, Windows or Mac. Follow simple step-by-step guides for APK, PWA and desktop installation.",
+    path: "/install",
+  });
+
   const [open, setOpen] = useState(null);
 
   return (

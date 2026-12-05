@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import LogoImage from "../components/LogoImage.jsx";
 import VideoBanner from "../components/VideoBanner.jsx";
 import { Container, DownloadPanel, Eyebrow, SectionHeading } from "../components/ui.jsx";
+import usePageMeta from "../hooks/usePageMeta.js";
 
 const values = [
   { icon: Lightbulb, title: "Curiosity", text: "We believe every question can open the door to deeper understanding." },
@@ -13,6 +14,13 @@ const values = [
 ];
 
 export default function About() {
+  usePageMeta({
+    title: "About ChallengeHub — Our Mission, Values & Story",
+    description:
+      "Learn about ChallengeHub, our mission to make exam preparation engaging and accessible, and the values that guide how we build learning technology for African students.",
+    path: "/about",
+  });
+
   return (
     <>
       <section className="border-b border-[#e0ece3] bg-[linear-gradient(135deg,#f3faf5,#fff_72%)] py-[95px] max-[680px]:py-[65px] max-[680px]:pb-[55px]">

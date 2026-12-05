@@ -8,6 +8,7 @@ import CommunitySection from "../components/CommunitySection.jsx";
 import LogoImage from "../components/LogoImage.jsx";
 import QuestionCounter from "../components/QuestionCounter.jsx";
 import { Button, Container, DownloadPanel, Eyebrow, SectionHeading } from "../components/ui.jsx";
+import usePageMeta from "../hooks/usePageMeta.js";
 
 const features = [
   { icon: BookOpen, title: "Practice with purpose", text: `Practise with ${QUESTION_BANK_TOTAL} questions covering ${SUPPORTED_EXAMS.join(", ")}.` },
@@ -17,6 +18,13 @@ const features = [
 ];
 
 export default function Home() {
+  usePageMeta({
+    title: "ChallengeHub — Software Educational Company | Learn. Compete. Grow.",
+    description:
+      "ChallengeHub is a software educational company helping learners practise, compete, track progress and grow through technology-powered learning.",
+    path: "/",
+  });
+
   const welcomeText = "Welcome to ChallengeHub";
   const [typedText, setTypedText] = useState("");
 

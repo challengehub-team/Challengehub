@@ -4,8 +4,16 @@ import { CONTACT_API_URL, CONTACT_EMAIL } from "../config.js";
 import LogoImage from "../components/LogoImage.jsx";
 import VideoBanner from "../components/VideoBanner.jsx";
 import { Button, Container, Eyebrow } from "../components/ui.jsx";
+import usePageMeta from "../hooks/usePageMeta.js";
 
 export default function Contact() {
+  usePageMeta({
+    title: "Contact ChallengeHub — Support, Partnerships & Feedback",
+    description:
+      "Contact the ChallengeHub team for support, school partnerships, feedback or press. We usually reply within 24 hours.",
+    path: "/contact",
+  });
+
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");

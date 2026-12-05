@@ -37,6 +37,7 @@ import usePageMeta from "../hooks/usePageMeta.js";
 const TOKEN_KEY = "challengehub_admin_token";
 const ADMIN_KEY = "challengehub_admin_profile";
 const API_BASE = "/api/v1/admin";
+const MAIN_SITE = "https://challengehub.com.ng";
 
 const NAV_ITEMS = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
@@ -311,7 +312,7 @@ function EmptyRow({ children }) {
 function Sidebar({ admin, active, onNavigate, onSignOut }) {
   return (
     <aside className="sticky top-0 hidden h-screen w-[238px] shrink-0 flex-col border-r border-[#13351f] bg-[#0d2a1a] px-4 py-5 text-white lg:flex">
-      <a className="flex items-center gap-2.5 px-2" href="/">
+      <a className="flex items-center gap-2.5 px-2" href={MAIN_SITE}>
         <LogoImage className="h-10 w-10 rounded-full border border-white/20 bg-white object-contain p-1" />
         <span className="font-heading text-[18px] font-bold tracking-[-0.7px]">
           Challenge<span className="text-[#4ade80]">Hub</span>
@@ -344,7 +345,7 @@ function Sidebar({ admin, active, onNavigate, onSignOut }) {
 
       <div className="mt-auto space-y-2">
         <a
-          href="/"
+          href={MAIN_SITE}
           className="flex items-center gap-2 rounded-lg px-3 py-2 text-[11px] font-semibold text-[#a9cbb6] transition hover:bg-white/5 hover:text-white"
         >
           <Sparkles size={15} />
@@ -413,7 +414,7 @@ function LoginScreen({ onLogin }) {
         <div className="pointer-events-none absolute -right-24 top-10 h-[360px] w-[360px] rounded-full bg-[#16844730] blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 left-0 h-[280px] w-[280px] rounded-full bg-[#4ade8014] blur-3xl" />
 
-        <a className="relative flex items-center gap-3" href="/">
+        <a className="relative flex items-center gap-3" href={MAIN_SITE}>
           <LogoImage className="h-12 w-12 rounded-full border border-white/20 bg-white object-contain p-1" />
           <span className="font-heading text-[22px] font-bold tracking-[-0.9px]">
             Challenge<span className="text-[#4ade80]">Hub</span>
@@ -541,7 +542,7 @@ function LoginScreen({ onLogin }) {
           </form>
 
           <div className="mt-6 flex items-center justify-between text-[10px] text-[#7b9083]">
-            <a href="/" className="font-semibold text-brand transition hover:underline">
+            <a href={MAIN_SITE} className="font-semibold text-brand transition hover:underline">
               ← Back to website
             </a>
             <span className="inline-flex items-center gap-1">
