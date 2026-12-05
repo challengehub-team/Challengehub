@@ -110,19 +110,19 @@ const faqs = [
 const gallery = [
   {
     src: "/support/learners-1.jpg",
-    alt: "African students learning together",
+    alt: "African students learning together in a classroom",
     title: "Learning that fits real life",
     text: "Practise in short sessions between classes, at home or on the go.",
   },
   {
     src: "/support/learners-2.jpg",
-    alt: "Young African learners studying",
+    alt: "Young African learner writing notes in class",
     title: "Confidence through practice",
     text: "Every question answered is another step towards exam-day confidence.",
   },
   {
     src: "/support/learners-3.jpg",
-    alt: "African students celebrating progress",
+    alt: "African students studying together outdoors",
     title: "Progress worth celebrating",
     text: "Streaks, points and weekly awards keep the momentum going.",
   },
@@ -405,14 +405,14 @@ export default function Support({ standalone = false }) {
               />
               <div className="grid grid-cols-2 gap-2 pt-2">
                 <img
-                  src="/support/learners-2.jpg"
-                  alt="African students practising exam questions"
+                  src="/support/support-banner.jpg"
+                  alt="African students working together on a learning task"
                   className="h-[135px] w-full rounded-[12px] object-cover"
                   loading="lazy"
                 />
                 <img
-                  src="/support/learners-3.jpg"
-                  alt="African learners celebrating their progress"
+                  src="/support/learners-4.jpg"
+                  alt="African school students outside their classroom"
                   className="h-[135px] w-full rounded-[12px] object-cover"
                   loading="lazy"
                 />
@@ -519,6 +519,17 @@ export default function Support({ standalone = false }) {
                 </figure>
               ))}
             </div>
+            <p className="mt-3 text-right text-[10px] text-[#8aa092]">
+              Photos from{" "}
+              <a
+                href="https://www.pexels.com"
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold underline decoration-[#b9d8c3] underline-offset-2 transition hover:text-brand"
+              >
+                Pexels
+              </a>
+            </p>
           </div>
         </Container>
       </section>
