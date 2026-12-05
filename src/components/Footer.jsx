@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Facebook, Instagram, Linkedin, Youtube, MessageCircle } from "lucide-react";
-import { SOCIAL_LINKS } from "../config.js";
+import { DEVELOPER_SITE, SOCIAL_LINKS } from "../config.js";
 import LogoImage from "./LogoImage.jsx";
 import { Container } from "./ui.jsx";
 
@@ -66,6 +66,7 @@ export default function Footer() {
         <span>© {new Date().getFullYear()} ChallengeHub. All rights reserved.</span>
         <span className="flex items-center gap-4">
           <span>Learn. Compete. Grow.</span>
+          <a href={DEVELOPER_SITE} className="transition hover:text-brand">Developer API</a>
           <Link to="/admin" className="transition hover:text-brand">Admin console</Link>
         </span>
       </Container>

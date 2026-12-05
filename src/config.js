@@ -32,6 +32,7 @@ export const GOOGLE_PLAY_URL = "";
 // TestFlight or Apple developer account is needed. The bundle is built into
 // public/app and served from /app/.
 export const IOS_PWA_URL = "/app/";
+export const DEVELOPER_SITE = "https://developer.challengehub.com.ng";
 export const CONTACT_EMAIL = "challengehubcompany@gmail.com";
 
 // WHATSAPP COMMUNITY — invite links.

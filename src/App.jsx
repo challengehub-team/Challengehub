@@ -12,11 +12,20 @@ import Support from "./pages/Support.jsx";
 // The admin console is large and private. Loading it separately keeps the
 // public marketing pages fast for visitors who never open /admin.
 const Admin = lazy(() => import("./pages/Admin.jsx"));
+const Developer = lazy(() => import("./pages/Developer.jsx"));
 
 function AdminFallback() {
   return (
     <div className="grid min-h-screen place-items-center bg-[#f4f8f5]">
       <p className="text-xs font-semibold text-muted">Loading admin console…</p>
+    </div>
+  );
+}
+
+function DeveloperFallback() {
+  return (
+    <div className="grid min-h-screen place-items-center bg-[#f4f8f5]">
+      <p className="text-xs font-semibold text-muted">Loading developer portal…</p>
     </div>
   );
 }
@@ -48,9 +57,29 @@ function AdminScreen() {
   );
 }
 
+function DeveloperScreen() {
+  return (
+    <Suspense fallback={<DeveloperFallback />}>
+      <Developer />
+    </Suspense>
+  );
+}
+
 /** The marketing site keeps its normal navigation and footer. */
 function MarketingRoutes() {
   const { pathname } = useLocation();
+
+  // The developer portal is a standalone, full-screen application. It has its
+  // own header and footer, so it must not inherit the marketing chrome.
+  if (pathname === "/developer" || pathname.startsWith("/developer/")) {
+    return (
+      <Routes>
+        <Route path="/developer" element={<DeveloperScreen />} />
+        <Route path="*" element={<Navigate to="/developer" replace />} />
+      </Routes>
+    );
+  }
+
   const bare = pathname === "/admin" || pathname.startsWith("/admin/");
 
   // The admin console is a private, full-screen application. It must not show
@@ -88,9 +117,19 @@ export default function App() {
     typeof window !== "undefined" ? window.location.hostname.toLowerCase() : "";
   const isAdminHost = hostname.startsWith("admin.");
   const isSupportHost = hostname.startsWith("support.");
+  const isDeveloperHost = hostname.startsWith("developer.");
 
   // Dedicated subdomains render one focused application with their own
   // header and footer, so visitors never land on the marketing homepage.
+  if (isDeveloperHost) {
+    return (
+      <BrowserRouter>
+        <ScrollManager />
+        <DeveloperScreen />
+      </BrowserRouter>
+    );
+  }
+
   if (isAdminHost) {
     return (
       <BrowserRouter>

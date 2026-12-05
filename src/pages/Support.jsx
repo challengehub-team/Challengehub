@@ -664,6 +664,7 @@ export default function Support({ standalone = false }) {
           </div>
 
           <form
+            id="support-form"
             onSubmit={submit}
             className="rounded-[15px] border border-line bg-[#f7fbf8] p-8 max-[680px]:p-[23px_18px]"
           >
