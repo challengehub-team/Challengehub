@@ -1,18 +1,16 @@
 {
-  "version": "1.61",
-  "versionCode": 8,
+  "version": "1.611",
+  "versionCode": 9,
   "apkUrl": "/challengehub.apk",
   "installUrl": "/install",
   "releasedAt": "2026-12-05",
   "notes": [
-    "Safer accounts, smoother swiping and a calmer app",
-    "Your account now stays safe on one device at a time",
-    "Swipe-back navigation feels smoother",
-    "Back button and status bar fixes",
-    "Fewer, calmer reminders",
-    "Fair points for repeated free practice",
-    "CBT practice mode on Windows, Mac and large screens",
+    "Reset your password even if you signed up with a fake email",
+    "Full-screen app display with a cleaner status bar",
     "Update alerts on Windows, Mac, Android and iPhone",
-    "Easy install guide for iPhone, iPad and Windows"
+    "CBT practice mode on Windows, Mac and large screens",
+    "Fair points for repeated free practice",
+    "Fewer, calmer reminders and smoother swipe-back",
+    "Your account stays safe on one device at a time"
   ]
 }

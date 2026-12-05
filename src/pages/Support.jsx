@@ -88,7 +88,7 @@ const faqs = [
   {
     question: "Why am I not receiving notifications?",
     answer:
-      "Check that notifications are allowed for ChallengeHub in your phone or browser settings, and that you are signed in. Update to the latest version (1.61 or newer) and open the app once after installing. In-app notifications always appear in your inbox even when push is off.",
+      "Check that notifications are allowed for ChallengeHub in your phone or browser settings, and that you are signed in. Update to the latest version (1.611 or newer) and open the app once after installing. In-app notifications always appear in your inbox even when push is off.",
   },
   {
     question: "How do points, streaks and weekly winners work?",
@@ -160,7 +160,7 @@ function SupportHeader() {
           </a>
           <a
             className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-brand bg-brand px-4 text-xs font-bold text-white transition hover:-translate-y-0.5"
-            href="#contact-support"
+            href="#support-form"
           >
             <Headset size={15} />
             Contact support
@@ -333,6 +333,18 @@ export default function Support({ standalone = false }) {
     }
   };
 
+  const resetForm = () => {
+    setStatus("idle");
+    setError("");
+    setForm({
+      name: "",
+      email: "",
+      subject: "Support request",
+      message: "",
+    });
+    document.getElementById("support-name")?.focus();
+  };
+
   const fieldClass =
     "w-full rounded-lg border border-[#cbded0] bg-white px-[14px] py-[13px] text-[13px] text-ink outline-none placeholder:text-[#9aab9f] focus:border-brand";
 
@@ -360,7 +372,7 @@ export default function Support({ standalone = false }) {
 
             <div className="mt-7 flex flex-wrap gap-3 max-[680px]:flex-col">
               <Button
-                href="#contact-support"
+                href="#support-form"
                 className="min-h-[50px] max-[680px]:w-full"
               >
                 <MessageCircle size={18} />
