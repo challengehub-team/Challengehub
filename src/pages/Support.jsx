@@ -109,19 +109,19 @@ const faqs = [
 
 const gallery = [
   {
-    src: "/support/learners-1.jpg",
+    src: "/support/learners-1-v2.jpg",
     alt: "African students learning together in a classroom",
     title: "Learning that fits real life",
     text: "Practise in short sessions between classes, at home or on the go.",
   },
   {
-    src: "/support/learners-2.jpg",
+    src: "/support/learners-2-v2.jpg",
     alt: "Young African learner writing notes in class",
     title: "Confidence through practice",
     text: "Every question answered is another step towards exam-day confidence.",
   },
   {
-    src: "/support/learners-3.jpg",
+    src: "/support/learners-3-v2.jpg",
     alt: "African students studying together outdoors",
     title: "Progress worth celebrating",
     text: "Streaks, points and weekly awards keep the momentum going.",
@@ -398,20 +398,20 @@ export default function Support({ standalone = false }) {
           <div className="relative max-[680px]:mt-2">
             <div className="overflow-hidden rounded-[20px] border border-[#d9ebe0] bg-white p-2 shadow-[0_24px_70px_#184b2820]">
               <img
-                src="/support/support-hero.jpg"
+                src="/support/support-hero-v2.jpg"
                 alt="African students learning together with ChallengeHub"
                 className="h-[190px] w-full rounded-[14px] object-cover max-[680px]:h-[180px]"
                 loading="eager"
               />
               <div className="grid grid-cols-2 gap-2 pt-2">
                 <img
-                  src="/support/support-banner.jpg"
+                  src="/support/support-banner-v2.jpg"
                   alt="African students working together on a learning task"
                   className="h-[135px] w-full rounded-[12px] object-cover"
                   loading="lazy"
                 />
                 <img
-                  src="/support/learners-4.jpg"
+                  src="/support/learners-4-v2.jpg"
                   alt="African school students outside their classroom"
                   className="h-[135px] w-full rounded-[12px] object-cover"
                   loading="lazy"

@@ -59,7 +59,7 @@ export default function ReleaseBanner() {
 
         <p className="min-w-0 flex-1 text-[12px] leading-5 sm:text-[13px]">
           <strong className="font-bold">
-            A new ChallengeHub app update is online.
+            ChallengeHub app {release.version} is online.
           </strong>{" "}
           <span className="text-[#3f6b50]">
             {release.notes?.[0] || "Swipe navigation, account security and faster updates."}
