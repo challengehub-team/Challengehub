@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
+/* Keep the phone's own status bar (signal, clock, battery) visible above
+   sticky headers in full-screen browsers and installed PWAs. */
+:root {
+  --app-safe-top: env(safe-area-inset-top, 0px);
+  --app-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-top {
+  padding-top: var(--app-safe-top);
+}
+
+.safe-top-bar {
+  padding-top: calc(var(--app-safe-top) + 0.75rem);
+}
+
+.safe-bottom {
+  padding-bottom: var(--app-safe-bottom);
+}
+
+.safe-scroll {
+  scroll-margin-top: calc(6rem + var(--app-safe-top));
+}
+
 @theme {
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;

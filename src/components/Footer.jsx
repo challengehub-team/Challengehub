@@ -25,7 +25,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-line bg-[#f5faf6]">
+    <footer className="safe-bottom border-t border-line bg-[#f5faf6]">
       <Container className="grid grid-cols-[2fr_1fr_1.2fr] gap-[60px] py-[62px] max-[900px]:gap-[35px] max-[680px]:grid-cols-2 max-[680px]:gap-x-5 max-[680px]:gap-y-[30px] max-[680px]:py-[45px]">
         <div className="max-[680px]:col-span-2">
           <Link className="inline-flex items-center gap-2.5 font-heading text-[21px] font-bold tracking-[-0.8px]" to="/">
@@ -49,6 +49,7 @@ export default function Footer() {
           <Link to="/" className="transition hover:text-brand">Home</Link>
           <Link to="/about" className="transition hover:text-brand">About Us</Link>
           <Link to="/contact" className="transition hover:text-brand">Contact Us</Link>
+          <Link to="/support" className="transition hover:text-brand">Support centre</Link>
           <Link to="/install" className="transition hover:text-brand">Install the app</Link>
         </div>
 
@@ -63,7 +64,10 @@ export default function Footer() {
 
       <Container className="flex justify-between border-t border-line py-5 text-[10px] text-[#6c8172] max-[680px]:flex-col max-[680px]:gap-3">
         <span>© {new Date().getFullYear()} ChallengeHub. All rights reserved.</span>
-        <span>Learn. Compete. Grow.</span>
+        <span className="flex items-center gap-4">
+          <span>Learn. Compete. Grow.</span>
+          <Link to="/admin" className="transition hover:text-brand">Admin console</Link>
+        </span>
       </Container>
     </footer>
   );

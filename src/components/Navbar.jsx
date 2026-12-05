@@ -26,7 +26,7 @@ export default function Navbar() {
     `text-sm transition hover:text-brand ${isActive ? "text-brand" : "text-[#405b49]"}`;
 
   return (
-    <header className="sticky top-0 z-20 border-b border-[#e2eee5] bg-white/95 backdrop-blur-[18px]">
+    <header className="safe-top sticky top-0 z-20 border-b border-[#e2eee5] bg-white/95 backdrop-blur-[18px]">
       <Container className="flex h-[78px] items-center justify-between max-[680px]:h-[68px]">
         <Link className="inline-flex items-center gap-2.5 font-heading text-[21px] font-bold tracking-[-0.8px]" to="/" onClick={close}>
           <LogoImage className="h-[42px] w-[42px] shrink-0 rounded-full border border-line bg-white object-contain p-1" />
@@ -49,6 +49,7 @@ export default function Navbar() {
           <NavLink to="/" end onClick={close} className={linkClass}>Home</NavLink>
           <NavLink to="/about" onClick={close} className={linkClass}>About Us</NavLink>
           <NavLink to="/contact" onClick={close} className={linkClass}>Contact Us</NavLink>
+          <NavLink to="/support" onClick={close} className={linkClass}>Support</NavLink>
           <Button variant="small" href="/" onClick={goToDownload} className="max-[680px]:w-full">Download App <span>↗</span></Button>
         </div>
       </Container>
