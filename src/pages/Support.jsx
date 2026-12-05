@@ -88,7 +88,7 @@ const faqs = [
   {
     question: "Why am I not receiving notifications?",
     answer:
-      "Check that notifications are allowed for ChallengeHub in your phone or browser settings, and that you are signed in. Update to the latest version (1.611 or newer) and open the app once after installing. In-app notifications always appear in your inbox even when push is off.",
+      "Check that notifications are allowed for ChallengeHub in your phone or browser settings, and that you are signed in. Update to the latest version (1.612 or newer) and open the app once after installing. In-app notifications always appear in your inbox even when push is off.",
   },
   {
     question: "How do points, streaks and weekly winners work?",
