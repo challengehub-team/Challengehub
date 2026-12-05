@@ -649,7 +649,6 @@ function Dashboard({ developer, token, onSignOut }) {
     description: "Manage ChallengeHub API keys and usage.",
     path: "/developer",
     canonical: `${DEVELOPER_SITE}/`,
-    noindex: true,
   });
 
   const load = useCallback(async () => {

@@ -59,10 +59,11 @@ export default function ReleaseBanner() {
 
         <p className="min-w-0 flex-1 text-[12px] leading-5 sm:text-[13px]">
           <strong className="font-bold">
-            ChallengeHub {release.version} is here.
+            The new ChallengeHub is here.
           </strong>{" "}
           <span className="text-[#3f6b50]">
-            {release.notes?.[0] || "Safer accounts, smoother swiping and a calmer app."}
+            Version {release.version} ·{" "}
+            {release.notes?.[0] || "Faster, safer and smoother than ever."}
           </span>
         </p>
 
@@ -70,7 +71,7 @@ export default function ReleaseBanner() {
           to="/install"
           className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#0d7232] sm:text-[12px]"
         >
-          See what&apos;s new
+          Get the update
           <ArrowRight size={13} />
         </Link>
 
