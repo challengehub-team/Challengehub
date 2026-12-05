@@ -133,7 +133,7 @@ function GrowthBadge({ value, suffix = "vs yesterday" }) {
   );
 }
 
-function KpiCard({ icon: Icon, label, value, caption, growth, accent = "brand" }) {
+function KpiCard({ icon: Icon, label, value, caption, growth, growthLabel = "vs yesterday", accent = "brand" }) {
   const accents = {
     brand: "border-[#cce8d3] bg-[#eaf6ed] text-brand",
     blue: "border-[#cfe0fb] bg-[#edf4ff] text-[#2563eb]",
@@ -148,7 +148,7 @@ function KpiCard({ icon: Icon, label, value, caption, growth, accent = "brand" }
         <div className={`grid h-10 w-10 place-items-center rounded-xl border ${accents[accent]}`}>
           <Icon size={19} />
         </div>
-        {growth !== undefined && <GrowthBadge value={growth} />}
+        {growth !== undefined && <GrowthBadge value={growth} suffix={growthLabel} />}
       </div>
       <p className="mt-4 font-heading text-[27px] font-bold leading-none tracking-[-1px] text-ink">
         {value}
@@ -775,7 +775,6 @@ function Dashboard({ admin, data, loading, error, lastUpdated, onRefresh, onSign
                   label="Total learners"
                   value={formatNumber(totals.learners)}
                   caption={`${formatNumber(totals.activeLearners7d)} active in the last 7 days`}
-                  growth={growth.signupsWeek}
                 />
                 <KpiCard
                   icon={UserPlus}
@@ -783,6 +782,7 @@ function Dashboard({ admin, data, loading, error, lastUpdated, onRefresh, onSign
                   value={formatNumber(thisWeek.signups)}
                   caption={`${formatNumber(today.signups)} today · ${formatNumber(lastWeek.signups)} last week`}
                   growth={growth.signupsWeek}
+                  growthLabel="vs last week"
                   accent="blue"
                 />
                 <KpiCard
@@ -791,6 +791,7 @@ function Dashboard({ admin, data, loading, error, lastUpdated, onRefresh, onSign
                   value={formatNumber(totals.practiceSessions)}
                   caption={`${formatNumber(thisWeek.sessions)} this week`}
                   growth={growth.sessionsWeek}
+                  growthLabel="vs last week"
                   accent="violet"
                 />
                 <KpiCard
@@ -814,6 +815,7 @@ function Dashboard({ admin, data, loading, error, lastUpdated, onRefresh, onSign
                   value={formatNaira(totals.revenueKobo)}
                   caption={`${formatNaira(thisWeek.revenueKobo)} this week`}
                   growth={growth.revenueWeek}
+                  growthLabel="vs last week"
                   accent="pink"
                 />
                 <KpiCard
@@ -1024,7 +1026,7 @@ function Dashboard({ admin, data, loading, error, lastUpdated, onRefresh, onSign
               <SectionCard
                 eyebrow="Referrals"
                 title="Top referrers"
-                subtitle={`${formatNumber(totals.referrals)} referral payments · ${formatNumber(totals.referralRewards)} rewards`}
+                subtitle={`${formatNumber(totals.referrals)} referral payments · ${formatNumber(totals.referralRewards)} free days awarded`}
                 action={
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#fdf0f6] px-2.5 py-1 text-[10px] font-bold text-[#be185d]">
                     <Gift size={12} />
