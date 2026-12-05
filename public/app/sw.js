@@ -1,6 +1,6 @@
 /* ChallengeHub web app service worker (iOS PWA + installable web app). */
 
-const CACHE_NAME = "challengehub-app-v7";
+const CACHE_NAME = "challengehub-app-v8";
 
 const APP_SHELL = [
   "./",

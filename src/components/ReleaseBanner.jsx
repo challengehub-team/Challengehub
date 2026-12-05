@@ -63,7 +63,7 @@ export default function ReleaseBanner() {
           </strong>{" "}
           <span className="text-[#3f6b50]">
             Version {release.version} ·{" "}
-            {release.notes?.[0] || "Faster, safer and smoother than ever."}
+            {release.banner || "Faster, safer and smoother than ever."}
           </span>
         </p>
 
