@@ -4,3 +4,4 @@ Disallow: /admin
 Disallow: /admin/
 
 Sitemap: https://challengehub.com.ng/sitemap.xml
+Sitemap: https://support.challengehub.com.ng/sitemap-support.xml
